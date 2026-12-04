@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+### Breaking changes
+
+- Removed support for legacy class-based LFKit interfaces.
+- Removed the redundant `lf` and `lf-cosmo` optional dependency groups.
+
+### Changed
+
+- Updated luminosity-function integration to use the functional LFKit v1.1.0 API.
+- Made LFKit a core runtime dependency.
+- Simplified luminosity-function integration, documentation, and examples.
+
+### Testing and validation
+
+- Added numerical regression tests for static and evolving LFKit models.
+- Verified numerical equivalence of the GAMA luminosity-function evolution models.
+
 ## 2.0.0 - 2026-11-19
 
 ### Breaking changes

@@ -2218,20 +2218,21 @@ wheels = [
 
 [[package]]
 name = "py-lfkit"
-version = "0.6.0"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "astropy", version = "6.1.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "astropy", version = "8.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "astroquery" },
     { name = "kcorrect" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "numpy", version = "2.4.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "pyccl" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "scipy", version = "1.17.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/25/38/8df492ae18b64bdaa1f276e9a3aebdf7f7f425056a1c7de235b21c63ee41/py_lfkit-0.6.0.tar.gz", hash = "sha256:6910f4784f2922e315b1a29bdfc5b54f9e1561a68b85bd807f04932efaa6298f", size = 2686530, upload-time = "2026-06-20T18:43:57.292Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/af/d8/d506def7b67f190c60d14e1f96ce4e60f88dfaf91d08dd98707eabe6ec0a/py_lfkit-1.1.0.tar.gz", hash = "sha256:a685aaa9976d8b0642909c4d1091b4ddb85457ddbbfd6fe7349925397f4531fb", size = 2781905, upload-time = "2026-12-04T17:39:45.122Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/78/83/60c9eb902ad4e6ed3343a1da65c79021476023767ad93e54fc15abf87bba/py_lfkit-0.6.0-py3-none-any.whl", hash = "sha256:2ba732cb358d5af73e38451fa69217be56bb9b383127032f2513dc4de5f8cc3f", size = 357083, upload-time = "2026-06-20T18:43:55.242Z" },
+    { url = "https://files.pythonhosted.org/packages/a8/2f/c5e2ca1bf922be3ee77dbcc169634f561f85a53d6e92e5f52a6b654b9130/py_lfkit-1.1.0-py3-none-any.whl", hash = "sha256:d4e53ea6f91977b28b0a7c88e1cbcd77eb265f1b7ab09bf6361d9ea2e82c1270", size = 359278, upload-time = "2026-12-04T17:39:43.647Z" },
 ]
 
 [[package]]
@@ -2244,6 +2245,7 @@ dependencies = [
     { name = "matplotlib", version = "3.11.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "numpy", version = "2.4.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "py-lfkit" },
     { name = "pyyaml" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "scipy", version = "1.17.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -2255,7 +2257,6 @@ cosmo = [
 ]
 dev = [
     { name = "bump-my-version" },
-    { name = "py-lfkit" },
     { name = "pyccl" },
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -2266,7 +2267,6 @@ docs = [
     { name = "cmasher", version = "1.9.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "cmasher", version = "1.9.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "furo" },
-    { name = "py-lfkit" },
     { name = "pyccl" },
     { name = "sphinx" },
     { name = "sphinx-copybutton" },
@@ -2274,13 +2274,6 @@ docs = [
     { name = "sphinx-design", version = "0.7.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "sphinx-multiversion" },
     { name = "sphinxawesome-theme" },
-]
-lf = [
-    { name = "py-lfkit" },
-]
-lf-cosmo = [
-    { name = "py-lfkit" },
-    { name = "pyccl" },
 ]
 
 [package.metadata]
@@ -2291,14 +2284,10 @@ requires-dist = [
     { name = "furo", marker = "extra == 'docs'" },
     { name = "matplotlib" },
     { name = "numpy" },
-    { name = "py-lfkit", marker = "extra == 'dev'", specifier = ">=0.1.4" },
-    { name = "py-lfkit", marker = "extra == 'docs'", specifier = ">=0.1.4" },
-    { name = "py-lfkit", marker = "extra == 'lf'", specifier = ">=0.1.4" },
-    { name = "py-lfkit", marker = "extra == 'lf-cosmo'", specifier = ">=0.1.4" },
+    { name = "py-lfkit", specifier = ">=1.1.0" },
     { name = "pyccl", marker = "extra == 'cosmo'", specifier = ">=3" },
     { name = "pyccl", marker = "extra == 'dev'", specifier = ">=3" },
     { name = "pyccl", marker = "extra == 'docs'", specifier = ">=3" },
-    { name = "pyccl", marker = "extra == 'lf-cosmo'", specifier = ">=3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5" },
     { name = "pyyaml" },
@@ -2311,7 +2300,7 @@ requires-dist = [
     { name = "sphinxawesome-theme", marker = "extra == 'docs'" },
     { name = "tox", marker = "extra == 'dev'", specifier = ">=4.22" },
 ]
-provides-extras = ["lf", "cosmo", "lf-cosmo", "dev", "docs"]
+provides-extras = ["cosmo", "dev", "docs"]
 
 [[package]]
 name = "pyccl"

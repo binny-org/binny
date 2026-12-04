@@ -53,7 +53,7 @@ helpers into LFKit.
    import numpy as np
    import pyccl as ccl
 
-   from lfkit import LuminosityFunction
+   from lfkit.models import schechter
    from binny.style import palette
    from binny.nz import nz_model
 
@@ -69,19 +69,17 @@ helpers into LFKit.
        matter_power_spectrum="linear",
    )
 
-   lf = LuminosityFunction(
-       model="schechter",
-       parameters={
+   lf = {
            "phi_star": 3.0e-3,
            "m_star": -21.0,
            "alpha": -1.25,
-       },
-   )
+       }
 
    nz = nz_model(
        "luminosity_function",
        z,
-       lf=lf,
+       lf=schechter,
+       **lf,
        cosmo=cosmo,
        m_lim=25.3,
        m_bright=-26.0,
@@ -125,7 +123,7 @@ magnitude-limited redshift distribution.
    import numpy as np
    import pyccl as ccl
 
-   from lfkit import LuminosityFunction
+   from lfkit.models import schechter
    from binny.style import palette
    from binny.nz import nz_model
 
@@ -161,14 +159,11 @@ magnitude-limited redshift distribution.
        ),
    }
 
-   lf = LuminosityFunction(
-       model="schechter",
-       parameters={
+   lf = {
            "phi_star": 3.0e-3,
            "m_star": -21.0,
            "alpha": -1.25,
-       },
-   )
+       }
 
    fig, ax = plt.subplots(figsize=(7.0, 5.0))
 
@@ -176,7 +171,8 @@ magnitude-limited redshift distribution.
        nz = nz_model(
            "luminosity_function",
            z,
-           lf=lf,
+           lf=schechter,
+           **lf,
            cosmo=cosmo,
            m_lim=25.3,
            m_bright=-26.0,
@@ -215,7 +211,7 @@ parent redshift distribution.
    import numpy as np
    import pyccl as ccl
 
-   from lfkit import LuminosityFunction
+   from lfkit.models import schechter
    from binny.style import palette
    from binny.nz import nz_model
 
@@ -232,30 +228,21 @@ parent redshift distribution.
    )
 
    luminosity_functions = {
-       r"Fiducial": LuminosityFunction(
-           model="schechter",
-           parameters={
+       r"Fiducial": {
                "phi_star": 3.0e-3,
                "m_star": -21.0,
                "alpha": -1.25,
            },
-       ),
-       r"Brighter $M_\star$": LuminosityFunction(
-           model="schechter",
-           parameters={
+       r"Brighter $M_\star$": {
                "phi_star": 3.0e-3,
                "m_star": -21.6,
                "alpha": -1.25,
            },
-       ),
-       r"Steeper $\alpha$": LuminosityFunction(
-           model="schechter",
-           parameters={
+       r"Steeper $\alpha$": {
                "phi_star": 3.0e-3,
                "m_star": -21.0,
                "alpha": -1.55,
            },
-       ),
    }
 
    fig, ax = plt.subplots(figsize=(7.0, 5.0))
@@ -264,7 +251,8 @@ parent redshift distribution.
        nz = nz_model(
            "luminosity_function",
            z,
-           lf=lf,
+           lf=schechter,
+           **lf,
            cosmo=cosmo,
            m_lim=25.3,
            m_bright=-26.0,
@@ -303,7 +291,7 @@ galaxies and usually push the redshift distribution toward larger redshift.
    import numpy as np
    import pyccl as ccl
 
-   from lfkit import LuminosityFunction
+   from lfkit.models import schechter
    from binny.style import palette
    from binny.nz import nz_model
 
@@ -319,14 +307,11 @@ galaxies and usually push the redshift distribution toward larger redshift.
        matter_power_spectrum="linear",
    )
 
-   lf = LuminosityFunction(
-       model="schechter",
-       parameters={
+   lf = {
            "phi_star": 3.0e-3,
            "m_star": -21.0,
            "alpha": -1.25,
-       },
-   )
+       }
 
    magnitude_limits = [24.5, 25.3, 26.0]
 
@@ -336,7 +321,8 @@ galaxies and usually push the redshift distribution toward larger redshift.
        nz = nz_model(
            "luminosity_function",
            z,
-           lf=lf,
+           lf=schechter,
+           **lf,
            cosmo=cosmo,
            m_lim=m_lim,
            m_bright=-26.0,
@@ -377,34 +363,9 @@ the Schechter parameters with the GAMA :math:`Q` and :math:`P` evolution model.
    import numpy as np
    import pyccl as ccl
 
-   from lfkit import LuminosityFunction
+   from lfkit.models import evolving_schechter
    from binny.style import palette
    from binny.nz import nz_model
-
-   def gama_lfkit_evolving_schechter(
-       absolute_mag,
-       z,
-       *,
-       phi_star,
-       m_star,
-       alpha,
-       q,
-       p,
-       z0=0.1,
-   ):
-       absolute_mag = np.asarray(absolute_mag)
-       z = np.asarray(z)
-
-       if absolute_mag.ndim > z.ndim:
-           z = z[..., None]
-
-       lf = LuminosityFunction.schechter(
-           phi_star=phi_star * 10.0 ** (0.4 * p * z),
-           m_star=m_star - q * (z - z0),
-           alpha=alpha,
-       )
-
-       return lf.phi(absolute_mag)
 
    z = np.linspace(0.0, 0.8, 500)
 
@@ -421,49 +382,52 @@ the Schechter parameters with the GAMA :math:`Q` and :math:`P` evolution model.
    nz_blue = nz_model(
        "luminosity_function",
        z,
-       lf=gama_lfkit_evolving_schechter,
+       lf=evolving_schechter,
        cosmo=cosmo,
        m_lim=19.8,
        m_bright=-24.0,
        n_m=512,
        normalize=True,
-       phi_star=0.0038,
-       m_star=-20.45,
-       alpha=-1.49,
-       q=0.8,
-       p=2.9,
+       phi_model="linear_p",
+       phi_kwargs={"phi_0_star": 0.0038, "p": 2.9},
+       m_star_model="linear_q",
+       m_star_kwargs={"m_0_star": -20.45, "q": 0.8, "z_ref": 0.1},
+       alpha_model="constant",
+       alpha_kwargs={"alpha": -1.49},
    )
 
    nz_red = nz_model(
        "luminosity_function",
        z,
-       lf=gama_lfkit_evolving_schechter,
+       lf=evolving_schechter,
        cosmo=cosmo,
        m_lim=19.8,
        m_bright=-24.0,
        n_m=512,
        normalize=True,
-       phi_star=0.0111,
-       m_star=-20.34,
-       alpha=-0.57,
-       q=1.8,
-       p=-1.2,
+       phi_model="linear_p",
+       phi_kwargs={"phi_0_star": 0.0111, "p": -1.2},
+       m_star_model="linear_q",
+       m_star_kwargs={"m_0_star": -20.34, "q": 1.8, "z_ref": 0.1},
+       alpha_model="constant",
+       alpha_kwargs={"alpha": -0.57},
    )
 
    nz_all = nz_model(
        "luminosity_function",
        z,
-       lf=gama_lfkit_evolving_schechter,
+       lf=evolving_schechter,
        cosmo=cosmo,
        m_lim=19.8,
        m_bright=-24.0,
        n_m=512,
        normalize=True,
-       phi_star=0.94,
-       m_star=-20.7,
-       alpha=-1.23,
-       q=0.7,
-       p=1.8,
+       phi_model="linear_p",
+       phi_kwargs={"phi_0_star": 0.94, "p": 1.8},
+       m_star_model="linear_q",
+       m_star_kwargs={"m_0_star": -20.7, "q": 0.7, "z_ref": 0.1},
+       alpha_model="constant",
+       alpha_kwargs={"alpha": -1.23},
    )
 
    fig, ax = plt.subplots(figsize=(7.4, 5.0))
@@ -501,7 +465,7 @@ limit.
    import numpy as np
    import pyccl as ccl
 
-   from lfkit import LuminosityFunction
+   from lfkit.models import schechter
    from binny.style import palette
    from binny.nz import nz_model
 
@@ -517,19 +481,17 @@ limit.
        matter_power_spectrum="linear",
    )
 
-   lf = LuminosityFunction(
-       model="schechter",
-       parameters={
+   lf = {
            "phi_star": 3.0e-3,
            "m_star": -21.0,
            "alpha": -1.25,
-       },
-   )
+       }
 
    nz_unnormalized = nz_model(
        "luminosity_function",
        z,
-       lf=lf,
+       lf=schechter,
+       **lf,
        cosmo=cosmo,
        m_lim=25.3,
        m_bright=-26.0,
@@ -540,7 +502,8 @@ limit.
    nz_normalized = nz_model(
        "luminosity_function",
        z,
-       lf=lf,
+       lf=schechter,
+       **lf,
        cosmo=cosmo,
        m_lim=25.3,
        m_bright=-26.0,
@@ -587,7 +550,7 @@ This makes it easy to pass into later tomography steps.
    import numpy as np
    import pyccl as ccl
 
-   from lfkit import LuminosityFunction
+   from lfkit.models import schechter
    from binny.nz import nz_model
 
    z = np.linspace(0.0, 3.0, 500)
@@ -602,19 +565,17 @@ This makes it easy to pass into later tomography steps.
        matter_power_spectrum="linear",
    )
 
-   lf = LuminosityFunction(
-       model="schechter",
-       parameters={
+   lf = {
            "phi_star": 3.0e-3,
            "m_star": -21.0,
            "alpha": -1.25,
-       },
-   )
+       }
 
    nz = nz_model(
        "luminosity_function",
        z,
-       lf=lf,
+       lf=schechter,
+       **lf,
        cosmo=cosmo,
        m_lim=25.3,
        m_bright=-26.0,
