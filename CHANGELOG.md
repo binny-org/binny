@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.2.0 - 2026-12-04
+
+### Breaking changes
+
+- Replace `normalize_frac` with explicit `fraction_mode` conventions (`parent` and `selected`).
+- Replace ambiguous galaxy density and count helpers with explicit angular and comoving interfaces.
+- Separate angular and comoving number-density outputs in population statistics.
+- Remove redundant density and count fields from tomography metadata.
+- Require an explicit population convention for angular number densities when none is specified in the survey configuration.
+
+### Added
+
+- Add `survey_population_stats` for resolving population statistics directly from tomography results.
+- Support constant, bin-dependent, and tabulated comoving number densities.
+- Support volume-weighted aggregation of tabulated DESI populations across aligned redshift bins.
+- Add validation of tabulated counts, volumes, densities, and bin boundaries.
+- Specify the parent population convention for the LSST DP2 catalogue.
+
+### Fixed
+
+- Correct the Euclid spectroscopic redshift scatter parametrization.
+- Preserve constant comoving number densities independently of population fractions.
+- Support incomplete and overlapping populations without enforcing unit-sum parent fractions.
+- Preserve full numerical precision in population statistics by default.
+
+### Documentation and testing
+
+- Expand the theoretical documentation of population fractions and number-density conventions.
+- Add survey population statistics examples for LSST, DESI, and Euclid.
+- Expand unit, integration, and numerical consistency tests.
+- Validate downstream integration with DSF.
+
 ## 2.1.0 - 2026-12-04
 
 ### Breaking changes
