@@ -567,6 +567,31 @@ or generally weighted selections.
 Population fractions must therefore be distinguished from the
 integrals of independently normalized bin distributions.
 
+Binny distinguishes two population conventions:
+
+- ``fraction_mode="parent"`` preserves the original contributions
+  relative to the parent distribution.
+- ``fraction_mode="selected"`` normalizes the contributions across
+  the constructed bins.
+
+The selected population fractions are defined as
+
+.. math::
+
+   \tilde{f}_i = \frac{f_i}{\sum_j f_j},
+
+when the denominator is positive.
+
+This normalization does not imply that overlapping selections contain
+distinct galaxies.
+
+The convention used to allocate an angular number density must match
+the population represented by that density.
+
+Comoving number densities supplied directly are not rescaled by either
+population fraction convention.
+
+
 
 Redshift grids
 --------------

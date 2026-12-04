@@ -62,6 +62,7 @@ tomography:
 
     sample_properties:
       number_density:
+        bin_edges: [0.90, 1.10, 1.30, 1.50, 1.80]
         n_gal_comoving_h3_mpc3: [6.86e-4, 5.58e-4, 4.21e-4, 2.61e-4]
         dndz_deg2: [1815.0, 1701.5, 1410.0, 940.97]
       volume:
@@ -90,7 +91,7 @@ tomography:
 
       specz_scatter: null
       specz_scatter_model: sigma0_plus_sigma1_1pz
-      sigma0: 0.001
+      sigma0: 0.0
       sigma1: 0.001
 
     normalize_bins: true

@@ -210,6 +210,7 @@ tomography:
 
       number_density:
         n_gal_arcmin2: 21.466907
+        fraction_mode: parent
         n_gal_deg2: 77280.8652
 
       shape_noise:

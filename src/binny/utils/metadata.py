@@ -4,10 +4,9 @@ This module builds and writes metadata for generated tomography outputs. The
 metadata records the redshift grid, parent distribution, returned bin curves,
 bin-population summaries, and the user-facing inputs used to produce the bins.
 
-The metadata is intentionally descriptive only: this module does not decide how
-number densities, bin fractions, counts, shape noise, or shot noise should be
-computed. Callers compute those quantities under their own conventions and pass
-them in explicitly.
+The metadata records the construction and normalization of tomographic
+redshift distributions. Physical number densities and galaxy counts are handled
+separately by the population statistics API.
 """
 
 from __future__ import annotations
@@ -39,8 +38,6 @@ def build_tomo_bins_metadata(
     parent_norm: float | None = None,
     bins_norms: Mapping[int, float] | None = None,
     frac_per_bin: Mapping[int, float] | None = None,
-    density_per_bin: Mapping[int, float] | None = None,
-    count_per_bin: Mapping[int, float] | None = None,
     normalize_bins: bool | None = None,
     notes: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -49,7 +46,7 @@ def build_tomo_bins_metadata(
     The returned dictionary is designed to be saved alongside generated bin
     curves. It records the common redshift grid, the parent redshift
     distribution, the nominal bin definition, the returned per-bin curves, and
-    optional summaries such as per-bin fractions, number densities, and counts.
+    optional summaries such as per-bin population fractions.
 
     The bin curves may be normalized per bin or may carry population
     information, depending on the calling convention. This function only records
@@ -69,10 +66,6 @@ def build_tomo_bins_metadata(
             values.
         frac_per_bin: Optional mapping from bin index to the fraction of the
             parent sample in that bin.
-        density_per_bin: Optional mapping from bin index to a number density
-            associated with that bin. The unit convention should be documented
-            in ``inputs``.
-        count_per_bin: Optional mapping from bin index to galaxy counts.
         normalize_bins: Optional flag recording whether returned bin curves were
             normalized to unit integral.
         notes: Optional free-form annotations to store verbatim.
@@ -114,12 +107,6 @@ def build_tomo_bins_metadata(
             "frac_per_bin": None
             if frac_per_bin is None
             else {int(k): float(v) for k, v in frac_per_bin.items()},
-            "density_per_bin": None
-            if density_per_bin is None
-            else {int(k): float(v) for k, v in density_per_bin.items()},
-            "count_per_bin": None
-            if count_per_bin is None
-            else {int(k): float(v) for k, v in count_per_bin.items()},
             "truez_summary": truez_summary,
         },
         "inputs": dict(inputs),
@@ -357,12 +344,7 @@ def _metadata_description() -> dict[str, Any]:
             ),
             "bins_returned": "Per-bin distributions n_i(z) evaluated on z.",
             "bins_norms": "Integrals of raw bin curves before per-bin normalization.",
-            "frac_per_bin": "Optional fraction of galaxies per bin.",
-            "density_per_bin": (
-                "Optional number density per bin. The unit convention should "
-                "be documented in inputs."
-            ),
-            "count_per_bin": "Optional galaxy counts per bin.",
+            "frac_per_bin": "Fraction of the parent population assigned to each bin.",
             "truez_summary": (
                 "Summary statistics of the effective true-redshift distribution in each bin."
             ),

@@ -300,82 +300,152 @@ being uniformly spaced.
 Population statistics
 ---------------------
 
-Population statistics describe how the total galaxy sample is divided
-across tomographic bins.
+Population statistics describe the relative and absolute contributions
+of galaxy populations to tomographic bins.
 
-These quantities do **not** come from the shapes of normalized bin
-curves. Instead, they come from tomographic metadata returned during bin
-construction.
+These quantities are obtained from tomography metadata rather than
+from independently normalized bin distributions.
 
-Let :math:`f_i` denote the fraction of the total galaxy sample assigned
-to bin :math:`i`. Then
+
+Parent population fractions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Let :math:`A` denote the integral of the parent redshift distribution
+and :math:`A_i` the integral of the raw distribution in bin :math:`i`,
+before independent bin normalization.
+
+The parent population fraction is
+
+.. math::
+
+   f_i = \frac{A_i}{A}.
+
+For a complete and mutually exclusive partition,
 
 .. math::
 
    \sum_i f_i = 1.
 
-These fractions are the foundation for the population summaries
-described below.
+Incomplete selections can produce a sum smaller than unity, while
+overlapping or weighted selections can produce a sum greater than unity.
+
+Binny preserves these contributions when ``fraction_mode="parent"``
+is requested.
 
 
-Galaxy fractions per bin
-~~~~~~~~~~~~~~~~~~~~~~~~
+Selected population fractions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The most direct population summary is the per-bin galaxy fraction
-:math:`f_i`.
-
-This tells us what share of the total sample is associated with each
-bin. It is useful for assessing whether a given binning strategy
-produces a balanced partition of the sample or instead concentrates more
-galaxies into certain bins.
-
-For example:
-
-- **equipopulated binning** aims to make the :math:`f_i` values similar,
-- **equidistant binning** generally produces more variation in
-  :math:`f_i`, because it prioritizes redshift width rather than equal
-  counts.
-
-In practice, exact equality is not always achieved even for
-equipopulated schemes, because redshift uncertainty can scatter galaxies
-across bin boundaries and modify the final observed-bin populations.
-
-
-Galaxy densities per bin
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-If the total effective galaxy surface density of the sample is known,
-say :math:`n_{\mathrm{tot}}` in galaxies per square arcminute, then the
-effective density of bin :math:`i` is
+Alternatively, the relative contributions of the constructed bins can
+be normalized as
 
 .. math::
 
-   n_i = f_i\,n_{\mathrm{tot}}.
+   \tilde{f}_i =
+   \frac{f_i}{\sum_j f_j},
 
-This gives a more directly survey-relevant quantity than a pure
-fraction. It tells us how much galaxy density is effectively available
-in each bin for downstream analyses.
+provided that the denominator is positive.
 
-These per-bin densities are especially useful in forecasting, where
-noise levels often depend on the effective source or lens density in
-each tomographic slice.
-
-
-Galaxy counts per bin
-~~~~~~~~~~~~~~~~~~~~~
-
-If one also specifies the survey area :math:`A`, measured in square
-arcminutes, then an effective count can be assigned to each bin:
+By construction,
 
 .. math::
 
-   N_i = n_i A.
+   \sum_i \tilde{f}_i = 1.
 
-This converts per-bin surface densities into effective galaxy counts.
+This convention is available through ``fraction_mode="selected"``.
 
-These counts are useful when connecting tomography summaries to survey
-scale, shot-noise estimates, catalog expectations, or simple bookkeeping
-in later pipeline stages.
+For overlapping or weighted selections, these fractions describe
+relative bin contributions rather than fractions of unique galaxies.
+
+Selecting a subset of already constructed bins does not renormalize
+their population fractions.
+
+
+Angular number densities
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Given a parent angular number density :math:`n_{\mathrm{parent}}`,
+the angular number density in bin :math:`i` is
+
+.. math::
+
+   n_i^{\mathrm{ang}} = f_i n_{\mathrm{parent}}.
+
+If the supplied density instead describes the total selected
+population of mutually exclusive bins, the corresponding allocation is
+
+.. math::
+
+   n_i^{\mathrm{ang}} =
+   \tilde{f}_i n_{\mathrm{selected}}.
+
+Angular number densities are expressed in galaxies per square
+arcminute.
+
+The population convention must be specified explicitly when supplying
+an angular number density, unless it is recorded in the survey preset.
+
+
+Angular population counts
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For a survey area :math:`\Omega` expressed in square arcminutes,
+
+.. math::
+
+   N_i^{\mathrm{ang}} = n_i^{\mathrm{ang}} \Omega.
+
+When effective angular number densities are supplied, the resulting
+counts are effective population counts and need not be integers.
+
+
+Comoving number densities
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Given a galaxy count :math:`N_i` and a comoving volume :math:`V_i`,
+the mean comoving number density in bin :math:`i` is
+
+.. math::
+
+   \bar{n}_i = \frac{N_i}{V_i}.
+
+Binny uses comoving volumes in :math:`(\mathrm{Mpc}/h)^3` and
+comoving number densities in :math:`h^3\,\mathrm{Mpc}^{-3}`.
+
+Comoving number densities may also be supplied directly as a constant
+density or as individual per-bin densities.
+
+Directly supplied comoving densities are independent of the population
+fraction normalization convention.
+
+When combining native redshift intervals with known counts and
+volumes, the combined density is
+
+.. math::
+
+   \bar{n}_{\mathrm{combined}} =
+   \frac{\sum_i N_i}{\sum_i V_i}
+   =
+   \frac{\sum_i \bar{n}_i V_i}{\sum_i V_i}.
+
+Consequently, comoving densities must be combined using volume
+weighting rather than an arithmetic mean.
+
+
+Survey population statistics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The :func:`binny.surveys.survey_population_stats` interface obtains
+population statistics from the number-density specification associated
+with a tomography.
+
+Angular and comoving number densities are returned under distinct
+dictionary keys, allowing both quantities to coexist without ambiguity.
+
+Population statistics preserve full numerical precision by default.
+
+For worked survey examples, see
+:doc:`Survey presets </examples/surveys/survey_presets>`.
 
 
 Practical interpretation

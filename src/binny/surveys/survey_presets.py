@@ -15,9 +15,11 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import yaml
 
 import binny.surveys.config_utils as cu
+from binny.analysis import population_stats
 from binny.surveys.config_utils import list_configs, load_config
 from binny.tomography.builders import build_tomography_from_spec
 from binny.tomography.core import Tomography
@@ -175,3 +177,211 @@ def build_survey_tomography(
         )
 
     return result
+
+
+def _aggregate_tabulated_population(
+    tomography: Tomography,
+    density: Mapping[str, Any],
+) -> tuple[dict[int, float], dict[int, float]]:
+    """Aggregate tabulated counts and volumes over aligned redshift bins.
+
+    Args:
+        tomography: Tomography defining the requested redshift intervals.
+        density: Tabulated number-density column specification.
+
+    Returns:
+        Per-bin galaxy counts and comoving volumes in (Mpc/h)^3.
+
+    Raises:
+        ValueError: If the table is invalid or requested boundaries do not
+            align with the native redshift intervals.
+    """
+    inputs = tomography.metadata.get("inputs", {})
+
+    if (
+        inputs.get("method") != "specz"
+        or inputs.get("bin_edges_space") != "truez"
+        or inputs.get("selection_kind") != "probability"
+        or inputs.get("response_matrix_provided", False)
+        or inputs.get("params")
+    ):
+        raise ValueError(
+            "Tabulated population statistics require unmodified spectroscopic selection."
+        )
+
+    source = tomography.spec["nz"]["source"]
+    table = cu._load_tabulated_source_table(source)
+
+    if table.ndim != 2 or table.shape[0] == 0 or not np.all(np.isfinite(table)):
+        raise ValueError("Invalid tabulated population data.")
+
+    columns = {}
+
+    for name in (
+        "z_lower_col",
+        "z_upper_col",
+        "total_count_col",
+        "volume_col",
+        "n_gal_comoving_h3_mpc3_col",
+    ):
+        index = density.get(name)
+
+        if (
+            isinstance(index, bool)
+            or not isinstance(index, (int, np.integer))
+            or not 0 <= index < table.shape[1]
+        ):
+            raise ValueError(f"Invalid tabulated population column: {name}.")
+
+        columns[name] = table[:, index]
+
+    lo = columns["z_lower_col"]
+    hi = columns["z_upper_col"]
+    counts = columns["total_count_col"]
+    volumes = columns["volume_col"]
+    densities = columns["n_gal_comoving_h3_mpc3_col"]
+
+    if (
+        not np.all(hi > lo)
+        or not np.all(np.diff(lo) > 0.0)
+        or not np.allclose(hi[:-1], lo[1:], rtol=0.0, atol=1e-10)
+    ):
+        raise ValueError("Tabulated redshift intervals must be ordered and contiguous.")
+
+    if np.any(counts < 0.0) or np.any(volumes <= 0.0):
+        raise ValueError("Tabulated counts and volumes are physically invalid.")
+
+    if np.any(densities < 0.0):
+        raise ValueError("Tabulated comoving densities must be non-negative.")
+
+    if not np.allclose(densities, counts / volumes, rtol=1e-6, atol=0.0):
+        raise ValueError("Tabulated comoving densities disagree with counts divided by volume.")
+
+    edges = tomography.metadata["bins"].get("bin_edges")
+
+    if edges is None:
+        raise ValueError("Tabulated densities require explicit tomography bin edges.")
+
+    edges = np.asarray(edges, dtype=float)
+
+    if (
+        edges.ndim != 1
+        or edges.size != len(tomography.bins) + 1
+        or not np.all(np.isfinite(edges))
+        or not np.all(np.diff(edges) > 0.0)
+    ):
+        raise ValueError("Invalid tomography bin edges.")
+
+    if set(tomography.bins) != set(range(edges.size - 1)):
+        raise ValueError("Tomography bin indices do not match redshift intervals.")
+
+    native_edges = np.concatenate((lo, hi[-1:]))
+    positions = []
+
+    for edge in edges:
+        matches = np.flatnonzero(np.isclose(native_edges, edge, rtol=0.0, atol=1e-10))
+
+        if matches.size != 1:
+            raise ValueError(
+                f"Tomography edge {edge} does not align with tabulated redshift boundaries."
+            )
+
+        positions.append(int(matches[0]))
+
+    if not np.all(np.diff(positions) > 0):
+        raise ValueError("Requested intervals must contain distinct native bins.")
+
+    counts_per_bin = {}
+    volumes_per_bin = {}
+
+    for i, (start, stop) in enumerate(zip(positions[:-1], positions[1:], strict=True)):
+        counts_per_bin[i] = float(np.sum(counts[start:stop]))
+        volumes_per_bin[i] = float(np.sum(volumes[start:stop]))
+
+    return counts_per_bin, volumes_per_bin
+
+
+def survey_population_stats(
+    tomography: Tomography,
+    *,
+    fraction_mode: str | None = None,
+    survey_area_arcmin2: float | None = None,
+    decimal_places: int | None = None,
+) -> dict[str, Any]:
+    """Compute population statistics using survey number-density specifications.
+
+    Args:
+        tomography: Survey tomography containing population metadata.
+        fraction_mode: Population convention, either "parent" or "selected".
+            Must be explicit when angular density is supplied unless recorded
+            in the survey number-density specification.
+        survey_area_arcmin2: Optional survey area in square arcminutes.
+        decimal_places: Optional rounding precision. None preserves full precision.
+
+    Returns:
+        Population fractions and available number densities and counts.
+
+    Raises:
+        ValueError: If required metadata is missing or the density
+            specification cannot be resolved.
+    """
+    if not tomography.metadata:
+        raise ValueError("Survey population statistics require tomography metadata.")
+
+    properties = (tomography.spec or {}).get("sample_properties", {})
+    density = properties.get("number_density") or {}
+
+    if fraction_mode is None:
+        fraction_mode = density.get("fraction_mode")
+
+    counts = None
+    volumes = None
+
+    if density.get("model") == "tabulated_comoving":
+        counts, volumes = _aggregate_tabulated_population(tomography, density)
+
+    comoving = density.get("n_gal_comoving_h3_mpc3")
+
+    if isinstance(comoving, (list, tuple)):
+        reference_edges = density.get("bin_edges")
+        actual_edges = tomography.metadata["bins"].get("bin_edges")
+
+        if reference_edges is None or actual_edges is None:
+            raise ValueError(
+                "Per-bin comoving densities require reference and tomography bin edges."
+            )
+
+        reference_edges = np.asarray(reference_edges, dtype=float)
+        actual_edges = np.asarray(actual_edges, dtype=float)
+
+        if (
+            reference_edges.ndim != 1
+            or reference_edges.size != len(comoving) + 1
+            or not np.all(np.isfinite(reference_edges))
+            or not np.all(np.diff(reference_edges) > 0.0)
+        ):
+            raise ValueError("Invalid reference edges for per-bin comoving densities.")
+
+        if reference_edges.shape != actual_edges.shape or not np.allclose(
+            reference_edges, actual_edges, rtol=0.0, atol=1e-10
+        ):
+            raise ValueError(
+                "Tomography bin edges do not match the per-bin density reference edges."
+            )
+
+        if set(tomography.bins) != set(range(len(comoving))):
+            raise ValueError("Tomography bin indices do not match per-bin densities.")
+
+        comoving = dict(enumerate(comoving))
+
+    return population_stats(
+        tomography.bins,
+        tomography.metadata,
+        angular_density_total=density.get("n_gal_arcmin2"),
+        comoving_density=comoving,
+        total_count_per_bin=counts,
+        volume_per_bin=volumes,
+        survey_area_arcmin2=survey_area_arcmin2,
+        fraction_mode=fraction_mode,
+        decimal_places=decimal_places,
+    )
