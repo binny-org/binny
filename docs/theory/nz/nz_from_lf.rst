@@ -68,10 +68,11 @@ The LF-weighted parent distribution combines four main ingredients.
    integral.
 
 **Luminosity function**
-   The user supplies either a plain callable or an LFKit
-   ``LuminosityFunction`` object. Plain callables must accept
-   ``lf(M, z, **kwargs)``. LFKit objects are evaluated through their
-   ``_as_callable`` or ``phi`` interface.
+   The user supplies a static or redshift-dependent luminosity-function
+   callable, including models from LFKit. Static models accept
+   ``lf(M, **kwargs)``, while evolving models accept
+   ``lf(M, z, **kwargs)``. Model parameters are supplied as additional
+   keyword arguments.
 
 **Cosmology or helper callables**
    The luminosity distance and volume weight can be supplied either through
@@ -146,7 +147,7 @@ All three curves are normalized independently for illustration.
    import matplotlib.pyplot as plt
    import numpy as np
    import pyccl as ccl
-   from lfkit import LuminosityFunction
+   from lfkit.models import schechter
 
    from binny.style import palette
    from binny.cosmology.ccl_wrappers import comoving_volume_weight
@@ -164,24 +165,22 @@ All three curves are normalized independently for illustration.
        matter_power_spectrum="linear",
    )
 
-   lf = LuminosityFunction(
-       model="schechter",
-       parameters={
+   lf = {
            "phi_star": 3.0e-3,
            "m_star": -21.0,
            "alpha": -1.25,
-       },
-   )
+       }
 
    lf_integral = nz_model(
        "luminosity_function",
        z,
-       lf=lf,
+       lf=schechter,
+       **lf,
        cosmo=cosmo,
        m_lim=25.3,
        m_bright=-26.0,
        n_m=512,
-       volume_weight_fn=lambda z_eval: np.ones_like(z_eval),
+       volume_weight_fn=np.ones_like,
        normalize=True,
    )
 
@@ -191,7 +190,8 @@ All three curves are normalized independently for illustration.
    nz = nz_model(
        "luminosity_function",
        z,
-       lf=lf,
+       lf=schechter,
+       **lf,
        cosmo=cosmo,
        m_lim=25.3,
        m_bright=-26.0,
@@ -271,7 +271,7 @@ All three curves are normalized independently for illustration.
       import matplotlib.pyplot as plt
       import numpy as np
       import pyccl as ccl
-      from lfkit import LuminosityFunction
+      from lfkit.models import schechter
 
       from binny.style import palette
       from binny.cosmology.ccl_wrappers import comoving_volume_weight
@@ -289,24 +289,22 @@ All three curves are normalized independently for illustration.
           matter_power_spectrum="linear",
       )
 
-      lf = LuminosityFunction(
-          model="schechter",
-          parameters={
+      lf = {
               "phi_star": 3.0e-3,
               "m_star": -21.0,
               "alpha": -1.25,
-          },
-      )
+          }
 
       lf_integral = nz_model(
           "luminosity_function",
           z,
-          lf=lf,
+          lf=schechter,
+          **lf,
           cosmo=cosmo,
           m_lim=25.3,
           m_bright=-26.0,
           n_m=512,
-          volume_weight_fn=lambda z_eval: np.ones_like(z_eval),
+          volume_weight_fn=np.ones_like,
           normalize=True,
       )
 
@@ -316,7 +314,8 @@ All three curves are normalized independently for illustration.
       nz = nz_model(
           "luminosity_function",
           z,
-          lf=lf,
+          lf=schechter,
+          **lf,
           cosmo=cosmo,
           m_lim=25.3,
           m_bright=-26.0,
@@ -418,7 +417,7 @@ Backend-agnostic design
 The model is intentionally backend-agnostic: distances, volume weights,
 K-corrections, and luminosity functions are supplied as callables. This keeps
 the redshift-distribution interface compatible with different cosmology and LF
-implementations, including LFKit ``LuminosityFunction`` objects.
+implementations, including LFKit luminosity-function models.
 
 If a PyCCL cosmology is supplied, Binny uses its CCL-backed luminosity-distance
 and comoving-volume helpers whenever explicit helper callables are not

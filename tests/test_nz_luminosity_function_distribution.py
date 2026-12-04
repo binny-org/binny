@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 import numpy as np
 import pytest
 
@@ -24,41 +22,6 @@ def constant_lf(m_abs: np.ndarray, z: np.ndarray) -> np.ndarray:
     """Return a constant LF with the magnitude-grid shape."""
     _ = z
     return np.ones_like(m_abs)
-
-
-class FakeLFKitWithAsCallable:
-    """Mock an LFKit object exposing ``_as_callable``."""
-
-    def __init__(self) -> None:
-        """Store captured LF inputs."""
-        self.captured_m_abs: np.ndarray | None = None
-        self.captured_z: np.ndarray | None = None
-
-    def _as_callable(self) -> Any:
-        """Return an LF callable."""
-
-        def lf_callable(m_abs: np.ndarray, z: np.ndarray) -> np.ndarray:
-            """Return a constant LF and capture inputs."""
-            self.captured_m_abs = m_abs.copy()
-            self.captured_z = z.copy()
-            return np.ones_like(m_abs)
-
-        return lf_callable
-
-
-class FakeLFKitWithPhi:
-    """Mock an LFKit object exposing ``phi``."""
-
-    def __init__(self) -> None:
-        """Store captured LF inputs."""
-        self.captured_m_abs: np.ndarray | None = None
-        self.captured_z: np.ndarray | None = None
-
-    def phi(self, absolute_mag: np.ndarray, z: np.ndarray) -> np.ndarray:
-        """Return a constant LF and capture inputs."""
-        self.captured_m_abs = absolute_mag.copy()
-        self.captured_z = z.copy()
-        return np.ones_like(absolute_mag)
 
 
 def test_constant_lf_and_constant_volume_gives_constant_nz() -> None:
@@ -226,58 +189,6 @@ def test_lf_can_use_extra_keyword_arguments() -> None:
     np.testing.assert_allclose(nz, expected)
 
 
-def test_lfkit_like_object_with_as_callable_gets_2d_redshift_grid() -> None:
-    """Test that ``_as_callable`` objects receive broadcastable redshift."""
-    z = np.linspace(0.1, 1.0, 20)
-    lf = FakeLFKitWithAsCallable()
-
-    nz = luminosity_function_distribution(
-        z,
-        lf,
-        m_bright=14.0,
-        m_lim=22.0,
-        n_m=64,
-        luminosity_distance_mpc_fn=luminosity_distance_mpc,
-        volume_weight_fn=lambda z_arr: np.ones_like(z_arr),
-        normalize=False,
-    )
-
-    expected = np.full_like(z, 22.0 - 14.0)
-
-    np.testing.assert_allclose(nz, expected)
-    assert lf.captured_m_abs is not None
-    assert lf.captured_z is not None
-    assert lf.captured_m_abs.shape == (z.size, 64)
-    assert lf.captured_z.shape == (z.size, 1)
-    np.testing.assert_allclose(lf.captured_z[:, 0], z)
-
-
-def test_lfkit_like_object_with_phi_gets_2d_redshift_grid() -> None:
-    """Test that ``phi`` objects receive broadcastable redshift."""
-    z = np.linspace(0.1, 1.0, 20)
-    lf = FakeLFKitWithPhi()
-
-    nz = luminosity_function_distribution(
-        z,
-        lf,
-        m_bright=14.0,
-        m_lim=22.0,
-        n_m=64,
-        luminosity_distance_mpc_fn=luminosity_distance_mpc,
-        volume_weight_fn=lambda z_arr: np.ones_like(z_arr),
-        normalize=False,
-    )
-
-    expected = np.full_like(z, 22.0 - 14.0)
-
-    np.testing.assert_allclose(nz, expected)
-    assert lf.captured_m_abs is not None
-    assert lf.captured_z is not None
-    assert lf.captured_m_abs.shape == (z.size, 64)
-    assert lf.captured_z.shape == (z.size, 1)
-    np.testing.assert_allclose(lf.captured_z[:, 0], z)
-
-
 def test_plain_callable_still_gets_1d_redshift_grid() -> None:
     """Test that plain LF callables still receive one-dimensional redshift."""
     z = np.linspace(0.1, 1.0, 20)
@@ -303,52 +214,6 @@ def test_plain_callable_still_gets_1d_redshift_grid() -> None:
     assert captured["m_abs"].shape == (z.size, 64)
     assert captured["z"].shape == z.shape
     np.testing.assert_allclose(captured["z"], z)
-
-
-def test_as_callable_takes_precedence_over_phi() -> None:
-    """Test that ``_as_callable`` is preferred when both hooks exist."""
-
-    class FakeLFKitWithBoth:
-        """Mock an LFKit object exposing both hooks."""
-
-        def __init__(self) -> None:
-            """Store which hook was used."""
-            self.used_as_callable = False
-            self.used_phi = False
-
-        def _as_callable(self) -> Any:
-            """Return an LF callable."""
-
-            def lf_callable(m_abs: np.ndarray, z: np.ndarray) -> np.ndarray:
-                """Mark ``_as_callable`` as used."""
-                _ = z
-                self.used_as_callable = True
-                return np.ones_like(m_abs)
-
-            return lf_callable
-
-        def phi(self, absolute_mag: np.ndarray, z: np.ndarray) -> np.ndarray:
-            """Mark ``phi`` as used."""
-            _ = z
-            self.used_phi = True
-            return np.ones_like(absolute_mag)
-
-    z = np.linspace(0.1, 1.0, 20)
-    lf = FakeLFKitWithBoth()
-
-    luminosity_function_distribution(
-        z,
-        lf,
-        m_bright=14.0,
-        m_lim=22.0,
-        n_m=64,
-        luminosity_distance_mpc_fn=luminosity_distance_mpc,
-        volume_weight_fn=lambda z_arr: np.ones_like(z_arr),
-        normalize=False,
-    )
-
-    assert lf.used_as_callable
-    assert not lf.used_phi
 
 
 @pytest.mark.parametrize(
@@ -554,3 +419,92 @@ def test_negative_volume_weight_raises() -> None:
             luminosity_distance_mpc_fn=luminosity_distance_mpc,
             volume_weight_fn=bad_volume_weight,
         )
+
+
+def test_lfkit_static_schechter() -> None:
+    """Tests that Binny integrates a static LFKit Schechter model correctly."""
+    from lfkit.models import schechter
+
+    z = np.linspace(0.1, 1.0, 50)
+    m = np.linspace(14.0, 22.0, 512)
+
+    lf_kwargs = {
+        "phi_star": 3.0e-3,
+        "m_star": -21.0,
+        "alpha": -1.25,
+    }
+
+    nz = luminosity_function_distribution(
+        z,
+        schechter,
+        m_bright=14.0,
+        m_lim=22.0,
+        n_m=512,
+        luminosity_distance_mpc_fn=luminosity_distance_mpc,
+        volume_weight_fn=np.ones_like,
+        normalize=False,
+        **lf_kwargs,
+    )
+
+    distance_modulus = 5.0 * np.log10(luminosity_distance_mpc(z) * 1.0e5)
+    absolute_mag = m[None, :] - distance_modulus[:, None]
+
+    expected = np.trapezoid(
+        schechter(absolute_mag, **lf_kwargs),
+        x=m,
+        axis=1,
+    )
+
+    np.testing.assert_allclose(nz, expected, rtol=1e-12, atol=0.0)
+
+
+def test_lfkit_evolving_schechter() -> None:
+    """Tests that Binny integrates an evolving LFKit Schechter model correctly."""
+    from lfkit.models import evolving_schechter, schechter
+
+    z = np.linspace(0.1, 0.8, 50)
+    m = np.linspace(14.0, 19.8, 512)
+
+    lf_kwargs = {
+        "phi_model": "linear_p",
+        "phi_kwargs": {"phi_0_star": 0.0038, "p": 2.9},
+        "m_star_model": "linear_q",
+        "m_star_kwargs": {
+            "m_0_star": -20.45,
+            "q": 0.8,
+            "z_ref": 0.1,
+        },
+        "alpha_model": "constant",
+        "alpha_kwargs": {"alpha": -1.49},
+    }
+
+    nz = luminosity_function_distribution(
+        z,
+        evolving_schechter,
+        m_bright=14.0,
+        m_lim=19.8,
+        n_m=512,
+        luminosity_distance_mpc_fn=luminosity_distance_mpc,
+        volume_weight_fn=np.ones_like,
+        normalize=False,
+        **lf_kwargs,
+    )
+
+    distance_modulus = 5.0 * np.log10(luminosity_distance_mpc(z) * 1.0e5)
+    absolute_mag = m[None, :] - distance_modulus[:, None]
+
+    phi_star = 0.0038 * 10.0 ** (0.4 * 2.9 * z)
+    m_star = -20.45 - 0.8 * (z - 0.1)
+
+    expected = np.trapezoid(
+        schechter(
+            absolute_mag,
+            phi_star=phi_star[:, None],
+            m_star=m_star[:, None],
+            alpha=-1.49,
+        ),
+        x=m,
+        axis=1,
+    )
+
+    np.testing.assert_allclose(nz, expected, rtol=1e-12, atol=0.0)

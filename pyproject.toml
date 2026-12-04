@@ -17,13 +17,13 @@ dependencies = [
 
 [project.optional-dependencies]
 lf = [
-  "py-lfkit>=0.1.4",
+  "py-lfkit>=1.1.0",
 ]
 cosmo = [
   "pyccl>=3",
 ]
 lf-cosmo = [
-  "py-lfkit>=0.1.4",
+  "py-lfkit>=1.1.0",
   "pyccl>=3",
 ]
 dev = [
@@ -32,7 +32,7 @@ dev = [
   "pytest-cov>=5",
   "ruff>=0.6",
   "tox>=4.22",
-  "py-lfkit>=0.1.4",
+  "py-lfkit>=1.1.0",
   "pyccl>=3",
 ]
 docs = [
@@ -43,7 +43,7 @@ docs = [
   "sphinx-multiversion",
   "sphinxawesome-theme",
   "furo",
-  "py-lfkit>=0.1.4",
+  "py-lfkit>=1.1.0",
   "pyccl>=3",
 ]
 

@@ -8,11 +8,12 @@ weights the result by a redshift-dependent volume factor.
 The model is intentionally backend-agnostic: distances, volume weights,
 K-corrections, and luminosity functions are supplied as callables. This keeps
 the interface compatible with different cosmology backends and LF
-implementations, including LFKit ``LuminosityFunction`` objects.
+implementations, including LFKit luminosity-function models.
 """
 
 from __future__ import annotations
 
+import inspect
 from collections.abc import Callable
 from typing import Any
 
@@ -97,34 +98,6 @@ def _absolute_magnitude_grid(
     return m_arr[None, :] - distance_modulus[:, None] - k_correction[:, None]
 
 
-def _as_lf_callable(
-    lf: Any,
-) -> tuple[Callable[..., FloatArray], bool]:
-    """Return an LF callable and whether it expects two-dimensional redshift input.
-
-    LFKit ``LuminosityFunction`` objects expose ``_as_callable`` and/or
-    ``phi``. Those interfaces broadcast naturally when redshift is supplied as
-    ``z[:, None]`` against the two-dimensional absolute-magnitude grid.
-
-    Plain callables are left unchanged so existing Binny callables continue to
-    receive the original one-dimensional redshift grid.
-
-    Args:
-        lf: Luminosity-function callable or LFKit-style object.
-
-    Returns:
-        A callable luminosity function and a flag indicating whether redshift
-        should be passed as ``z[:, None]``.
-    """
-    if hasattr(lf, "_as_callable"):
-        return lf._as_callable(), True
-
-    if hasattr(lf, "phi"):
-        return lambda absolute_mag, z: lf.phi(absolute_mag, z), True
-
-    return lf, False
-
-
 def luminosity_function_distribution(
     z: FloatArray,
     lf: Callable[..., FloatArray],
@@ -156,9 +129,11 @@ def luminosity_function_distribution(
         z:
             One-dimensional redshift grid.
         lf:
-            Luminosity-function callable or LFKit ``LuminosityFunction`` object.
-            Plain callables must accept ``lf(M, z, **kwargs)``. LFKit objects
-            are evaluated through their ``_as_callable`` or ``phi`` interface.
+            Static or redshift-dependent luminosity-function callable.
+            Static models accept ``lf(M, **kwargs)`` and evolving models
+            accept ``lf(M, z, **kwargs)``. LFKit models receive a broadcastable
+            redshift column, while other callables receive a one-dimensional
+            redshift grid.
         cosmo:
             Optional PyCCL cosmology object. If supplied, Binny uses its
             CCL-backed luminosity-distance and comoving-volume helpers whenever
@@ -182,7 +157,7 @@ def luminosity_function_distribution(
         normalize:
             If ``True``, normalize the output over the redshift grid.
         **lf_kwargs:
-            Extra keyword arguments passed directly to plain LF callables.
+            Extra keyword arguments passed directly to the luminosity function.
 
     Returns:
         Parent redshift distribution evaluated on ``z``.
@@ -241,13 +216,20 @@ def luminosity_function_distribution(
         k_correction_fn=k_correction_fn,
     )
 
-    lf_callable, wants_2d_z = _as_lf_callable(lf)
-    z_for_lf = z_positive[:, None] if wants_2d_z else z_positive
+    is_lfkit = getattr(lf, "__module__", "").startswith("lfkit.")
+    z_for_lf = z_positive[:, None] if is_lfkit else z_positive
 
-    phi = np.asarray(
-        lf_callable(absolute_magnitude, z_for_lf, **lf_kwargs),
-        dtype=np.float64,
-    )
+    signature = inspect.signature(lf)
+
+    try:
+        signature.bind(absolute_magnitude, z_for_lf, **lf_kwargs)
+    except TypeError:
+        signature.bind(absolute_magnitude, **lf_kwargs)
+        phi = lf(absolute_magnitude, **lf_kwargs)
+    else:
+        phi = lf(absolute_magnitude, z_for_lf, **lf_kwargs)
+
+    phi = np.asarray(phi, dtype=np.float64)
 
     if phi.shape != absolute_magnitude.shape:
         raise ValueError("lf(M, z, ...) must return an array of shape (len(z), n_m).")
