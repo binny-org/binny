@@ -21,6 +21,7 @@ from binny.surveys.survey_presets import (
     list_survey_configs,
     load_survey_config,
     show_survey_config,
+    survey_population_stats,
 )
 
 __all__ = [
@@ -42,4 +43,5 @@ __all__ = [
     "list_survey_configs",
     "load_survey_config",
     "show_survey_config",
+    "survey_population_stats",
 ]

@@ -31,8 +31,6 @@ def test_build_tomo_bins_metadata_includes_optional_notes_and_casts_keys():
         parent_norm=2.5,
         bins_norms={"1": 7.0},
         frac_per_bin={"1": 0.3},
-        density_per_bin={"1": 12.0},
-        count_per_bin={"1": 99.0},
         notes={"hello": "world"},
     )
 
@@ -42,8 +40,6 @@ def test_build_tomo_bins_metadata_includes_optional_notes_and_casts_keys():
     assert meta["bins"]["n_bins"] == 1
     assert meta["bins"]["bins_norms"] == {1: 7.0}
     assert meta["bins"]["frac_per_bin"] == {1: 0.3}
-    assert meta["bins"]["density_per_bin"] == {1: 12.0}
-    assert meta["bins"]["count_per_bin"] == {1: 99.0}
     assert meta["notes"] == {"hello": "world"}
 
 

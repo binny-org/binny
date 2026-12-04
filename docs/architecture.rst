@@ -344,6 +344,18 @@ The namespace also provides utilities for inspecting survey
 configurations and converting between survey area, sky fraction,
 solid angle, and angular number-density units.
 
+The ``survey_population_stats`` interface resolves physical
+population quantities from survey configurations using the
+population statistics API in ``binny.analysis``.
+
+It supports angular density allocation, constant and per-bin
+comoving densities, and aggregation of tabulated counts and
+comoving volumes.
+
+Tomography metadata preserves the relative population contributions,
+while physical densities and counts are handled separately.
+
+
 Survey presets do not constitute a separate numerical
 implementation of tomography.
 

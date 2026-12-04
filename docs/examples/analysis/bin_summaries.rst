@@ -236,7 +236,8 @@ bins.
    population_equipopulated = population_stats(
        tomo_equipopulated.bins,
        tomo_equipopulated.metadata,
-       density_total=30.0,
+       angular_density_total=30.0,
+       fraction_mode="parent",
        decimal_places=3,
    )
 
@@ -249,7 +250,8 @@ bins.
    population_equidistant = population_stats(
        tomo_equidistant.bins,
        tomo_equidistant.metadata,
-       density_total=30.0,
+       angular_density_total=30.0,
+       fraction_mode="parent",
        decimal_places=3,
    )
 

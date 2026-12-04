@@ -58,8 +58,6 @@ def test_build_tomo_bins_metadata_minimal_fields_and_types() -> None:
 
     assert b["bins_norms"] is None
     assert b["frac_per_bin"] is None
-    assert b["density_per_bin"] is None
-    assert b["count_per_bin"] is None
 
     assert meta["inputs"] == inputs
 
@@ -79,8 +77,6 @@ def test_build_tomo_bins_metadata_optional_fields_are_cast_and_present() -> None
         parent_norm=3,
         bins_norms={0: 1, 1: 2.0},
         frac_per_bin={0: 0.25, 1: 0.75},
-        density_per_bin={0: 10, 1: 20},
-        count_per_bin={0: 100, 1: 200},
         notes={"hello": "world", "x": 1},
     )
 
@@ -90,8 +86,6 @@ def test_build_tomo_bins_metadata_optional_fields_are_cast_and_present() -> None
     b = meta["bins"]
     assert b["bins_norms"] == {0: 1.0, 1: 2.0}
     assert b["frac_per_bin"] == {0: 0.25, 1: 0.75}
-    assert b["density_per_bin"] == {0: 10.0, 1: 20.0}
-    assert b["count_per_bin"] == {0: 100.0, 1: 200.0}
 
     assert meta["notes"] == {"hello": "world", "x": 1}
 

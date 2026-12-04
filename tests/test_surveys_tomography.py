@@ -449,3 +449,20 @@ def test_euclid_nominal_tomography(role, expected_n_bins):
         assert np.all(np.isfinite(curve))
         assert np.all(curve >= 0.0)
         assert np.isclose(np.trapezoid(curve, result.z), 1.0)
+
+
+def test_euclid_nominal_spectroscopic_scatter() -> None:
+    """Tests that Euclid uses the intended redshift-dependent scatter."""
+    tomo = build_survey_tomography(
+        "euclid",
+        role="lens",
+        year="nominal",
+        include_tomo_metadata=True,
+    )
+
+    uncertainties = tomo.spec["uncertainties"]
+
+    assert uncertainties["specz_scatter"] is None
+    assert uncertainties["specz_scatter_model"] == "sigma0_plus_sigma1_1pz"
+    assert uncertainties["sigma0"] == 0.0
+    assert uncertainties["sigma1"] == 0.001

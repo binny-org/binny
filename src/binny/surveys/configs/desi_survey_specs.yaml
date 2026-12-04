@@ -143,6 +143,8 @@ tomography:
 
       number_density:
         model: tabulated_comoving
+        z_lower_col: 1
+        z_upper_col: 2
         n_gal_comoving_h3_mpc3_col: 3
         volume_col: 5
         total_count_col: 4
@@ -177,6 +179,8 @@ tomography:
 
       number_density:
         model: tabulated_comoving
+        z_lower_col: 1
+        z_upper_col: 2
         n_gal_comoving_h3_mpc3_col: 3
         volume_col: 5
         total_count_col: 4

@@ -1160,3 +1160,212 @@ equal-width tomographic bins.
       plt.tight_layout(rect=(0, 0, 1, 0.97))
 
 
+
+
+Survey population statistics
+----------------------------
+
+Survey presets can include angular number densities, comoving number
+densities, and tabulated population information.
+
+The :func:`binny.surveys.survey_population_stats` interface retrieves
+these quantities from a constructed tomography.
+
+Population statistics require ``include_tomo_metadata=True`` during
+tomography construction.
+
+
+Angular number densities: LSST
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Angular number densities can be allocated using either the parent
+population or selected population convention.
+
+In this example, the supplied LSST source density is interpreted as
+the total density of the selected population.
+
+.. code-block:: python
+
+   from binny.surveys import (
+       build_survey_tomography,
+       survey_population_stats,
+   )
+
+   source = build_survey_tomography(
+       "lsst",
+       role="source",
+       year="1",
+       include_tomo_metadata=True,
+   )
+
+   population = survey_population_stats(
+       source,
+       fraction_mode="selected",
+   )
+
+   print(population["fractions"])
+   print(population["angular_density_per_bin"])
+
+
+To preserve population contributions relative to the parent
+distribution instead:
+
+.. code-block:: python
+
+   population = survey_population_stats(
+       source,
+       fraction_mode="parent",
+   )
+
+   print(population["angular_density_per_bin"])
+
+
+The appropriate convention depends on the population represented by
+the supplied number density.
+
+
+Catalogue population: LSST DP2
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The LSST DP2 preset records a catalogue density measured before
+the subsequent tomographic selections.
+
+Its parent population convention is therefore specified directly
+in the survey configuration.
+
+.. code-block:: python
+
+   from binny.surveys import (
+       build_survey_tomography,
+       survey_population_stats,
+   )
+
+   source = build_survey_tomography(
+       "lsst",
+       role="source",
+       sample="dp2_r24p5",
+       include_tomo_metadata=True,
+   )
+
+   population = survey_population_stats(source)
+
+   print(population["fraction_mode"])
+   print(population["angular_density_total"])
+   print(population["angular_density_per_bin"])
+
+
+Constant comoving density: DESI
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A survey configuration may specify a constant comoving number density
+that applies independently to each tomographic interval.
+
+.. code-block:: python
+
+   from binny.surveys import (
+       build_survey_tomography,
+       survey_population_stats,
+   )
+
+   lens = build_survey_tomography(
+       "desi",
+       sample="lrg",
+       overrides={"bins": {"edges": [0.4, 0.6, 0.8, 1.0]}},
+       include_tomo_metadata=True,
+   )
+
+   population = survey_population_stats(lens)
+
+   print(population["comoving_density_per_bin"])
+
+
+The constant density is not multiplied by the relative population
+fraction of each bin.
+
+
+Per-bin comoving densities: Euclid
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The Euclid spectroscopic lens preset provides individual comoving
+number densities associated with reference redshift intervals.
+
+.. code-block:: python
+
+   from binny.surveys import (
+       build_survey_tomography,
+       survey_population_stats,
+   )
+
+   lens = build_survey_tomography(
+       "euclid",
+       role="lens",
+       year="nominal",
+       include_tomo_metadata=True,
+   )
+
+   population = survey_population_stats(lens)
+
+   print(population["comoving_density_per_bin"])
+
+
+These densities are associated with the reference bin boundaries
+and cannot be automatically assigned to different redshift intervals.
+
+They are externally supplied densities rather than quantities
+recomputed from the modeled redshift distributions.
+
+
+Tabulated populations: DESI SGC
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The DESI SGC presets contain tabulated galaxy counts, comoving
+volumes, and comoving number densities.
+
+.. code-block:: python
+
+   from binny.surveys import (
+       build_survey_tomography,
+       survey_population_stats,
+   )
+
+   lens = build_survey_tomography(
+       "desi",
+       sample="lrg_sgc",
+       include_tomo_metadata=True,
+   )
+
+   population = survey_population_stats(lens)
+
+   print(population["total_count_per_bin"])
+   print(population["volume_per_bin"])
+   print(population["comoving_density_per_bin"])
+
+
+The tabulated populations can also be aggregated into alternative
+redshift intervals, provided that the requested boundaries align
+with the native table boundaries.
+
+.. code-block:: python
+
+   lens = build_survey_tomography(
+       "desi",
+       sample="lrg_sgc",
+       overrides={"bins": {"edges": [0.4, 0.6, 0.8, 1.1]}},
+       include_tomo_metadata=True,
+   )
+
+   population = survey_population_stats(lens)
+
+   print(population["total_count_per_bin"])
+   print(population["volume_per_bin"])
+   print(population["comoving_density_per_bin"])
+
+
+Counts and volumes are summed over the corresponding native intervals,
+and comoving densities are calculated from their ratio.
+
+Tabulated population statistics retain the footprint and volume
+conventions of the original data.
+
+Arbitrary partial intervals and modified spectroscopic selections
+are not supported by this aggregation procedure.

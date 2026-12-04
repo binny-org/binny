@@ -31,8 +31,8 @@ __all__ = [
     "bin_centers",
     "comoving_density_per_bin",
     "galaxy_fraction_per_bin",
-    "galaxy_count_per_bin",
-    "galaxy_density_per_bin",
+    "angular_count_per_bin",
+    "angular_density_per_bin",
     "in_range_fraction",
     "in_range_fraction_per_bin",
     "peak_flags",
@@ -411,8 +411,27 @@ def peak_flags_per_bin(
     }
 
 
-def galaxy_fraction_per_bin(meta: Mapping[str, Any]) -> dict[int, float]:
-    """Extract and normalize per-bin population fractions from tomo metadata."""
+def galaxy_fraction_per_bin(
+    meta: Mapping[str, Any],
+    *,
+    fraction_mode: str = "parent",
+) -> dict[int, float]:
+    """Extract population fractions from tomography metadata.
+
+    Args:
+        meta: Tomography metadata containing per-bin population fractions.
+        fraction_mode: Parent fractions or normalized selected-bin contributions.
+            Supported values are "parent" and "selected".
+
+    Returns:
+        Mapping from bin index to population fraction.
+
+    Raises:
+        ValueError: If fractions or the fraction mode are invalid.
+    """
+    if fraction_mode not in {"parent", "selected"}:
+        raise ValueError("fraction_mode must be 'parent' or 'selected'.")
+
     bins_meta = meta.get("bins")
 
     if not isinstance(bins_meta, Mapping):
@@ -423,71 +442,89 @@ def galaxy_fraction_per_bin(meta: Mapping[str, Any]) -> dict[int, float]:
     if not isinstance(frac, Mapping):
         raise ValueError("metadata must contain a mapping 'bins.frac_per_bin'.")
 
-    out: dict[int, float] = {int(k): float(v) for k, v in frac.items()}
-    s = float(sum(out.values()))
+    if not frac:
+        raise ValueError("Population fractions must not be empty.")
 
-    if s <= 0.0:
-        raise ValueError("Sum of metadata frac_per_bin must be positive.")
+    out = {int(k): float(v) for k, v in frac.items()}
 
-    return {i: f / s for i, f in out.items()}
+    if len(out) != len(frac):
+        raise ValueError("Population fractions contain duplicate bin indices.")
+
+    if any(not np.isfinite(f) or f < 0.0 for f in out.values()):
+        raise ValueError("Population fractions must be finite and non-negative.")
+
+    if fraction_mode == "parent":
+        return out
+
+    total = float(sum(out.values()))
+
+    if not np.isfinite(total) or total <= 0.0:
+        raise ValueError("Sum of metadata frac_per_bin must be positive and finite.")
+
+    return {i: f / total for i, f in out.items()}
 
 
-def galaxy_count_per_bin(
-    density_per_bin: Mapping[int, float],
-    survey_area: float,
+def angular_count_per_bin(
+    angular_density_per_bin: Mapping[int, float],
+    survey_area_arcmin2: float,
 ) -> dict[int, float]:
-    """Convert per-bin surface densities to effective counts using a survey area.
-
-    Conventions:
-        - ``density_per_bin`` values are in galaxies per square arcminute.
-        - ``survey_area`` is in square arcminutes.
-        - returned counts are dimensionless effective counts.
+    """Convert angular number densities to effective population counts.
 
     Args:
-        density_per_bin: Mapping from bin index to surface density (gal/arcmin^2).
-        survey_area: Survey area (arcmin^2).
+        angular_density_per_bin: Per-bin densities in galaxies per square arcminute.
+        survey_area_arcmin2: Survey area in square arcminutes.
 
     Returns:
-        Mapping from bin index to effective counts.
+        Effective population counts per bin.
 
     Raises:
-        ValueError: If survey_area is not positive.
-        ValueError: If any density is negative.
+        ValueError: If densities or survey area are invalid.
     """
-    if survey_area <= 0.0:
-        raise ValueError("survey_area must be positive.")
+    if not np.isfinite(survey_area_arcmin2) or survey_area_arcmin2 <= 0.0:
+        raise ValueError("survey_area_arcmin2 must be positive and finite.")
 
     out: dict[int, float] = {}
-    for idx, dens in density_per_bin.items():
-        d = float(dens)
-        if d < 0.0:
-            raise ValueError(f"density_per_bin[{idx}] must be non-negative.")
-        out[int(idx)] = d * float(survey_area)
+
+    for idx, density in angular_density_per_bin.items():
+        density = float(density)
+
+        if not np.isfinite(density) or density < 0.0:
+            raise ValueError(f"angular_density_per_bin[{idx}] must be non-negative and finite.")
+
+        out[int(idx)] = density * float(survey_area_arcmin2)
+
     return out
 
 
-def galaxy_density_per_bin(
+def angular_density_per_bin(
     metadata: Mapping[str, Any],
-    density_total: float,
+    angular_density_total: float,
+    *,
+    fraction_mode: str,
 ) -> dict[int, float]:
-    """Computes per-bin surface densities from tomo metadata and total
-    effective density..
+    """Allocate total angular number density across tomographic bins.
 
     Args:
-        metadata: Tomography metadata containing ``metadata["bins"]["frac_per_bin"]``.
-        density_total: Total effective surface density (gal/arcmin^2).
+        metadata: Tomography metadata containing population fractions.
+        angular_density_total: Total density in galaxies per square arcminute.
+        fraction_mode: Population convention of the supplied total density.
+            Supported values are "parent" and "selected".
 
     Returns:
-        Mapping {bin_idx: gal/arcmin^2}.
+        Per-bin angular densities in galaxies per square arcminute.
 
     Raises:
-        ValueError: If density_total is negative.
-        ValueError: If metadata does not contain valid fractions.
+        ValueError: If the density or population fractions are invalid.
     """
-    if density_total < 0.0:
-        raise ValueError("density_total must be non-negative.")
-    frac = galaxy_fraction_per_bin(metadata)
-    return {i: float(density_total) * float(f) for i, f in frac.items()}
+    if not np.isfinite(angular_density_total) or angular_density_total < 0.0:
+        raise ValueError("angular_density_total must be non-negative and finite.")
+
+    fractions = galaxy_fraction_per_bin(
+        metadata,
+        fraction_mode=fraction_mode,
+    )
+
+    return {i: float(angular_density_total) * fraction for i, fraction in fractions.items()}
 
 
 def shape_stats(
@@ -603,15 +640,34 @@ def comoving_density_per_bin(
     total_count_per_bin: Mapping[int, float],
     volume_per_bin: Mapping[int, float],
 ) -> dict[int, float]:
-    """Compute per-bin comoving number densities from counts and volumes."""
+    """Compute per-bin comoving number densities from counts and volumes.
+
+    Args:
+        total_count_per_bin: Galaxy counts in each bin.
+        volume_per_bin: Comoving volumes in (Mpc/h)^3.
+
+    Returns:
+        Per-bin comoving number densities in h^3/Mpc^3.
+
+    Raises:
+        ValueError: If bin indices differ or counts or volumes are invalid.
+    """
+    if set(total_count_per_bin) != set(volume_per_bin):
+        raise ValueError("Counts and volumes must have matching bin indices.")
+
     out: dict[int, float] = {}
 
     for idx, count in total_count_per_bin.items():
-        volume = float(volume_per_bin[int(idx)])
-        if volume <= 0.0:
-            raise ValueError(f"volume_per_bin[{idx}] must be positive.")
+        count = float(count)
+        volume = float(volume_per_bin[idx])
 
-        out[int(idx)] = float(count) / volume
+        if not np.isfinite(count) or count < 0.0:
+            raise ValueError(f"total_count_per_bin[{idx}] must be non-negative and finite.")
+
+        if not np.isfinite(volume) or volume <= 0.0:
+            raise ValueError(f"volume_per_bin[{idx}] must be positive and finite.")
+
+        out[int(idx)] = count / volume
 
     return out
 
@@ -620,120 +676,129 @@ def population_stats(
     bins: Mapping[int, Any],
     metadata: Mapping[str, Any],
     *,
-    density_total: float | None = None,
-    survey_area: float | None = None,
-    normalize_frac: bool = True,
-    rtol: float = 1e-2,
-    atol: float = 1e-3,
+    fraction_mode: str | None = None,
+    angular_density_total: float | None = None,
+    survey_area_arcmin2: float | None = None,
     total_count_per_bin: Mapping[int, float] | None = None,
     volume_per_bin: Mapping[int, float] | None = None,
-    decimal_places: int | None = 2,
+    comoving_density: float | Mapping[int, float] | None = None,
+    decimal_places: int | None = None,
 ) -> dict[str, Any]:
-    """Compute population / normalization statistics for tomographic bins.
+    """Compute population statistics for tomographic bins.
 
-    This function computes quantities that depend on relative bin populations,
-    using metadata produced by Binny's tomo builders.
-
-    The primary input is ``metadata["bins"]["frac_per_bin"]`` (mapping bin index to
-    fraction). Fractions are checked against the bin indices present in
-    ``bins``.
-
-    Optional allocations:
-
-    - If ``density_total`` is provided, return per-bin allocated surface
-      densities in galaxies per square arcminute.
-    - If ``survey_area`` is also provided, return effective counts using the
-      surface density and survey area in square arcminutes.
-    - If ``total_count_per_bin`` and ``volume_per_bin`` are provided, return
-      per-bin comoving densities computed as count divided by volume.
+    Population fractions are obtained from tomography metadata rather than
+    individually normalized bin curves. Selecting a subset of bins does not
+    renormalize their population fractions.
 
     Args:
-        bins: Mapping from bin index to bin curves.
-        metadata: Tomography metadata containing ``metadata["bins"]["frac_per_bin"]``.
-        density_total: Optional total effective surface density in
-            galaxies per square arcminute.
-        survey_area: Optional survey area in square arcminutes. Requires
-            ``density_total``.
-        normalize_frac: If True, renormalize metadata fractions to sum to 1.
-            If False, require they sum to 1 within ``rtol`` and ``atol``.
-        rtol: Relative tolerance for sum-to-one checks when
-            ``normalize_frac=False``.
-        atol: Absolute tolerance for sum-to-one checks when
-            ``normalize_frac=False``.
-        total_count_per_bin: Optional mapping from bin index to total galaxy
-            count in that bin.
-        volume_per_bin: Optional mapping from bin index to comoving volume in
-            that bin.
-        decimal_places: Rounding precision for returned values.
+        bins: Mapping from bin index to bin curve.
+        metadata: Tomography metadata containing population fractions.
+        fraction_mode: Population convention, either "parent" or "selected".
+            Defaults to parent fractions when no angular density is supplied.
+            Must be explicit when angular_density_total is supplied.
+        angular_density_total: Total angular density in galaxies per arcmin^2.
+        survey_area_arcmin2: Survey area in square arcminutes.
+        total_count_per_bin: Galaxy counts per bin.
+        volume_per_bin: Comoving volumes per bin in (Mpc/h)^3.
+        comoving_density: Scalar or per-bin comoving density in h^3/Mpc^3.
+            Mutually exclusive with counts and volumes.
+        decimal_places: Optional rounding precision. None preserves precision.
 
     Returns:
-        Mapping with key ``"fractions"`` and, when requested, surface-density
-        fields, count fields, or comoving-density fields. Comoving densities are
-        returned under ``"density_per_bin"`` with ``"density_unit"`` set to
-        ``"h^3 Mpc^-3"``.
+        Population fractions and available angular densities, effective counts,
+        comoving densities, galaxy counts, and comoving volumes.
 
     Raises:
-        ValueError: If bins is empty.
-        ValueError: If metadata does not contain valid per-bin population fractions.
-        ValueError: If metadata fractions are missing any bin index.
-        ValueError: If ``survey_area`` is provided without ``density_total``.
-        ValueError: If only one of ``total_count_per_bin`` and
-            ``volume_per_bin`` is provided.
-        ValueError: If any requested comoving volume is non-positive.
-        ValueError: If fractions cannot be normalized or validated.
+        ValueError: If population metadata or physical quantities are invalid,
+            or incompatible population inputs are supplied.
     """
-    indices = sorted(int(i) for i in bins.keys())
-    if len(indices) == 0:
+    indices = sorted(int(i) for i in bins)
+
+    if not indices:
         raise ValueError("bins must not be empty.")
 
-    if survey_area is not None and density_total is None:
-        raise ValueError("survey_area requires density_total to compute counts.")
+    if angular_density_total is not None and fraction_mode is None:
+        raise ValueError("angular_density_total requires an explicit fraction_mode.")
 
-    frac_meta = galaxy_fraction_per_bin(metadata)
+    if survey_area_arcmin2 is not None and angular_density_total is None:
+        raise ValueError("survey_area_arcmin2 requires angular_density_total.")
 
-    frac: dict[int, float] = {}
-    for i in indices:
-        if i not in frac_meta:
-            raise ValueError(f"metadata frac_per_bin missing bin index {i}.")
-        frac[i] = float(frac_meta[i])
+    if fraction_mode is None:
+        fraction_mode = "parent"
 
-    s = float(sum(frac.values()))
-    if s <= 0.0:
-        raise ValueError("Sum of per-bin fractions must be positive.")
+    fractions = galaxy_fraction_per_bin(
+        metadata,
+        fraction_mode=fraction_mode,
+    )
 
-    if not normalize_frac:
-        if not np.isclose(s, 1.0, rtol=rtol, atol=atol):
-            raise ValueError(f"normalize_frac=False requires fractions to sum to 1 (got {s}).")
-    else:
-        frac = {i: f / s for i, f in frac.items()}
+    missing = set(indices) - set(fractions)
 
-    out: dict[str, Any] = {"fractions": frac}
+    if missing:
+        raise ValueError(f"metadata frac_per_bin missing bin indices: {sorted(missing)}.")
+
+    out: dict[str, Any] = {
+        "fraction_mode": fraction_mode,
+        "fractions": {i: fractions[i] for i in indices},
+    }
+
+    if comoving_density is not None:
+        if total_count_per_bin is not None or volume_per_bin is not None:
+            raise ValueError("comoving_density cannot be combined with counts and volumes.")
+
+        if isinstance(comoving_density, Mapping):
+            missing = set(indices) - set(comoving_density)
+
+            if missing:
+                raise ValueError(f"comoving_density missing bin indices: {sorted(missing)}.")
+
+            densities = {i: float(comoving_density[i]) for i in indices}
+        else:
+            densities = {i: float(comoving_density) for i in indices}
+
+        if any(not np.isfinite(value) or value < 0.0 for value in densities.values()):
+            raise ValueError("Comoving densities must be non-negative and finite.")
+
+        out["comoving_density_per_bin"] = densities
 
     if total_count_per_bin is not None or volume_per_bin is not None:
         if total_count_per_bin is None or volume_per_bin is None:
             raise ValueError("total_count_per_bin and volume_per_bin must be provided together.")
 
-        counts = {int(i): float(total_count_per_bin[i]) for i in indices}
-        volumes = {int(i): float(volume_per_bin[i]) for i in indices}
+        missing = set(indices) - set(total_count_per_bin)
+
+        if missing:
+            raise ValueError(f"total_count_per_bin missing bin indices: {sorted(missing)}.")
+
+        missing = set(indices) - set(volume_per_bin)
+
+        if missing:
+            raise ValueError(f"volume_per_bin missing bin indices: {sorted(missing)}.")
+
+        counts = {i: float(total_count_per_bin[i]) for i in indices}
+        volumes = {i: float(volume_per_bin[i]) for i in indices}
 
         out["total_count_per_bin"] = counts
         out["volume_per_bin"] = volumes
-        out["density_per_bin"] = comoving_density_per_bin(counts, volumes)
-        out["density_unit"] = "h^3 Mpc^-3"
+        out["comoving_density_per_bin"] = comoving_density_per_bin(counts, volumes)
 
-    if density_total is not None:
-        density_per_bin_all = galaxy_density_per_bin(
+    if angular_density_total is not None:
+        densities = angular_density_per_bin(
             metadata,
-            density_total=float(density_total),
+            angular_density_total,
+            fraction_mode=fraction_mode,
         )
-        density_per_bin = {i: density_per_bin_all[i] for i in indices}
 
-        out["density_total"] = float(density_total)
-        out["density_per_bin"] = density_per_bin
+        densities = {i: densities[i] for i in indices}
 
-        if survey_area is not None:
-            out["survey_area"] = float(survey_area)
-            out["count_per_bin"] = galaxy_count_per_bin(density_per_bin, float(survey_area))
+        out["angular_density_total"] = float(angular_density_total)
+        out["angular_density_per_bin"] = densities
+
+        if survey_area_arcmin2 is not None:
+            out["survey_area_arcmin2"] = float(survey_area_arcmin2)
+            out["angular_count_per_bin"] = angular_count_per_bin(
+                densities,
+                survey_area_arcmin2,
+            )
 
     return round_floats(out, decimal_places)
 

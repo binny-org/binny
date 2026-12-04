@@ -6,12 +6,12 @@ import numpy as np
 import pytest
 
 from binny.analysis.stats import (
+    angular_count_per_bin,
+    angular_density_per_bin,
     bin_centers,
     bin_moments,
     bin_quantiles,
     comoving_density_per_bin,
-    galaxy_count_per_bin,
-    galaxy_density_per_bin,
     galaxy_fraction_per_bin,
     in_range_fraction,
     in_range_fraction_per_bin,
@@ -182,7 +182,7 @@ def test_galaxy_fraction_per_bin_normalizes_and_casts_keys() -> None:
     """Tests that galaxy_fraction_per_bin normalizes and casts keys to int."""
     meta = {"bins": {"frac_per_bin": {"0": 2.0, 1: 6.0}}}
 
-    fracs = galaxy_fraction_per_bin(meta)
+    fracs = galaxy_fraction_per_bin(meta, fraction_mode="selected")
 
     assert set(fracs.keys()) == {0, 1}
     assert np.isclose(sum(fracs.values()), 1.0, atol=1e-12)
@@ -200,13 +200,22 @@ def test_galaxy_fraction_per_bin_raises_if_missing_or_bad() -> None:
     with pytest.raises(ValueError, match=r"must contain a mapping 'bins\.frac_per_bin'"):
         galaxy_fraction_per_bin({"bins": {"frac_per_bin": 123}})
 
+    meta = {"bins": {"frac_per_bin": {0: 0.0, 1: 0.0}}}
+
     msg = "Sum of metadata frac_per_bin must be positive"
     with pytest.raises(ValueError, match=msg):
-        galaxy_fraction_per_bin({"bins": {"frac_per_bin": {0: 0.0, 1: 0.0}}})
+        galaxy_fraction_per_bin(meta, fraction_mode="selected")
 
 
-def test_population_stats_uses_metadata_fractions_and_normalizes_default() -> None:
-    """Tests that population_stats uses metadata fractions and normalizes by default."""
+def test_galaxy_fraction_accepts_empty_parent_population() -> None:
+    """Tests that parent fractions preserve zero population contributions."""
+    meta = {"bins": {"frac_per_bin": {0: 0.0, 1: 0.0}}}
+
+    assert galaxy_fraction_per_bin(meta) == {0: 0.0, 1: 0.0}
+
+
+def test_population_stats_preserves_parent_fractions_by_default() -> None:
+    """Tests that population_stats preserves parent fractions by default."""
     z = _toy_grid()
     bins = {
         0: _normalize_pdf(z, _gaussian(z, 0.6, 0.1)),
@@ -216,7 +225,7 @@ def test_population_stats_uses_metadata_fractions_and_normalizes_default() -> No
 
     out = population_stats(bins, meta)
 
-    assert set(out.keys()) == {"fractions"}
+    assert set(out.keys()) == {"fractions", "fraction_mode"}
     assert np.isclose(sum(out["fractions"].values()), 1.0, atol=1e-12)
     assert out["fractions"][1] > out["fractions"][0]
 
@@ -227,24 +236,26 @@ def test_population_stats_density_and_counts_allocation() -> None:
     bins = {0: _gaussian(z, 0.6, 0.1), 1: _gaussian(z, 1.2, 0.2)}
     meta = {"bins": {"frac_per_bin": {0: 1.0, 1: 3.0}}}
 
-    out = population_stats(bins, meta, density_total=40.0, survey_area=100.0)
+    out = population_stats(
+        bins, meta, angular_density_total=40.0, fraction_mode="selected", survey_area_arcmin2=100.0
+    )
 
     assert np.isclose(sum(out["fractions"].values()), 1.0, atol=1e-12)
-    assert np.isclose(sum(out["density_per_bin"].values()), 40.0, atol=1e-12)
-    total_counts = sum(out["count_per_bin"].values())
+    assert np.isclose(sum(out["angular_density_per_bin"].values()), 40.0, atol=1e-12)
+    total_counts = sum(out["angular_count_per_bin"].values())
     assert np.isclose(total_counts, 40.0 * 100.0, atol=1e-12)
-    assert out["density_per_bin"][1] > out["density_per_bin"][0]
-    assert out["count_per_bin"][1] > out["count_per_bin"][0]
+    assert out["angular_density_per_bin"][1] > out["angular_density_per_bin"][0]
+    assert out["angular_count_per_bin"][1] > out["angular_count_per_bin"][0]
 
 
-def test_population_stats_survey_area_requires_density_total() -> None:
-    """Tests that population_stats rejects survey_area without density_total."""
+def test_population_stats_survey_area_requires_angular_density() -> None:
+    """Tests that population_stats rejects survey_area_arcmin2 without angular_density_total."""
     z = _toy_grid()
     bins = {0: _gaussian(z, 0.6, 0.1)}
     meta = {"bins": {"frac_per_bin": {0: 1.0}}}
 
-    with pytest.raises(ValueError, match="survey_area requires density_total"):
-        population_stats(bins, meta, survey_area=100.0)
+    with pytest.raises(ValueError, match="survey_area_arcmin2 requires angular_density_total"):
+        population_stats(bins, meta, survey_area_arcmin2=100.0)
 
 
 def test_population_stats_missing_bin_index_raises() -> None:
@@ -253,27 +264,27 @@ def test_population_stats_missing_bin_index_raises() -> None:
     bins = {0: _gaussian(z, 0.6, 0.1), 1: _gaussian(z, 1.2, 0.2)}
     meta = {"bins": {"frac_per_bin": {0: 1.0}}}
 
-    with pytest.raises(ValueError, match="missing bin index 1"):
+    with pytest.raises(ValueError, match="missing bin indices"):
         population_stats(bins, meta)
 
 
-def test_galaxy_count_per_bin_converts_with_area() -> None:
-    """Tests that galaxy_count_per_bin converts density * area to counts."""
+def test_angular_count_per_bin_converts_with_area() -> None:
+    """Tests that angular_count_per_bin converts density * area to counts."""
     dens = {0: 2.5, 1: 10.0}
     area = 100.0
 
-    counts = galaxy_count_per_bin(dens, area)
+    counts = angular_count_per_bin(dens, area)
 
     assert counts[0] == pytest.approx(250.0)
     assert counts[1] == pytest.approx(1000.0)
 
 
-def test_galaxy_count_per_bin_raises_on_nonpositive_area() -> None:
-    """Tests that galaxy_count_per_bin raises ValueError for non-positive area."""
+def test_angular_count_per_bin_raises_on_nonpositive_area() -> None:
+    """Tests that angular_count_per_bin raises ValueError for non-positive area."""
     dens = {0: 2.5}
 
-    with pytest.raises(ValueError, match="survey_area must be positive"):
-        galaxy_count_per_bin(dens, 0.0)
+    with pytest.raises(ValueError, match="survey_area_arcmin2 must be positive"):
+        angular_count_per_bin(dens, 0.0)
 
 
 def test_bin_quantiles_returns_expected_keys_and_ordering() -> None:
@@ -454,25 +465,16 @@ def test_peak_flags_height_filter_can_remove_all_peaks() -> None:
     assert out["second_peak_ratio"] is None
 
 
-def test_population_stats_normalize_frac_false_rejects_not_sum_one(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Tests that population_stats rejects non-unit sums when normalize_frac is False."""
-    import binny.analysis.stats as bsmod
+def test_population_stats_preserves_incomplete_parent_population() -> None:
+    """Tests that parent fractions preserve incomplete populations."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.2, 1: 0.2}}}
 
-    def _fake_frac(_meta):
-        return {0: 0.2, 1: 0.2}  # sum = 0.4
+    out = population_stats(bins, meta)
 
-    monkeypatch.setattr(bsmod, "galaxy_fraction_per_bin", _fake_frac)
-
-    z = _toy_grid()
-    bins = {0: _gaussian(z, 0.6, 0.1), 1: _gaussian(z, 1.2, 0.2)}
-    meta = {"bins": {"frac_per_bin": {0: 1.0, 1: 1.0}}}  # doesn't matter now
-
-    with pytest.raises(
-        ValueError, match=r"normalize_frac=False requires" r" fractions to sum to 1"
-    ):
-        population_stats(bins, meta, normalize_frac=False, rtol=0.0, atol=0.0)
+    assert out["fraction_mode"] == "parent"
+    assert out["fractions"] == {0: 0.2, 1: 0.2}
+    assert sum(out["fractions"].values()) == pytest.approx(0.4)
 
 
 def test_shape_stats_edges_info_for_mapping_edges() -> None:
@@ -553,13 +555,13 @@ def test_shape_stats_edges_info_sequence() -> None:
     assert out["edges"]["equidistant_score"] > 0.0
 
 
-def test_population_stats_normalize_frac_false_accepts_sum_one() -> None:
-    """Tests that population_stats accepts fractions that sum to 1 when normalize_frac is False."""
+def test_population_stats_parent_mode_accepts_sum_one() -> None:
+    """Tests that population_stats accepts fractions that sum to 1 in parent mode."""
     z = _toy_grid()
     bins = {0: _gaussian(z, 0.6, 0.1), 1: _gaussian(z, 1.2, 0.2)}
     meta = {"bins": {"frac_per_bin": {0: 0.4, 1: 0.6}}}  # already sums to 1
 
-    out = population_stats(bins, meta, normalize_frac=False, rtol=0.0, atol=0.0)
+    out = population_stats(bins, meta, fraction_mode="parent")
 
     assert out["fractions"][0] == pytest.approx(0.4)
     assert out["fractions"][1] == pytest.approx(0.6)
@@ -571,10 +573,10 @@ def test_population_stats_density_only_no_counts() -> None:
     bins = {0: _gaussian(z, 0.6, 0.1), 1: _gaussian(z, 1.2, 0.2)}
     meta = {"bins": {"frac_per_bin": {0: 1.0, 1: 3.0}}}
 
-    out = population_stats(bins, meta, density_total=40.0)
+    out = population_stats(bins, meta, angular_density_total=40.0, fraction_mode="selected")
 
-    assert "density_per_bin" in out
-    assert "count_per_bin" not in out
+    assert "angular_density_per_bin" in out
+    assert "angular_count_per_bin" not in out
 
 
 def test_in_range_fraction_returns_zero_if_range_has_too_few_grid_points() -> None:
@@ -588,7 +590,7 @@ def test_in_range_fraction_returns_zero_if_range_has_too_few_grid_points() -> No
 def test_galaxy_fraction_per_bin_reads_nested_bins_block() -> None:
     """Tests that galaxy_fraction_per_bin reads nested bins block."""
     meta = {"bins": {"frac_per_bin": {0: 1.0, 1: 1.0}}}
-    fracs = galaxy_fraction_per_bin(meta)
+    fracs = galaxy_fraction_per_bin(meta, fraction_mode="selected")
     assert set(fracs) == {0, 1}
     assert sum(fracs.values()) == pytest.approx(1.0)
 
@@ -660,9 +662,9 @@ def _dummy_bins(n_bins: int = 5) -> dict[int, np.ndarray]:
 
 
 def test_galaxy_fraction_per_bin_equipopulated_known() -> None:
-    """Test that galaxy_fraction_per_bin returns known values for equipopulated bins."""
+    """Tests that galaxy_fraction_per_bin returns known values for equipopulated bins."""
     meta = {"bins": {"frac_per_bin": {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0}}}
-    fr = galaxy_fraction_per_bin(meta)
+    fr = galaxy_fraction_per_bin(meta, fraction_mode="selected")
 
     assert set(fr) == {0, 1, 2, 3, 4}
     assert sum(fr.values()) == pytest.approx(1.0)
@@ -671,24 +673,30 @@ def test_galaxy_fraction_per_bin_equipopulated_known() -> None:
 
 
 def test_population_stats_counts_known_500_over_5_bins() -> None:
-    """Test that population_stats returns known values for known counts."""
+    """Tests that population_stats returns known values for known counts."""
     bins = _dummy_bins(5)
     meta = {"bins": {"frac_per_bin": {i: 1.0 for i in range(5)}}}
 
     N_total = 500.0
-    survey_area = 1.0
-    density_total = N_total / survey_area  # so counts sum to 500
+    survey_area_arcmin2 = 1.0
+    angular_density_total = N_total / survey_area_arcmin2  # so counts sum to 500
 
-    out = population_stats(bins, meta, density_total=density_total, survey_area=survey_area)
+    out = population_stats(
+        bins,
+        meta,
+        angular_density_total=angular_density_total,
+        fraction_mode="selected",
+        survey_area_arcmin2=survey_area_arcmin2,
+    )
 
-    assert out["density_total"] == pytest.approx(density_total)
-    assert out["survey_area"] == pytest.approx(survey_area)
+    assert out["angular_density_total"] == pytest.approx(angular_density_total)
+    assert out["survey_area_arcmin2"] == pytest.approx(survey_area_arcmin2)
     assert sum(out["fractions"].values()) == pytest.approx(1.0)
-    assert sum(out["count_per_bin"].values()) == pytest.approx(N_total)
+    assert sum(out["angular_count_per_bin"].values()) == pytest.approx(N_total)
 
     for i in range(5):
         assert out["fractions"][i] == pytest.approx(0.2)
-        assert out["count_per_bin"][i] == pytest.approx(100.0)
+        assert out["angular_count_per_bin"][i] == pytest.approx(100.0)
 
 
 def test_population_stats_weighted_known_split() -> None:
@@ -697,26 +705,32 @@ def test_population_stats_weighted_known_split() -> None:
     meta = {"bins": {"frac_per_bin": {0: 1.0, 1: 3.0}}}
 
     N_total = 400.0
-    survey_area = 2.0
-    density_total = N_total / survey_area  # 200 per arcmin^2 if area=2 arcmin^2
+    survey_area_arcmin2 = 2.0
+    angular_density_total = N_total / survey_area_arcmin2  # 200 per arcmin^2 if area=2 arcmin^2
 
-    out = population_stats(bins, meta, density_total=density_total, survey_area=survey_area)
+    out = population_stats(
+        bins,
+        meta,
+        angular_density_total=angular_density_total,
+        fraction_mode="selected",
+        survey_area_arcmin2=survey_area_arcmin2,
+    )
 
     assert out["fractions"][0] == pytest.approx(0.25)
     assert out["fractions"][1] == pytest.approx(0.75)
-    assert out["count_per_bin"][0] == pytest.approx(100.0)
-    assert out["count_per_bin"][1] == pytest.approx(300.0)
+    assert out["angular_count_per_bin"][0] == pytest.approx(100.0)
+    assert out["angular_count_per_bin"][1] == pytest.approx(300.0)
 
 
-def test_galaxy_density_and_count_helpers_known_numbers() -> None:
-    """Tests that galaxy_density_per_bin and galaxy_count_per_bin return known values."""
+def test_angular_density_and_count_helpers_known_numbers() -> None:
+    """Tests that angular_density_per_bin and angular_count_per_bin return known values."""
     meta = {"bins": {"frac_per_bin": {0: 1.0, 1: 3.0}}}  # normalized -> 0.25, 0.75
 
-    dens = galaxy_density_per_bin(meta, density_total=40.0)
+    dens = angular_density_per_bin(meta, angular_density_total=40.0, fraction_mode="selected")
     assert dens[0] == pytest.approx(10.0)
     assert dens[1] == pytest.approx(30.0)
 
-    counts = galaxy_count_per_bin(dens, survey_area=100.0)
+    counts = angular_count_per_bin(dens, survey_area_arcmin2=100.0)
     assert counts[0] == pytest.approx(1000.0)
     assert counts[1] == pytest.approx(3000.0)
 
@@ -724,25 +738,25 @@ def test_galaxy_density_and_count_helpers_known_numbers() -> None:
 def test_galaxy_fraction_per_bin_reads_nested_bins_block_known() -> None:
     """Tests that galaxy_fraction_per_bin reads nested bins block."""
     meta = {"bins": {"frac_per_bin": {"0": 2.0, 1: 2.0}}}
-    fr = galaxy_fraction_per_bin(meta)
+    fr = galaxy_fraction_per_bin(meta, fraction_mode="selected")
 
     assert set(fr) == {0, 1}
     assert fr[0] == pytest.approx(0.5)
     assert fr[1] == pytest.approx(0.5)
 
 
-def test_population_stats_density_matches_galaxy_density_helper() -> None:
+def test_population_stats_density_matches_angular_density_helper() -> None:
     """Tests that population_stats uses the same density allocation as the helper."""
     bins = _dummy_bins(2)
     meta = {"bins": {"frac_per_bin": {0: 1.0, 1: 3.0}}}
 
-    out = population_stats(bins, meta, density_total=40.0)
-    expected = galaxy_density_per_bin(meta, density_total=40.0)
+    out = population_stats(bins, meta, angular_density_total=40.0, fraction_mode="selected")
+    expected = angular_density_per_bin(meta, angular_density_total=40.0, fraction_mode="selected")
 
-    assert out["density_per_bin"] == pytest.approx(expected)
+    assert out["angular_density_per_bin"] == pytest.approx(expected)
 
 
-def test_population_stats_density_uses_galaxy_density_helper(
+def test_population_stats_density_uses_angular_density_helper(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Tests that population_stats routes density allocation through the helper."""
@@ -750,25 +764,25 @@ def test_population_stats_density_uses_galaxy_density_helper(
 
     called = {"value": False}
 
-    def fake_galaxy_density_per_bin(metadata, density_total):
+    def fake_angular_density_per_bin(metadata, angular_density_total, **kwargs):
         called["value"] = True
         assert metadata == {"bins": {"frac_per_bin": {0: 1.0, 1: 3.0}}}
-        assert density_total == pytest.approx(40.0)
+        assert angular_density_total == pytest.approx(40.0)
         return {0: 10.0, 1: 30.0}
 
     monkeypatch.setattr(
         bs,
-        "galaxy_density_per_bin",
-        fake_galaxy_density_per_bin,
+        "angular_density_per_bin",
+        fake_angular_density_per_bin,
     )
 
     bins = _dummy_bins(2)
     meta = {"bins": {"frac_per_bin": {0: 1.0, 1: 3.0}}}
 
-    out = bs.population_stats(bins, meta, density_total=40.0)
+    out = bs.population_stats(bins, meta, angular_density_total=40.0, fraction_mode="selected")
 
     assert called["value"] is True
-    assert out["density_per_bin"] == {0: 10.0, 1: 30.0}
+    assert out["angular_density_per_bin"] == {0: 10.0, 1: 30.0}
 
 
 def test_population_stats_density_helper_output_is_restricted_to_bins() -> None:
@@ -776,9 +790,9 @@ def test_population_stats_density_helper_output_is_restricted_to_bins() -> None:
     bins = _dummy_bins(2)
     meta = {"bins": {"frac_per_bin": {0: 1.0, 1: 3.0, 2: 6.0}}}
 
-    out = population_stats(bins, meta, density_total=100.0)
+    out = population_stats(bins, meta, angular_density_total=100.0, fraction_mode="selected")
 
-    assert set(out["density_per_bin"]) == {0, 1}
+    assert set(out["angular_density_per_bin"]) == {0, 1}
 
 
 def test_comoving_density_per_bin_returns_count_over_volume() -> None:
@@ -809,6 +823,7 @@ def test_population_stats_accepts_count_and_volume_per_bin() -> None:
     out = population_stats(
         bins,
         meta,
+        fraction_mode="selected",
         total_count_per_bin={0: 50.0, 1: 120.0},
         volume_per_bin={0: 1000.0, 1: 2000.0},
         decimal_places=None,
@@ -823,9 +838,9 @@ def test_population_stats_accepts_count_and_volume_per_bin() -> None:
     assert out["volume_per_bin"][0] == pytest.approx(1000.0)
     assert out["volume_per_bin"][1] == pytest.approx(2000.0)
 
-    assert out["density_per_bin"][0] == pytest.approx(0.05)
-    assert out["density_per_bin"][1] == pytest.approx(0.06)
-    assert out["density_unit"] == "h^3 Mpc^-3"
+    assert out["comoving_density_per_bin"][0] == pytest.approx(0.05)
+    assert out["comoving_density_per_bin"][1] == pytest.approx(0.06)
+    assert "density_unit" not in out
 
 
 def test_population_stats_count_and_volume_inputs_must_be_paired() -> None:
@@ -869,7 +884,7 @@ def test_population_stats_count_volume_output_restricted_to_requested_bins() -> 
 
     assert set(out["total_count_per_bin"]) == {0, 1}
     assert set(out["volume_per_bin"]) == {0, 1}
-    assert set(out["density_per_bin"]) == {0, 1}
+    assert set(out["comoving_density_per_bin"]) == {0, 1}
 
 
 def test_population_stats_count_volume_branch_rejects_bad_volume() -> None:
@@ -1075,3 +1090,476 @@ def test_parent_stats_uses_supplied_parent_not_bin_sum() -> None:
     assert bin_stats["per_bin"][1]["moments"]["mean"] == pytest.approx(0.8, abs=2e-3)
 
     assert stats["moments"]["mean"] != pytest.approx(bin_stats["per_bin"][0]["moments"]["mean"])
+
+
+@pytest.mark.parametrize("invalid", [-0.1, np.nan, np.inf, -np.inf])
+def test_galaxy_fraction_per_bin_rejects_invalid_values(invalid):
+    """Tests that invalid population weights are rejected."""
+    meta = {"bins": {"frac_per_bin": {0: invalid, 1: 1.0}}}
+
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        galaxy_fraction_per_bin(meta)
+
+
+def test_galaxy_fraction_per_bin_rejects_duplicate_indices():
+    """Tests that duplicate bin indices are rejected after key conversion."""
+    meta = {"bins": {"frac_per_bin": {0: 0.5, "0": 0.5}}}
+
+    with pytest.raises(ValueError, match="duplicate bin indices"):
+        galaxy_fraction_per_bin(meta)
+
+
+def test_population_stats_preserves_small_comoving_densities():
+    """Tests that realistic comoving densities are not rounded to zero."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.3, 1: 0.7}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        total_count_per_bin={0: 500.0, 1: 700.0},
+        volume_per_bin={0: 1e6, 1: 2e6},
+    )
+
+    assert out["comoving_density_per_bin"] == pytest.approx({0: 5e-4, 1: 3.5e-4})
+
+
+def test_population_stats_preserves_parent_density_for_subset():
+    """Tests that selected bins retain their parent population densities."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.1, 1: 0.3, 2: 0.6}}}
+
+    out = population_stats(bins, meta, angular_density_total=100.0, fraction_mode="parent")
+
+    assert out["angular_density_per_bin"] == pytest.approx({0: 10.0, 1: 30.0})
+
+
+@pytest.mark.parametrize("invalid", [-1.0, np.nan, np.inf, -np.inf])
+def test_angular_density_rejects_invalid_total(invalid):
+    """Tests that invalid angular number densities are rejected."""
+    meta = {"bins": {"frac_per_bin": {0: 1.0}}}
+
+    with pytest.raises(ValueError, match="non-negative and finite"):
+        angular_density_per_bin(meta, angular_density_total=invalid, fraction_mode="parent")
+
+
+@pytest.mark.parametrize("invalid", [0.0, -1.0, np.nan, np.inf, -np.inf])
+def test_angular_count_rejects_invalid_area(invalid):
+    """Tests that invalid survey areas are rejected."""
+    with pytest.raises(ValueError, match="positive and finite"):
+        angular_count_per_bin({0: 10.0}, survey_area_arcmin2=invalid)
+
+
+@pytest.mark.parametrize("invalid", [-1.0, np.nan, np.inf, -np.inf])
+def test_angular_count_rejects_invalid_density(invalid):
+    """Tests that invalid per-bin angular densities are rejected."""
+    with pytest.raises(ValueError, match="non-negative and finite"):
+        angular_count_per_bin({0: invalid}, survey_area_arcmin2=100.0)
+
+
+@pytest.mark.parametrize("invalid", [-1.0, np.nan, np.inf, -np.inf])
+def test_comoving_density_rejects_invalid_counts(invalid):
+    """Tests that invalid galaxy counts are rejected."""
+    with pytest.raises(ValueError, match="non-negative and finite"):
+        comoving_density_per_bin({0: invalid}, {0: 1e6})
+
+
+@pytest.mark.parametrize("invalid", [0.0, -1.0, np.nan, np.inf, -np.inf])
+def test_comoving_density_rejects_invalid_volumes(invalid):
+    """Tests that invalid comoving volumes are rejected."""
+    with pytest.raises(ValueError, match="positive and finite"):
+        comoving_density_per_bin({0: 500.0}, {0: invalid})
+
+
+def test_comoving_density_rejects_mismatched_indices():
+    """Tests that counts and volumes must describe the same bins."""
+    with pytest.raises(ValueError, match="matching bin indices"):
+        comoving_density_per_bin({0: 500.0}, {1: 1e6})
+
+
+def test_comoving_density_accepts_zero_counts():
+    """Tests that empty populations have zero comoving density."""
+    assert comoving_density_per_bin({0: 0.0}, {0: 1e6}) == {0: 0.0}
+
+
+def test_comoving_density_uses_individual_bin_volumes():
+    """Tests that comoving densities account for different bin volumes."""
+    counts = {0: 500.0, 1: 500.0}
+    volumes = {0: 1e6, 1: 2e6}
+
+    assert comoving_density_per_bin(counts, volumes) == pytest.approx({0: 5e-4, 1: 2.5e-4})
+
+
+def test_population_stats_explicit_angular_density() -> None:
+    """Tests that angular densities have explicit output fields."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.25, 1: 0.75}}}
+
+    out = population_stats(bins, meta, angular_density_total=40.0, fraction_mode="parent")
+
+    assert out["angular_density_total"] == 40.0
+    assert out["angular_density_per_bin"] == {0: 10.0, 1: 30.0}
+    assert "density_unit" not in out
+    assert "density_per_bin" not in out
+    assert "comoving_density_per_bin" not in out
+
+
+def test_population_stats_explicit_comoving_density() -> None:
+    """Tests that comoving densities have explicit output fields."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.25, 1: 0.75}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        total_count_per_bin={0: 500.0, 1: 1500.0},
+        volume_per_bin={0: 1e6, 1: 2e6},
+    )
+
+    assert out["comoving_density_per_bin"] == pytest.approx({0: 5e-4, 1: 7.5e-4})
+    assert "density_unit" not in out
+    assert "density_per_bin" not in out
+    assert "angular_density_per_bin" not in out
+
+
+def test_population_stats_preserves_both_density_conventions() -> None:
+    """Tests that angular and comoving densities coexist without overwriting."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.25, 1: 0.75}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        angular_density_total=40.0,
+        fraction_mode="parent",
+        survey_area_arcmin2=50.0,
+        total_count_per_bin={0: 500.0, 1: 1500.0},
+        volume_per_bin={0: 1e6, 1: 2e6},
+    )
+
+    assert out["angular_density_per_bin"] == {0: 10.0, 1: 30.0}
+    assert out["comoving_density_per_bin"] == pytest.approx({0: 5e-4, 1: 7.5e-4})
+    assert out["angular_count_per_bin"] == {0: 500.0, 1: 1500.0}
+    assert out["total_count_per_bin"] == {0: 500.0, 1: 1500.0}
+    assert "density_per_bin" not in out
+    assert "density_unit" not in out
+
+
+def test_population_stats_constant_comoving_density() -> None:
+    """Tests that constant comoving density is independent of population fractions."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.2, 1: 0.8}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        comoving_density=5e-4,
+    )
+
+    assert out["fractions"] == {0: 0.2, 1: 0.8}
+    assert out["comoving_density_per_bin"] == {0: 5e-4, 1: 5e-4}
+    assert "density_unit" not in out
+
+
+def test_population_stats_supplied_per_bin_comoving_density() -> None:
+    """Tests that explicitly supplied comoving densities are preserved."""
+    bins = _dummy_bins(4)
+    meta = {"bins": {"frac_per_bin": {i: 0.25 for i in range(4)}}}
+
+    densities = {
+        0: 6.86e-4,
+        1: 5.58e-4,
+        2: 4.21e-4,
+        3: 2.61e-4,
+    }
+
+    out = population_stats(
+        bins,
+        meta,
+        comoving_density=densities,
+    )
+
+    assert out["comoving_density_per_bin"] == densities
+
+
+def test_population_stats_supplied_comoving_and_angular_density() -> None:
+    """Tests that supplied comoving and angular densities remain independent."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.25, 1: 0.75}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        angular_density_total=40.0,
+        fraction_mode="parent",
+        comoving_density=5e-4,
+    )
+
+    assert out["angular_density_per_bin"] == {0: 10.0, 1: 30.0}
+    assert out["comoving_density_per_bin"] == {0: 5e-4, 1: 5e-4}
+    assert "density_per_bin" not in out
+
+
+def test_population_stats_comoving_density_missing_bin() -> None:
+    """Tests that supplied comoving densities cover all requested bins."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.5, 1: 0.5}}}
+
+    with pytest.raises(ValueError, match="missing bin indices"):
+        population_stats(
+            bins,
+            meta,
+            comoving_density={0: 5e-4},
+        )
+
+
+@pytest.mark.parametrize("invalid", [-1.0, np.nan, np.inf, -np.inf])
+def test_population_stats_invalid_constant_comoving_density(invalid) -> None:
+    """Tests that invalid constant comoving densities are rejected."""
+    bins = _dummy_bins(1)
+    meta = {"bins": {"frac_per_bin": {0: 1.0}}}
+
+    with pytest.raises(ValueError, match="non-negative and finite"):
+        population_stats(bins, meta, comoving_density=invalid)
+
+
+@pytest.mark.parametrize("invalid", [-1.0, np.nan, np.inf, -np.inf])
+def test_population_stats_invalid_per_bin_comoving_density(invalid) -> None:
+    """Tests that invalid per-bin comoving densities are rejected."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.5, 1: 0.5}}}
+
+    with pytest.raises(ValueError, match="non-negative and finite"):
+        population_stats(
+            bins,
+            meta,
+            comoving_density={0: 5e-4, 1: invalid},
+        )
+
+
+def test_population_stats_rejects_conflicting_comoving_inputs() -> None:
+    """Tests that competing comoving density specifications are rejected."""
+    bins = _dummy_bins(1)
+    meta = {"bins": {"frac_per_bin": {0: 1.0}}}
+
+    with pytest.raises(ValueError, match="cannot be combined"):
+        population_stats(
+            bins,
+            meta,
+            comoving_density=5e-4,
+            total_count_per_bin={0: 500.0},
+            volume_per_bin={0: 1e6},
+        )
+
+
+def test_population_stats_accepts_zero_comoving_density() -> None:
+    """Tests that zero comoving number density is physically permitted."""
+    bins = _dummy_bins(1)
+    meta = {"bins": {"frac_per_bin": {0: 1.0}}}
+
+    out = population_stats(bins, meta, comoving_density=0.0)
+
+    assert out["comoving_density_per_bin"] == {0: 0.0}
+
+
+def test_population_stats_supplied_comoving_density_subset() -> None:
+    """Tests that supplied densities are restricted to requested bins."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.2, 1: 0.3, 2: 0.5}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        comoving_density={0: 5e-4, 1: 3e-4, 2: 1e-4},
+    )
+
+    assert out["comoving_density_per_bin"] == {0: 5e-4, 1: 3e-4}
+
+
+def test_population_stats_subset_preserves_parent_fractions() -> None:
+    """Tests that selecting bins does not change their population fractions."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.1, 1: 0.3, 2: 0.6}}}
+
+    out = population_stats(bins, meta, angular_density_total=100.0, fraction_mode="parent")
+
+    assert out["fractions"] == pytest.approx({0: 0.1, 1: 0.3})
+    assert sum(out["fractions"].values()) == pytest.approx(0.4)
+    assert out["angular_density_per_bin"] == pytest.approx({0: 10.0, 1: 30.0})
+
+
+def test_population_stats_subset_normalizes_full_population() -> None:
+    """Tests that unnormalized weights are normalized before bin selection."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 1.0, 1: 3.0, 2: 6.0}}}
+
+    out = population_stats(bins, meta, fraction_mode="selected")
+
+    assert out["fractions"] == pytest.approx({0: 0.1, 1: 0.3})
+
+
+def test_population_stats_subset_without_normalization() -> None:
+    """Tests that normalization validation applies to the full population."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.1, 1: 0.3, 2: 0.6}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        fraction_mode="parent",
+    )
+
+    assert out["fractions"] == pytest.approx({0: 0.1, 1: 0.3})
+
+
+def test_population_stats_subset_preserves_counts() -> None:
+    """Tests that selecting bins preserves their original galaxy counts."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.1, 1: 0.3, 2: 0.6}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        angular_density_total=100.0,
+        fraction_mode="parent",
+        survey_area_arcmin2=50.0,
+    )
+
+    assert out["angular_count_per_bin"] == pytest.approx({0: 500.0, 1: 1500.0})
+
+
+def test_population_stats_subset_accepts_empty_population_bin() -> None:
+    """Tests that a selected zero-population bin retains its zero fraction."""
+    bins = _dummy_bins(1)
+    meta = {"bins": {"frac_per_bin": {0: 0.0, 1: 1.0}}}
+
+    out = population_stats(bins, meta, angular_density_total=100.0, fraction_mode="parent")
+
+    assert out["fractions"] == {0: 0.0}
+    assert out["angular_density_per_bin"] == {0: 0.0}
+
+
+def test_galaxy_fraction_preserves_incomplete_population() -> None:
+    """Tests that absolute fractions preserve incomplete populations."""
+    meta = {"bins": {"frac_per_bin": {0: 0.2, 1: 0.5}}}
+
+    out = galaxy_fraction_per_bin(meta, fraction_mode="parent")
+
+    assert out == {0: 0.2, 1: 0.5}
+    assert sum(out.values()) == pytest.approx(0.7)
+
+
+def test_galaxy_fraction_preserves_empty_population() -> None:
+    """Tests that a completely rejected population has zero fractions."""
+    meta = {"bins": {"frac_per_bin": {0: 0.0, 1: 0.0}}}
+
+    assert galaxy_fraction_per_bin(meta, fraction_mode="parent") == {
+        0: 0.0,
+        1: 0.0,
+    }
+
+
+def test_galaxy_fraction_preserves_overlapping_parent_population() -> None:
+    """Tests that overlapping populations may have fractions summing above one."""
+    meta = {"bins": {"frac_per_bin": {0: 0.6, 1: 0.6}}}
+
+    out = galaxy_fraction_per_bin(meta, fraction_mode="parent")
+
+    assert out == {0: 0.6, 1: 0.6}
+    assert sum(out.values()) == pytest.approx(1.2)
+
+
+def test_angular_density_preserves_incomplete_population() -> None:
+    """Tests that parent angular densities retain selection losses."""
+    meta = {"bins": {"frac_per_bin": {0: 0.2, 1: 0.5}}}
+
+    out = angular_density_per_bin(
+        meta,
+        angular_density_total=100.0,
+        fraction_mode="parent",
+    )
+
+    assert out == {0: 20.0, 1: 50.0}
+
+
+def test_population_stats_preserves_selection_losses() -> None:
+    """Tests that incomplete selections preserve physical densities and counts."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.2, 1: 0.5}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        angular_density_total=100.0,
+        survey_area_arcmin2=10.0,
+        fraction_mode="parent",
+    )
+
+    assert out["fractions"] == {0: 0.2, 1: 0.5}
+    assert out["angular_density_per_bin"] == {0: 20.0, 1: 50.0}
+    assert out["angular_count_per_bin"] == {0: 200.0, 1: 500.0}
+
+
+def test_population_stats_normalizes_selected_population() -> None:
+    """Tests that selected-sample densities can be allocated conditionally."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.2, 1: 0.5}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        angular_density_total=70.0,
+        fraction_mode="selected",
+    )
+
+    assert sum(out["fractions"].values()) == pytest.approx(1.0)
+    assert out["angular_density_per_bin"] == pytest.approx({0: 20.0, 1: 50.0})
+
+
+def test_population_stats_preserves_incomplete_subset() -> None:
+    """Tests that selecting bins does not redistribute rejected populations."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.1, 1: 0.2, 2: 0.3}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        angular_density_total=100.0,
+        fraction_mode="parent",
+    )
+
+    assert out["fractions"] == {0: 0.1, 1: 0.2}
+    assert out["angular_density_per_bin"] == {0: 10.0, 1: 20.0}
+
+
+def test_population_stats_requires_explicit_angular_fraction_mode() -> None:
+    """Tests that angular density allocation requires a population convention."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.2, 1: 0.5}}}
+
+    with pytest.raises(ValueError, match="requires an explicit fraction_mode"):
+        population_stats(bins, meta, angular_density_total=100.0)
+
+
+def test_galaxy_fraction_rejects_invalid_mode() -> None:
+    """Tests that unsupported population conventions are rejected."""
+    meta = {"bins": {"frac_per_bin": {0: 0.2, 1: 0.5}}}
+
+    with pytest.raises(ValueError, match="fraction_mode must be"):
+        galaxy_fraction_per_bin(meta, fraction_mode="invalid")
+
+
+def test_population_stats_overlapping_angular_populations() -> None:
+    """Tests that overlapping parent populations retain their contributions."""
+    bins = _dummy_bins(2)
+    meta = {"bins": {"frac_per_bin": {0: 0.6, 1: 0.6}}}
+
+    out = population_stats(
+        bins,
+        meta,
+        angular_density_total=100.0,
+        fraction_mode="parent",
+    )
+
+    assert out["angular_density_per_bin"] == {0: 60.0, 1: 60.0}
+    assert sum(out["fractions"].values()) == pytest.approx(1.2)
