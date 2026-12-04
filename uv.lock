@@ -2245,6 +2245,7 @@ dependencies = [
     { name = "matplotlib", version = "3.11.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "numpy", version = "2.4.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "py-lfkit" },
     { name = "pyyaml" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "scipy", version = "1.17.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -2256,7 +2257,6 @@ cosmo = [
 ]
 dev = [
     { name = "bump-my-version" },
-    { name = "py-lfkit" },
     { name = "pyccl" },
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -2267,7 +2267,6 @@ docs = [
     { name = "cmasher", version = "1.9.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "cmasher", version = "1.9.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "furo" },
-    { name = "py-lfkit" },
     { name = "pyccl" },
     { name = "sphinx" },
     { name = "sphinx-copybutton" },
@@ -2275,13 +2274,6 @@ docs = [
     { name = "sphinx-design", version = "0.7.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "sphinx-multiversion" },
     { name = "sphinxawesome-theme" },
-]
-lf = [
-    { name = "py-lfkit" },
-]
-lf-cosmo = [
-    { name = "py-lfkit" },
-    { name = "pyccl" },
 ]
 
 [package.metadata]
@@ -2292,14 +2284,10 @@ requires-dist = [
     { name = "furo", marker = "extra == 'docs'" },
     { name = "matplotlib" },
     { name = "numpy" },
-    { name = "py-lfkit", marker = "extra == 'dev'", specifier = ">=1.1.0" },
-    { name = "py-lfkit", marker = "extra == 'docs'", specifier = ">=1.1.0" },
-    { name = "py-lfkit", marker = "extra == 'lf'", specifier = ">=1.1.0" },
-    { name = "py-lfkit", marker = "extra == 'lf-cosmo'", specifier = ">=1.1.0" },
+    { name = "py-lfkit", specifier = ">=1.1.0" },
     { name = "pyccl", marker = "extra == 'cosmo'", specifier = ">=3" },
     { name = "pyccl", marker = "extra == 'dev'", specifier = ">=3" },
     { name = "pyccl", marker = "extra == 'docs'", specifier = ">=3" },
-    { name = "pyccl", marker = "extra == 'lf-cosmo'", specifier = ">=3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5" },
     { name = "pyyaml" },
@@ -2312,7 +2300,7 @@ requires-dist = [
     { name = "sphinxawesome-theme", marker = "extra == 'docs'" },
     { name = "tox", marker = "extra == 'dev'", specifier = ">=4.22" },
 ]
-provides-extras = ["lf", "cosmo", "lf-cosmo", "dev", "docs"]
+provides-extras = ["cosmo", "dev", "docs"]
 
 [[package]]
 name = "pyccl"
