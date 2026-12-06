@@ -970,6 +970,144 @@ elsewhere.
    print("Resolved n_bins:", specz_result.spec["bins"]["n_bins"])
 
 
+Conditional spectroscopic-redshift probability density
+------------------------------------------------------
+
+The continuous spectroscopic measurement model can be evaluated directly
+without constructing tomographic bins using
+:func:`~binny.binning.specz.specz_probability_density`.
+
+The following examples illustrate the conditional density
+:math:`p(z_{\mathrm{sp}}\mid z)` for different measurement-scatter
+prescriptions.
+
+
+Constant and redshift-dependent scatter
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For constant scatter, the Gaussian measurement density has the same
+width at every true redshift.
+For redshift-dependent scatter, the width increases with true redshift
+according to the selected scatter parameters.
+
+.. plot::
+   :include-source: True
+   :width: 760
+
+   import matplotlib.pyplot as plt
+   import numpy as np
+
+   from binny.binning import specz_probability_density
+   from binny.style import get_colors
+
+   z = np.array([0.2, 0.5, 0.8])
+   z_sp = np.linspace(0.0, 1.0, 5001)
+
+   constant = specz_probability_density(
+       z[:, None],
+       z_sp[None, :],
+       specz_scatter=0.005,
+   )
+
+   evolving = specz_probability_density(
+       z[:, None],
+       z_sp[None, :],
+       sigma0=0.001,
+       sigma1=0.003,
+   )
+
+   colors = get_colors(len(z))
+
+   fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), sharey=True)
+
+   for i, color in enumerate(colors):
+       axes[0].plot(
+           z_sp,
+           constant[i],
+           color=color,
+           label=rf"$z={z[i]:.1f}$",
+       )
+       axes[1].plot(
+           z_sp,
+           evolving[i],
+           color=color,
+           label=rf"$z={z[i]:.1f}$",
+       )
+
+   axes[0].set_title("Constant scatter")
+   axes[1].set_title("Redshift-dependent scatter")
+   axes[0].set_ylabel(r"$p(z_{\mathrm{sp}}\mid z)$")
+
+   for ax in axes:
+       ax.set_xlabel(r"Spectroscopic redshift $z_{\mathrm{sp}}$")
+       ax.legend(frameon=False)
+       ax.set_xlim(0.1, 0.9)
+
+   plt.tight_layout()
+
+
+Two-dimensional conditional density
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Evaluating the density on broadcast redshift grids reveals the
+relationship between true and measured spectroscopic redshift.
+
+The density is concentrated around the diagonal
+:math:`z_{\mathrm{sp}}=z`, reflecting the unbiased Gaussian
+measurement model.
+
+.. plot::
+   :include-source: True
+   :width: 600
+
+   import matplotlib.pyplot as plt
+   import numpy as np
+
+   from binny.binning import specz_probability_density
+   from binny.style import cmap
+
+   z = np.linspace(0.0, 1.0, 501)
+   z_sp = np.linspace(-0.05, 1.05, 1001)
+
+   density = specz_probability_density(
+       z[:, None],
+       z_sp[None, :],
+       sigma0=0.003,
+       sigma1=0.005,
+   )
+
+   fig, ax = plt.subplots(figsize=(7, 5.5))
+
+   mesh = ax.pcolormesh(
+       z,
+       z_sp,
+       density.T,
+       shading="auto",
+       cmap=cmap,
+   )
+
+   ax.plot(
+       z,
+       z,
+       color="k",
+       linestyle="--",
+       linewidth=0.8,
+       alpha=0.6,
+   )
+
+   ax.set_xlabel(r"True redshift $z$")
+   ax.set_ylabel(r"Spectroscopic redshift $z_{\mathrm{sp}}$")
+   ax.set_title("Conditional spectroscopic-redshift density")
+
+   fig.colorbar(mesh, ax=ax, label=r"$p(z_{\mathrm{sp}}\mid z)$")
+
+   plt.tight_layout()
+
+The continuous density describes measurement scatter only.
+Completeness and catastrophic bin reassignment are handled separately
+by the spectroscopic tomographic response model.
+
+
 Notes
 -----
 
