@@ -1,4 +1,4 @@
-"""Photometric-redshift tomographic assignment probabilities."""
+"""Photometric-redshift probability densities and assignment probabilities."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ __all__ = [
     "true_redshift_distribution",
     "photoz_assignment",
     "photoz_assignment_probability",
+    "photoz_probability_density",
 ]
 
 
@@ -73,6 +74,92 @@ def _broadcast_photoz_params(
         }
         for i in range(n_bins)
     ]
+
+
+def photoz_probability_density(
+    z: FloatArray,
+    z_ph: FloatArray,
+    scatter_scale: float,
+    mean_offset: float,
+    *,
+    mean_scale: float = 1.0,
+    outlier_frac: float = 0.0,
+    outlier_scatter_scale: float | None = None,
+    outlier_mean_offset: float = 0.0,
+    outlier_mean_scale: float = 1.0,
+) -> FloatArray:
+    """Evaluate the conditional photometric-redshift probability density.
+
+    The density is modeled as a Gaussian core with an optional Gaussian
+    outlier component. True and photometric redshifts follow NumPy
+    broadcasting rules.
+
+    Args:
+        z: True-redshift values.
+        z_ph: Photometric-redshift values.
+        scatter_scale: Core Gaussian scatter scale.
+        mean_offset: Core Gaussian mean offset.
+        mean_scale: Core Gaussian mean scale.
+        outlier_frac: Outlier mixture fraction.
+        outlier_scatter_scale: Outlier Gaussian scatter scale.
+        outlier_mean_offset: Outlier Gaussian mean offset.
+        outlier_mean_scale: Outlier Gaussian mean scale.
+
+    Returns:
+        Conditional probability density with the broadcast shape of
+        the true and photometric redshift inputs.
+
+    Raises:
+        ValueError: If the photo-z parameters are invalid or an active
+            Gaussian component has zero scatter.
+    """
+    z_arr = np.asarray(z, dtype=float)
+    z_ph_arr = np.asarray(z_ph, dtype=float)
+
+    if not (0.0 <= outlier_frac <= 1.0):
+        raise ValueError("outlier_frac must lie in [0, 1].")
+
+    if mean_scale <= 0.0:
+        raise ValueError("mean_scale must be > 0.")
+
+    if scatter_scale < 0.0:
+        raise ValueError("scatter_scale must be >= 0.")
+
+    if outlier_frac < 1.0 and scatter_scale == 0.0:
+        raise ValueError(
+            "scatter_scale must be > 0 for an active core density. "
+            "Zero scatter corresponds to a Dirac delta."
+        )
+
+    if outlier_frac > 0.0:
+        if outlier_mean_scale <= 0.0:
+            raise ValueError("outlier_mean_scale must be > 0.")
+
+        if outlier_scatter_scale is None:
+            raise ValueError("outlier_scatter_scale must be set when outlier_frac > 0.")
+
+        if outlier_scatter_scale <= 0.0:
+            raise ValueError(
+                "outlier_scatter_scale must be > 0 for an active outlier "
+                "density. Zero scatter corresponds to a Dirac delta."
+            )
+
+    density = np.zeros(np.broadcast_shapes(z_arr.shape, z_ph_arr.shape))
+    sqrt2pi = np.sqrt(2.0 * np.pi)
+
+    if outlier_frac < 1.0:
+        mu = mean_scale * z_arr - mean_offset
+        sigma = np.maximum(scatter_scale * (1.0 + z_arr), 1e-10)
+        residual = (z_ph_arr - mu) / sigma
+        density += (1.0 - outlier_frac) * np.exp(-0.5 * residual**2) / (sqrt2pi * sigma)
+
+    if outlier_frac > 0.0:
+        mu = outlier_mean_scale * z_arr - outlier_mean_offset
+        sigma = np.maximum(outlier_scatter_scale * (1.0 + z_arr), 1e-10)
+        residual = (z_ph_arr - mu) / sigma
+        density += outlier_frac * np.exp(-0.5 * residual**2) / (sqrt2pi * sigma)
+
+    return density
 
 
 def photoz_assignment_probability(

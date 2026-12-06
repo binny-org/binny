@@ -16,6 +16,8 @@ tomographic bins.
 
 The main ideas illustrated are:
 
+- evaluating conditional photometric-redshift densities,
+- connecting conditional densities to tomographic assignment probabilities,
 - building photo-z bins from a parent :math:`n(z)`,
 - comparing binning schemes,
 - changing the number of bins,
@@ -114,7 +116,8 @@ Tomographic bins can be defined in different ways. The two most common
 approaches are **equidistant bins**, where the redshift interval is split
 uniformly, and **equipopulated bins**, where each bin contains roughly the
 same number of galaxies. The example below compares these two strategies
-using the same parent distribution and photo-z uncertainty model.
+using the same parent distribution, redshift range, and photo-z
+uncertainty model.
 
 .. plot::
    :include-source: True
@@ -167,7 +170,11 @@ using the same parent distribution and photo-z uncertainty model.
 
    equipopulated_spec = {
        "kind": "photoz",
-       "bins": {"scheme": "equipopulated", "n_bins": 4},
+       "bins": {
+           "scheme": "equipopulated",
+           "n_bins": 4,
+           "range": (0.2, 1.2),
+       },
        "uncertainties": common_uncertainties,
        "normalize_bins": True,
    }
@@ -344,10 +351,10 @@ edges look less sharp.
 Mean offset
 ~~~~~~~~~~~
 
-This parameter adds a systematic shift to the mean observed photo-z at
-fixed true redshift. A positive ``mean_offset`` moves galaxies toward higher
-observed redshift than their true redshift, while a negative value would
-move them lower.
+This parameter introduces a systematic offset in the mean observed
+photometric redshift at fixed true redshift.
+A positive ``mean_offset`` decreases the mean observed redshift,
+while a negative value increases it.
 
 .. plot::
    :include-source: True
@@ -484,10 +491,10 @@ with true redshift, while values below ``1`` make that increase weaker.
 
    fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.6), sharey=True)
 
-   plot_bins(axes[0], z, unit_scale_result.bins, "mean_scale=1.0")
+   plot_bins(axes[0], z, unit_scale_result.bins, "mean_scale = 1.00")
    axes[0].set_ylabel(r"Normalized $n_i(z)$")
 
-   plot_bins(axes[1], z, stretched_scale_result.bins, "mean_scale=1.5")
+   plot_bins(axes[1], z, stretched_scale_result.bins, "mean_scale = 1.50")
 
    plt.tight_layout()
 
@@ -565,7 +572,7 @@ which creates broader tails and stronger leakage between bins.
    plot_bins(axes[0], z, no_outliers_result.bins, "outlier_frac = 0.00")
    axes[0].set_ylabel(r"Normalized $n_i(z)$")
 
-   plot_bins(axes[1], z, with_outliers_result.bins, "outlier_frac = 0.08")
+   plot_bins(axes[1], z, with_outliers_result.bins, "outlier_frac = 0.20")
 
    plt.tight_layout()
 
@@ -657,8 +664,9 @@ Outlier mean offset
 
 This parameter shifts the mean observed redshift of the outlier
 population relative to the main photo-z population.
-Increasing ``outlier_mean_offset`` moves the outlier population farther
-from the redshift range occupied by the main population.
+Increasing ``outlier_mean_offset`` shifts the mean observed redshift
+of the outlier population toward lower values.
+Decreasing it shifts the mean toward higher values.
 
 .. plot::
    :include-source: True
@@ -729,7 +737,7 @@ from the redshift range occupied by the main population.
    plot_bins(axes[0], z, small_outlier_shift_result.bins, "outlier_mean_offset = 0.02")
    axes[0].set_ylabel(r"Normalized $n_i(z)$")
 
-   plot_bins(axes[1], z, large_outlier_shift_result.bins, "outlier_mean_offset = 0.12")
+   plot_bins(axes[1], z, large_outlier_shift_result.bins, "outlier_mean_offset = 0.20")
 
    plt.tight_layout()
 
@@ -795,7 +803,7 @@ more quickly or more slowly with redshift.
        "bins": {"scheme": "equipopulated", "n_bins": 4},
        "uncertainties": {
            "scatter_scale": 0.04,
-           "outlier_frac": 0.06,
+           "outlier_frac": 0.2,
            "outlier_scatter_scale": 0.25,
            "outlier_mean_offset": 0.06,
            "outlier_mean_scale": 1.5,
@@ -811,7 +819,7 @@ more quickly or more slowly with redshift.
    plot_bins(axes[0], z, unit_outlier_scale_result.bins, "outlier_mean_scale = 1.00")
    axes[0].set_ylabel(r"Normalized $n_i(z)$")
 
-   plot_bins(axes[1], z, stretched_outlier_scale_result.bins, "outlier_mean_scale = 1.15")
+   plot_bins(axes[1], z, stretched_outlier_scale_result.bins, "outlier_mean_scale = 1.50")
 
    plt.tight_layout()
 
@@ -1104,6 +1112,277 @@ programmatically.
    print("parent shape:", result.nz.shape)
    print("bin 0 shape:", result.bins[0].shape)
    print("resolved scheme:", result.spec["bins"]["scheme"])
+
+
+Conditional photometric-redshift density
+----------------------------------------
+
+The function :func:`binny.binning.photoz_probability_density`
+evaluates the conditional probability density
+:math:`p(z_{\mathrm{ph}}\mid z)` of observed photometric redshift
+at fixed true redshift.
+
+The density describes the underlying measurement uncertainty model
+before any tomographic selection is applied.
+It supports the same core Gaussian and outlier mixture parameters
+as the photometric assignment model.
+
+
+Density at fixed true redshift
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+At fixed true redshift, changing the scatter modifies the width
+of the conditional density, while changing the mean offset shifts
+its location.
+An outlier component can introduce extended tails or secondary peaks.
+
+.. plot::
+   :include-source: True
+   :width: 760
+
+   import matplotlib.pyplot as plt
+   import numpy as np
+
+   from binny.binning import photoz_probability_density
+   from binny.style import get_colors
+
+   z = 0.8
+   z_ph = np.linspace(-0.5, 2.5, 1000)
+
+   models = {
+       "Core Gaussian": {
+           "scatter_scale": 0.05,
+           "mean_offset": 0.0,
+       },
+       "Larger scatter": {
+           "scatter_scale": 0.12,
+           "mean_offset": 0.0,
+       },
+       "Mean offset": {
+           "scatter_scale": 0.05,
+           "mean_offset": 0.15,
+       },
+       "Core + outliers": {
+           "scatter_scale": 0.05,
+           "mean_offset": 0.0,
+           "outlier_frac": 0.3,
+           "outlier_scatter_scale": 0.12,
+           "outlier_mean_scale": 1.5,
+       },
+   }
+
+   colors = get_colors(len(models), pastel_amount=0.0)
+
+   fig, ax = plt.subplots(figsize=(8.2, 4.8))
+
+   for (label, params), color in zip(models.items(), colors, strict=True):
+       density = photoz_probability_density(z, z_ph, **params)
+
+       ax.plot(z_ph, density, color=color, linewidth=2, label=label)
+
+   ax.axvline(z, color="k", linestyle="--", label="True redshift")
+   ax.set_xlabel(r"Photometric redshift $z_{\mathrm{ph}}$")
+   ax.set_ylabel(r"$p(z_{\mathrm{ph}}\mid z)$")
+   ax.set_title(r"Conditional density at $z=0.8$")
+   ax.legend()
+   plt.tight_layout()
+
+
+Two-dimensional conditional density
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The true and observed redshift coordinates can be broadcast against
+one another to evaluate the conditional density on a two-dimensional grid.
+
+The core Gaussian model produces a narrow density concentrated around
+the mean redshift relation.
+Adding an outlier component introduces additional probability away
+from this relation.
+
+.. plot::
+   :include-source: True
+   :width: 760
+
+   import matplotlib.pyplot as plt
+   import numpy as np
+
+   from binny.binning import photoz_probability_density
+   from binny.style import cmap
+
+   z = np.linspace(0.0, 2.0, 400)
+   z_ph = np.linspace(-0.5, 3.5, 600)
+
+   core = photoz_probability_density(
+       z[:, None],
+       z_ph[None, :],
+       scatter_scale=0.05,
+       mean_offset=0.0,
+   )
+
+   mixture = photoz_probability_density(
+       z[:, None],
+       z_ph[None, :],
+       scatter_scale=0.05,
+       mean_offset=0.0,
+       outlier_frac=0.3,
+       outlier_scatter_scale=0.12,
+       outlier_mean_scale=1.5,
+   )
+
+   vmax = max(core.max(), mixture.max())
+
+   fig, axes = plt.subplots(
+       1, 2,
+       figsize=(11.0, 4.8),
+       sharex=True,
+       sharey=True,
+       layout="constrained",
+   )
+
+   for ax, density, title in zip(
+       axes,
+       [core, mixture],
+       ["Core Gaussian", "Core + outliers"],
+       strict=True,
+   ):
+       image = ax.pcolormesh(
+           z,
+           z_ph,
+           density.T,
+           cmap=cmap,
+           shading="auto",
+           vmin=0.0,
+           vmax=vmax,
+       )
+
+       ax.plot(z, z, color="white", linestyle="--", linewidth=1.2)
+       ax.set_xlabel(r"True redshift $z$")
+       ax.set_title(title)
+
+   axes[0].set_ylabel(r"Photometric redshift $z_{\mathrm{ph}}$")
+
+   fig.colorbar(
+       image,
+       ax=axes,
+       label=r"$p(z_{\mathrm{ph}}\mid z)$",
+   )
+
+The returned density has shape ``(len(z), len(z_ph))``.
+At each fixed true redshift, the density is normalized over the full
+observed-redshift domain.
+It is not normalized jointly over both redshift coordinates.
+
+
+Connection to tomographic assignment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The probability of assigning a galaxy at true redshift :math:`z`
+to an observed photometric-redshift bin is obtained by integrating
+the conditional density over the bin boundaries.
+
+.. math::
+
+   S_i(z)
+   =
+   \int_{e_i}^{e_{i+1}}
+   p(z_{\mathrm{ph}}\mid z)\,\mathrm{d}z_{\mathrm{ph}}.
+
+The function :func:`binny.binning.photoz_assignment_probability`
+evaluates this integral analytically.
+
+The following example illustrates the relationship between the
+conditional density and the assignment probability.
+
+.. plot::
+   :include-source: True
+   :width: 760
+
+   import matplotlib.pyplot as plt
+   import numpy as np
+
+   from binny.binning import (
+       photoz_assignment_probability,
+       photoz_probability_density,
+   )
+   from binny.style import palette
+
+   z = 0.8
+   z_ph = np.linspace(-0.5, 2.5, 1000)
+
+   bin_min = 0.6
+   bin_max = 1.0
+
+   params = {
+       "scatter_scale": 0.08,
+       "mean_offset": 0.0,
+       "outlier_frac": 0.3,
+       "outlier_scatter_scale": 0.12,
+       "outlier_mean_scale": 1.5,
+   }
+
+   density = photoz_probability_density(z, z_ph, **params)
+
+   probability = photoz_assignment_probability(
+       z,
+       bin_min,
+       bin_max,
+       **params,
+   )
+
+   z_ph_bin = np.linspace(bin_min, bin_max, 1000)
+
+   density_bin = photoz_probability_density(
+       z,
+       z_ph_bin,
+       **params,
+   )
+
+   numerical_probability = np.trapezoid(density_bin, z_ph_bin)
+
+   fig, ax = plt.subplots(figsize=(8.2, 4.8))
+
+   ax.plot(
+       z_ph,
+       density,
+       color="k",
+       linewidth=2,
+       label="Conditional density",
+   )
+
+   ax.fill_between(
+       z_ph_bin,
+       density_bin,
+       color=palette[2],
+       alpha=0.8,
+       label=f"Assignment probability = {probability:.3f}",
+   )
+
+   ax.axvline(bin_min, color="k", linestyle="--")
+   ax.axvline(bin_max, color="k", linestyle="--")
+
+   ax.set_xlabel(r"Photometric redshift $z_{\mathrm{ph}}$")
+   ax.set_ylabel(r"$p(z_{\mathrm{ph}}\mid z)$")
+   ax.legend()
+   plt.tight_layout()
+
+   print("Analytic probability:", probability)
+   print("Numerical probability:", numerical_probability)
+
+The numerical integral agrees with the analytic assignment probability
+up to numerical integration accuracy.
+
+.. note::
+
+   The conditional density requires strictly positive scatter for
+   every mixture component with nonzero weight.
+   In the zero-scatter limit, the conditional distribution contains
+   a Dirac delta function rather than an ordinary probability density.
+
+   The assignment probability supports this deterministic limit
+   directly.
+
+For the mathematical formulation, see
+:doc:`/theory/binning/uncertainties/photoz`.
 
 
 Notes

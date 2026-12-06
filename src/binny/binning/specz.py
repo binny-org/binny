@@ -15,7 +15,7 @@ from binny.binning.assignments import (
 )
 from binny.binning.edges import validate_bin_edges
 from binny.utils.broadcasting import as_per_bin
-from binny.utils.types import FloatArray1D, FloatArray2D
+from binny.utils.types import FloatArray, FloatArray1D, FloatArray2D
 from binny.utils.validators import (
     validate_n_bins,
     validate_response_matrix,
@@ -26,6 +26,7 @@ __all__ = [
     "apply_response_matrix",
     "specz_assignment",
     "specz_gaussian_response_matrix",
+    "specz_probability_density",
 ]
 
 
@@ -233,6 +234,86 @@ def _gaussian_bin_probability(
         return float(ndtr(-lower) - ndtr(-upper))
 
     return float(ndtr(upper) - ndtr(lower))
+
+
+def specz_probability_density(
+    z: FloatArray,
+    z_sp: FloatArray,
+    *,
+    specz_scatter: float | None = None,
+    model: Literal["sigma0_plus_sigma1_1pz"] = "sigma0_plus_sigma1_1pz",
+    sigma0: float = 0.0,
+    sigma1: float = 0.0,
+) -> FloatArray:
+    """Evaluate the conditional spectroscopic-redshift probability density.
+
+    The measurement model is an unbiased Gaussian with constant or
+    redshift-dependent scatter. True and spectroscopic redshifts follow
+    NumPy broadcasting rules.
+
+    The density describes measurement scatter only, independently of
+    completeness and catastrophic bin reassignment.
+
+    Args:
+        z: True-redshift values.
+        z_sp: Spectroscopic-redshift values.
+        specz_scatter: Constant measurement scatter.
+        model: Scatter parameterization used when specz_scatter is None.
+        sigma0: Additive scatter component.
+        sigma1: Redshift-dependent scatter component.
+
+    Returns:
+        Conditional probability density with the broadcast shape of
+        the true and spectroscopic redshift inputs.
+
+    Raises:
+        ValueError: If scatter settings are invalid or the measurement
+            scatter is zero at any supplied true redshift.
+    """
+    z_arr = np.asarray(z, dtype=float)
+    z_sp_arr = np.asarray(z_sp, dtype=float)
+
+    if specz_scatter is not None and (sigma0 != 0.0 or sigma1 != 0.0):
+        raise ValueError("Provide either specz_scatter OR sigma0/sigma1, not both.")
+
+    if not np.all(np.isfinite([sigma0, sigma1])):
+        raise ValueError("sigma0 and sigma1 must be finite.")
+
+    if sigma0 < 0.0 or sigma1 < 0.0:
+        raise ValueError("sigma0 and sigma1 must be >= 0.")
+
+    if specz_scatter is not None:
+        if not np.isfinite(specz_scatter):
+            raise ValueError("specz_scatter must be finite.")
+
+        if specz_scatter < 0.0:
+            raise ValueError("specz_scatter must be >= 0.")
+
+        sigma = specz_scatter
+    else:
+        if model != "sigma0_plus_sigma1_1pz":
+            raise ValueError("model must be 'sigma0_plus_sigma1_1pz'.")
+
+        sigma = sigma0 + sigma1 * (1.0 + z_arr)
+
+    if not np.all(np.isfinite(sigma)):
+        raise ValueError("Measurement scatter must be finite.")
+
+    if np.any(np.asarray(sigma) < 0.0):
+        raise ValueError("Measurement scatter must be non-negative.")
+
+    if np.any(np.asarray(sigma) == 0.0):
+        raise ValueError(
+            "Measurement scatter must be > 0 for a probability density. "
+            "Zero scatter corresponds to a Dirac delta."
+        )
+
+    residual = (z_sp_arr - z_arr) / sigma
+
+    return np.asarray(
+        np.exp(-0.5 * residual**2) / (np.sqrt(2.0 * np.pi) * sigma),
+        dtype=float,
+    )
 
 
 def specz_gaussian_response_matrix(

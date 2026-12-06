@@ -102,6 +102,55 @@ Binny evaluates this expression directly on the true-redshift grid,
 avoiding numerical integration over observed redshift.
 
 
+Evaluating the conditional probability density
+----------------------------------------------
+
+The conditional probability density :math:`p(z_{\mathrm{ph}}\mid z)`
+can be evaluated directly using
+:func:`~binny.binning.photoz.photoz_probability_density`.
+
+The function uses the same Gaussian core and optional outlier mixture
+as the analytic bin-assignment probabilities.
+
+.. code-block:: python
+
+   import numpy as np
+   from binny.binning import photoz_probability_density
+
+   z = np.linspace(0.0, 2.0, 101)
+   z_ph = np.linspace(-2.0, 4.0, 1001)
+
+   density = photoz_probability_density(
+       z[:, None],
+       z_ph[None, :],
+       scatter_scale=0.05,
+       mean_offset=0.0,
+       outlier_frac=0.1,
+       outlier_scatter_scale=0.2,
+       outlier_mean_offset=0.15,
+   )
+
+The returned array has shape ``(101, 1001)``, with true redshift
+along the first axis and photometric redshift along the second axis.
+The redshift inputs follow standard NumPy broadcasting rules.
+
+The density is normalized over the full real photometric-redshift
+domain, rather than over the supplied evaluation grid.
+
+The model parameters are scalars describing a single conditional
+redshift model.
+
+.. note::
+
+   Every component with nonzero mixture weight must have positive
+   scatter when evaluating the probability density.
+   A deterministic component corresponds to a Dirac delta and cannot
+   be represented as an ordinary probability density.
+   For deterministic models, use
+   :func:`~binny.binning.photoz.photoz_assignment_probability`,
+   which supports zero scatter analytically.
+
+
 No-uncertainty limit
 --------------------
 
@@ -403,44 +452,6 @@ bin with different probabilities.
 
 This distinction concerns the mathematical interpretation of the
 mixture model.
-
-
-Implemented photo-z parameters
-------------------------------
-
-The following photometric-redshift uncertainty parameters are
-implemented in Binny.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 22 33 45
-
-   * - Parameter
-     - API argument
-     - Description
-   * - :math:`s`
-     - ``scatter_scale``
-     - Core Gaussian scatter amplitude.
-   * - :math:`\beta`
-     - ``mean_offset``
-     - Offset subtracted from the core mean relation.
-   * - :math:`\alpha`
-     - ``mean_scale``
-     - Multiplicative scaling of the core mean relation.
-   * - :math:`f_{\mathrm{out}}`
-     - ``outlier_frac``
-     - Outlier mixture fraction.
-   * - :math:`s_{\mathrm{out}}`
-     - ``outlier_scatter_scale``
-     - Outlier Gaussian scatter amplitude.
-   * - :math:`\beta_{\mathrm{out}}`
-     - ``outlier_mean_offset``
-     - Offset subtracted from the outlier mean relation.
-   * - :math:`\alpha_{\mathrm{out}}`
-     - ``outlier_mean_scale``
-     - Multiplicative scaling of the outlier mean relation.
-
-Each parameter may be supplied as a scalar or as a per-bin sequence.
 
 
 Implemented photo-z parameters

@@ -330,6 +330,26 @@ where
 - :math:`\sigma_{\mathrm{spec}}(z)` is the spectroscopic measurement
   standard deviation.
 
+For positive scatter, the corresponding conditional probability density is
+
+.. math::
+
+   p(z_{\mathrm{sp}}\mid z)
+   =
+   \frac{1}{\sqrt{2\pi}\,\sigma_{\mathrm{spec}}(z)}
+   \exp\!\left[
+      -\frac{(z_{\mathrm{sp}}-z)^2}
+      {2\sigma_{\mathrm{spec}}^2(z)}
+   \right].
+
+The density is normalized over the full measured-redshift domain:
+
+.. math::
+
+   \int_{-\infty}^{\infty}
+   p(z_{\mathrm{sp}}\mid z)\,\mathrm{d}z_{\mathrm{sp}}
+   = 1.
+
 For positive scatter, the probability of landing in observed bin
 :math:`i` at fixed true redshift is
 
@@ -517,6 +537,68 @@ The corresponding ``specz_scatter_model`` is
 
 Explicit ``specz_scatter`` cannot be combined with nonzero ``sigma0`` or
 ``sigma1`` values.
+
+
+Evaluating the conditional probability density
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The continuous spectroscopic measurement density
+:math:`p(z_{\mathrm{sp}}\mid z)` can be evaluated directly using
+:func:`~binny.binning.specz.specz_probability_density`.
+
+Both constant and redshift-dependent scatter prescriptions are supported.
+
+.. code-block:: python
+
+   import numpy as np
+   from binny.binning import specz_probability_density
+
+   z = np.linspace(0.0, 2.0, 101)
+   z_sp = np.linspace(-0.5, 2.5, 10001)
+
+   density = specz_probability_density(
+       z[:, None],
+       z_sp[None, :],
+       sigma0=0.001,
+       sigma1=0.002,
+   )
+
+The returned array has shape ``(101, 10001)``, with true redshift
+along the first axis and spectroscopic redshift along the second axis.
+The redshift inputs follow standard NumPy broadcasting rules.
+
+The density describes a single conditional measurement model.
+A constant scatter can instead be supplied through ``specz_scatter``.
+
+Unlike the bin-level response matrix, the continuous density is not
+renormalized over a restricted observed-redshift range.
+Integrating the density over observed-bin intervals, averaging over
+true-bin intervals, and normalizing the resulting columns recovers
+the Gaussian measurement-scatter response matrix.
+
+Completeness and catastrophic reassignment are not included in this
+density.
+Completeness describes sample retention, while catastrophic reassignment
+is defined separately in discrete bin space.
+
+.. note::
+
+   The measurement scatter must be strictly positive at every supplied
+   true redshift when evaluating the probability density.
+   In the exact zero-scatter limit,
+
+   .. math::
+
+      p(z_{\mathrm{sp}}\mid z)
+      =
+      \delta_{\mathrm{D}}(z_{\mathrm{sp}}-z),
+
+   where :math:`\delta_{\mathrm{D}}` is the Dirac delta.
+   This limit is supported analytically by
+   :func:`~binny.binning.specz.specz_gaussian_response_matrix`
+   but cannot be represented as an ordinary probability density.
+
+For visualization examples, see :doc:`/examples/tomography/specz_bins`.
 
 
 Implemented spec-z parameters
