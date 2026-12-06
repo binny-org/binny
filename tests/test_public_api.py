@@ -148,8 +148,9 @@ def test_binning_recipe_loader_reexport():
 
 
 def test_root_public_api():
-    """Tests that the root API exposes only primary namespaces."""
+    """Tests that the root API exposes its primary namespaces and version."""
     assert set(binny.__all__) == {
+        "__version__",
         "analysis",
         "binning",
         "calibration",
