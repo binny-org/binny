@@ -27,6 +27,7 @@ from binny.binning.edges import (
 from binny.binning.photoz import (
     photoz_assignment,
     photoz_assignment_probability,
+    photoz_probability_density,
     true_redshift_distribution,
 )
 from binny.binning.scheme_registry import (
@@ -39,6 +40,7 @@ from binny.binning.specz import (
     build_specz_response_matrix,
     specz_assignment,
     specz_gaussian_response_matrix,
+    specz_probability_density,
 )
 from binny.utils.io import load_binning_recipe
 
@@ -62,6 +64,7 @@ __all__ = [
     "mixed_edges_from_segments",
     "photoz_assignment",
     "photoz_assignment_probability",
+    "photoz_probability_density",
     "power_edges",
     "register_binning_scheme",
     "resolve_bin_edges",
@@ -69,6 +72,7 @@ __all__ = [
     "sinh_edges",
     "specz_assignment",
     "specz_gaussian_response_matrix",
+    "specz_probability_density",
     "specz_selection_in_bin",
     "true_redshift_distribution",
     "validate_bin_edges",

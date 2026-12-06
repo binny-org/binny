@@ -7,12 +7,13 @@ import warnings
 import numpy as np
 import pytest
 
-from binny.binning.assignments import specz_selection_in_bin
-from binny.binning.specz import (
+from binny.binning import (
     apply_response_matrix,
     build_specz_response_matrix,
     specz_assignment,
     specz_gaussian_response_matrix,
+    specz_probability_density,
+    specz_selection_in_bin,
 )
 
 
@@ -405,7 +406,7 @@ def test_response_warns_when_zero_catastrophic_frac_and_per_bin_nondefault_leaka
 
 
 def test_specz_assignment_deterministic():
-    """Test that spec-z assignment reproduces deterministic bin selection."""
+    """Tests that spec-z assignment reproduces deterministic bin selection."""
     z, _ = _toy_z_nz()
     edges = _edges_4bins()
 
@@ -422,7 +423,7 @@ def test_specz_assignment_deterministic():
 
 @pytest.mark.parametrize("completeness", [0.8, [1.0, 0.8, 0.6, 0.9]])
 def test_specz_assignment_completeness(completeness):
-    """Test that scalar and per-bin completeness scale selections correctly."""
+    """Tests that scalar and per-bin completeness scale selections correctly."""
     z, _ = _toy_z_nz()
     edges = _edges_4bins()
 
@@ -446,7 +447,7 @@ def test_specz_assignment_completeness(completeness):
 
 @pytest.mark.parametrize("leakage_model", ["uniform", "neighbor", "gaussian"])
 def test_specz_assignment_catastrophic_response(leakage_model):
-    """Test that spec-z assignment applies catastrophic reassignment correctly."""
+    """Tests that spec-z assignment applies catastrophic reassignment correctly."""
     z, _ = _toy_z_nz()
     edges = _edges_4bins()
     fractions = [0.0, 0.1, 0.2, 0.3]
@@ -479,7 +480,7 @@ def test_specz_assignment_catastrophic_response(leakage_model):
     ],
 )
 def test_specz_assignment_gaussian_scatter(scatter_kwargs):
-    """Test that spec-z assignment applies Gaussian measurement scatter."""
+    """Tests that spec-z assignment applies Gaussian measurement scatter."""
     z, _ = _toy_z_nz()
     edges = _edges_4bins()
 
@@ -498,7 +499,7 @@ def test_specz_assignment_gaussian_scatter(scatter_kwargs):
 
 
 def test_specz_assignment_combined_response_order():
-    """Test that scatter is applied after catastrophic reassignment."""
+    """Tests that scatter is applied after catastrophic reassignment."""
     z, _ = _toy_z_nz()
     edges = _edges_4bins()
 
@@ -532,7 +533,7 @@ def test_specz_assignment_combined_response_order():
 
 
 def test_specz_assignment_explicit_response_matrix():
-    """Test that explicit response matrices override catastrophic parameters."""
+    """Tests that explicit response matrices override catastrophic parameters."""
     z, _ = _toy_z_nz()
     edges = _edges_4bins()
 
@@ -557,7 +558,7 @@ def test_specz_assignment_explicit_response_matrix():
 
 
 def test_specz_assignment_conserves_selection_probability():
-    """Test that response mixing preserves total selection probability."""
+    """Tests that response mixing preserves total selection probability."""
     z, _ = _toy_z_nz()
     edges = _edges_4bins()
     completeness = [1.0, 0.8, 0.6, 0.9]
@@ -600,7 +601,7 @@ def test_specz_assignment_conserves_selection_probability():
     ],
 )
 def test_specz_assignment_rejects_invalid_parameters(kwargs, message):
-    """Test that spec-z assignment rejects invalid model parameters."""
+    """Tests that spec-z assignment rejects invalid model parameters."""
     z, _ = _toy_z_nz()
     edges = _edges_4bins()
 
@@ -702,3 +703,180 @@ def test_specz_assignment_rejects_invalid_scatter_settings(kwargs):
 
     with pytest.raises(ValueError):
         specz_assignment(z, edges, **kwargs)
+
+
+@pytest.mark.parametrize(
+    "scatter_kwargs",
+    [
+        {"specz_scatter": 0.005},
+        {"sigma0": 0.001, "sigma1": 0.002},
+    ],
+)
+def test_specz_density_matches_gaussian(scatter_kwargs):
+    """Tests that the spec-z density matches the analytical Gaussian."""
+    z = np.array([0.2, 0.5, 1.0])
+    z_sp = np.array([0.201, 0.498, 1.003])
+
+    if "specz_scatter" in scatter_kwargs:
+        sigma = scatter_kwargs["specz_scatter"]
+    else:
+        sigma = scatter_kwargs["sigma0"] + scatter_kwargs["sigma1"] * (1.0 + z)
+
+    expected = np.exp(-0.5 * ((z_sp - z) / sigma) ** 2)
+    expected /= np.sqrt(2.0 * np.pi) * sigma
+
+    actual = specz_probability_density(z, z_sp, **scatter_kwargs)
+
+    np.testing.assert_allclose(actual, expected, rtol=1e-13)
+
+
+@pytest.mark.parametrize(
+    "scatter_kwargs",
+    [
+        {"specz_scatter": 0.005},
+        {"sigma0": 0.001, "sigma1": 0.002},
+    ],
+)
+def test_specz_density_normalization(scatter_kwargs):
+    """Tests that the conditional spec-z density integrates to unity."""
+    z = np.linspace(0.0, 2.0, 21)
+    z_sp = np.linspace(-0.5, 2.5, 10001)
+
+    density = specz_probability_density(
+        z[:, None],
+        z_sp[None, :],
+        **scatter_kwargs,
+    )
+
+    np.testing.assert_allclose(
+        np.trapezoid(density, z_sp, axis=1),
+        1.0,
+        rtol=0.0,
+        atol=1e-12,
+    )
+
+
+def test_specz_density_broadcasting():
+    """Tests that true and spectroscopic redshifts broadcast correctly."""
+    z = np.linspace(0.0, 1.0, 21)
+    z_sp = np.linspace(0.0, 1.0, 51)
+
+    actual = specz_probability_density(
+        z[:, None],
+        z_sp[None, :],
+        specz_scatter=0.02,
+    )
+
+    expected = np.stack(
+        [
+            specz_probability_density(
+                zi,
+                z_sp,
+                specz_scatter=0.02,
+            )
+            for zi in z
+        ]
+    )
+
+    assert actual.shape == (21, 51)
+    np.testing.assert_allclose(actual, expected)
+
+
+def test_specz_density_accepts_lists():
+    """Tests that list inputs produce the same density as array inputs."""
+    z = [0.2, 0.5, 1.0]
+    z_sp = [0.201, 0.498, 1.003]
+
+    actual = specz_probability_density(z, z_sp, specz_scatter=0.005)
+
+    expected = specz_probability_density(
+        np.asarray(z),
+        np.asarray(z_sp),
+        specz_scatter=0.005,
+    )
+
+    np.testing.assert_array_equal(actual, expected)
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"specz_scatter": -0.01},
+        {"specz_scatter": np.nan},
+        {"specz_scatter": np.inf},
+        {"sigma0": -0.01},
+        {"sigma1": -0.01},
+        {"sigma0": np.nan},
+        {"sigma1": np.inf},
+        {"specz_scatter": 0.01, "sigma0": 0.01},
+        {"specz_scatter": 0.01, "sigma1": 0.01},
+        {"model": "invalid"},
+    ],
+)
+def test_specz_density_rejects_invalid_parameters(kwargs):
+    """Tests that invalid spec-z density parameters are rejected."""
+    with pytest.raises(ValueError):
+        specz_probability_density(0.5, 0.5, **kwargs)
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {},
+        {"specz_scatter": 0.0},
+        {"sigma0": 0.0, "sigma1": 0.0},
+    ],
+)
+def test_specz_density_rejects_zero_scatter(kwargs):
+    """Tests that deterministic scatter cannot be evaluated as a density."""
+    with pytest.raises(ValueError, match="Dirac delta"):
+        specz_probability_density(0.5, 0.5, **kwargs)
+
+
+@pytest.mark.parametrize(
+    "scatter_kwargs",
+    [
+        {"specz_scatter": 0.03},
+        {"sigma0": 0.01, "sigma1": 0.02},
+    ],
+)
+def test_specz_density_matches_response_matrix(scatter_kwargs):
+    """Tests that integrating the density reproduces the Gaussian response."""
+    edges = np.array([0.0, 0.3, 0.7, 1.0])
+    n_bins = len(edges) - 1
+
+    expected = specz_gaussian_response_matrix(
+        z_arr=np.linspace(0.0, 1.0, 101),
+        bin_edges=edges,
+        specz_scatter=scatter_kwargs.get("specz_scatter"),
+        sigma0=scatter_kwargs.get("sigma0", 0.0),
+        sigma1=scatter_kwargs.get("sigma1", 0.0),
+    )
+
+    actual = np.zeros((n_bins, n_bins))
+
+    for j in range(n_bins):
+        z = np.linspace(edges[j], edges[j + 1], 1001)
+
+        for i in range(n_bins):
+            z_sp = np.linspace(edges[i], edges[i + 1], 1001)
+
+            density = specz_probability_density(
+                z[:, None],
+                z_sp[None, :],
+                **scatter_kwargs,
+            )
+
+            probability = np.trapezoid(density, z_sp, axis=1)
+
+            actual[i, j] = np.trapezoid(probability, z)
+            actual[i, j] /= edges[j + 1] - edges[j]
+
+    actual /= actual.sum(axis=0, keepdims=True)
+
+    np.testing.assert_allclose(
+        actual,
+        expected,
+        rtol=5e-5,
+        atol=1e-8,
+    )
