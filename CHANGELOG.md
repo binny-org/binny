@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.3.1 - 2026-12-06
+
+### Added
+
+- Expose the installed package version through `binny.__version__`.
+
+### Fixed
+
+- Synchronize the dependency lockfile with the package version.
+
+### Testing
+
+- Update public API regression tests to include the version attribute.
+
 ## 2.3.0 - 2026-12-06
 
 ### Added
