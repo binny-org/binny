@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.3.0 - 2026-12-06
+
+### Added
+
+- Add `photoz_probability_density` for evaluating continuous conditional photometric-redshift densities with Gaussian core and outlier components.
+- Add `specz_probability_density` for evaluating continuous conditional spectroscopic-redshift densities with constant or redshift-dependent measurement scatter.
+- Support NumPy broadcasting across true and observed redshift grids.
+- Expose both probability density functions through the public `binny.binning` namespace.
+
+### Documentation and testing
+
+- Expand the theoretical documentation of conditional redshift probability densities.
+- Clarify the distinction between continuous measurement densities and discrete tomographic response models.
+- Document normalization conventions and the zero-scatter Dirac delta limit.
+- Add conditional density visualization examples for photometric and spectroscopic redshifts.
+- Add analytical, normalization, broadcasting, and parameter validation tests.
+- Verify numerical consistency with existing photometric assignment probabilities and spectroscopic response matrices.
+- Preserve existing tomography and response-matrix calculations.
+
 ## 2.2.0 - 2026-12-04
 
 ### Breaking changes
