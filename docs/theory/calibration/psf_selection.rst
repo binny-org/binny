@@ -127,6 +127,21 @@ second-moment trace becomes smaller.
 This calculation is implemented in
 :func:`binny.calibration.resolution_factor`.
 
+The following animation illustrates how a circular Gaussian PSF
+changes the apparent shape of an intrinsically elliptical galaxy.
+The intrinsic semi-major half-light radius and PSF size are held
+fixed while the intrinsic ellipticity varies.
+
+.. image:: ../../_static/animations/psf_ellipticity_sweep.gif
+   :alt: Intrinsic and observed galaxy profiles as intrinsic ellipticity varies
+   :width: 85%
+   :align: center
+
+The observed galaxy becomes broader and rounder than the intrinsic
+galaxy. The black contours enclose half of the total flux of each
+profile. Independent, fixed colour scales are used to emphasize
+the morphological differences between the two profiles.
+
 Size conventions
 ^^^^^^^^^^^^^^^^
 
@@ -204,6 +219,20 @@ where :math:`R_{\rm min}` is the minimum resolution threshold and
 These selection models are implemented in
 :func:`binny.calibration.shear_selection_weight`.
 
+The dependence of the resolution factor and selection weights on
+galaxy size is illustrated below for a varying PSF size.
+
+.. image:: ../../_static/animations/psf_resolution_sweep.gif
+   :alt: Galaxy resolution and selection weights for varying Gaussian PSF sizes
+   :width: 85%
+   :align: center
+
+The left panel compares resolution factors for different intrinsic
+galaxy ellipticities. The right panel compares hard and sigmoid
+selection weights at fixed ellipticity :math:`e=0.4`, using
+:math:`R_{\rm min}=0.3` and :math:`\Delta R=0.05`.
+The PSF size is displayed in both equivalent Gaussian size conventions.
+
 These weights are then used when estimating source redshift
 distributions and selection-weighted source densities from the mock
 catalog.
@@ -214,9 +243,81 @@ Because small galaxies are often preferentially found at higher
 redshift, this process can modify both the selected source density and
 the shape of the resulting redshift distribution.
 
+The following animation illustrates this effect using a synthetic
+galaxy population with redshift-dependent apparent sizes.
+
+.. image:: ../../_static/animations/psf_seeing_sweep.gif
+   :alt: Changes in the selected source redshift distribution with PSF size
+   :width: 85%
+   :align: center
+
+The left panel illustrates the relative sizes of a representative
+galaxy and the PSF. The right panel shows the normalized redshift
+distribution obtained by fitting a Smail model to the
+selection-weighted mock catalog. The dashed curve represents the
+magnitude-limited parent population before PSF selection.
+
 In this way, the calibration approximates the loss of poorly resolved
 galaxies as image quality changes, allowing PSF-dependent source
 populations to be propagated into forecasting calculations.
+
+Redshift distribution and number density
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The supplied redshift-bin edges define the support of the calibrated
+source population. Galaxies outside this interval, or with invalid
+redshifts, magnitudes, or geometry, are excluded.
+
+Let :math:`\mathcal{S}` denote the remaining population satisfying
+the magnitude limit. The weighted count in redshift bin :math:`j` is
+
+.. math::
+
+   N_j = \sum_{i \in \mathcal{S}_j} w(R_i),
+
+where :math:`\mathcal{S}_j` is the subset of selected galaxies in
+that redshift bin.
+
+The normalized histogram density is
+
+.. math::
+
+   n_j = \frac{N_j}{\Delta z_j \sum_k N_k},
+
+where :math:`\Delta z_j` is the width of bin :math:`j`.
+
+For a population with positive total selection weight, this satisfies
+
+.. math::
+
+   \sum_j n_j \Delta z_j = 1.
+
+This normalization applies to both uniform and nonuniform redshift
+bins, including a histogram containing a single bin. If the total
+selection weight is zero, the distribution remains zero.
+
+The joint calibration computes the selected source density from
+the same population and selection weights,
+
+.. math::
+
+   n_{\rm selected}
+   = \frac{1}{A}\sum_{i \in \mathcal{S}} w(R_i)
+   = \frac{1}{A}\sum_j N_j.
+
+Here :math:`A` is the survey area in square arcminutes, so the
+selected density is expressed in galaxies per square arcminute.
+
+This ensures consistency between the calibrated redshift distribution
+and the associated source density.
+
+The standalone function
+:func:`binny.calibration.selected_number_density_from_mock`
+does not impose a redshift selection.
+
+The smooth redshift distributions shown in the animations are
+weighted parametric fits rather than histogram densities.
+
 
 Why PSF calibration matters
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -235,6 +336,35 @@ usually changes the source sample in two ways:
 Because high-redshift galaxies often have smaller apparent sizes, PSF
 selection can alter the shape of the parent :math:`n(z)` as well as the
 overall source density.
+
+Survey depth and PSF size jointly determine the selected source
+population. For a survey area :math:`A`, the selection-weighted
+source density is
+
+.. math::
+
+   n_{\rm selected}
+   = \frac{1}{A}
+     \sum_{i \in \mathcal{S}} w(R_i).
+
+The following animation illustrates the joint dependence on PSF
+size and limiting magnitude for a synthetic galaxy population.
+
+.. image:: ../../_static/animations/psf_depth_selection_sweep.gif
+   :alt: Joint dependence of redshift distributions and selected source density on PSF size and survey depth
+   :width: 85%
+   :align: center
+
+The left panel shows fitted, normalized redshift distributions for
+three limiting magnitudes. The right panel shows the corresponding
+selection-weighted source densities, with markers indicating the
+current PSF size.
+
+These illustrative results depend on the assumed mock galaxy
+population and should not be interpreted as predictions for a
+specific survey. The selected source density is distinct from the
+noise-equivalent weak-lensing effective number density
+:math:`n_{\rm eff}`.
 
 In the Binny calibration workflow, these effects are summarized by
 constructing PSF-dependent source populations directly from mock
