@@ -19,8 +19,11 @@ from __future__ import annotations
 from typing import Any, Literal
 
 import numpy as np
+from scipy.special import expit
 
 from binny.surveys.sky import deg2_to_arcmin2
+from binny.utils.geometry import ellipticity_to_axis_ratio, fwhm_to_hlr
+from binny.utils.types import Arrayish, FloatArray, PSFSizeKind
 
 __all__ = [
     "resolution_factor",
@@ -35,78 +38,124 @@ SelectionKind = Literal["hard", "sigmoid"]
 
 
 def resolution_factor(
-    r_gal: np.ndarray,
+    r_gal: Arrayish,
     r_psf: float,
-) -> np.ndarray:
-    """
-    Compute the resolution factor of galaxies relative to the PSF.
+    *,
+    ellipticity: Arrayish = 0.0,
+    psf_size_kind: PSFSizeKind = "hlr",
+) -> FloatArray:
+    """Compute galaxy resolution relative to a circular Gaussian PSF.
 
-    The resolution factor describes how well a galaxy is resolved compared
-    with the point-spread function. Values close to zero correspond to
-    poorly resolved galaxies, while values close to one correspond to
-    well-resolved galaxies.
+    The galaxy is modelled as an elliptical Gaussian. Resolution is
+    defined as the ratio of the intrinsic galaxy second-moment trace
+    to the second-moment trace after PSF convolution.
 
     Args:
-        r_gal: Intrinsic or pre-seeing galaxy sizes.
-        r_psf: Characteristic PSF size in the same units as ``r_gal``.
+        r_gal: Intrinsic semi-major half-light radii of galaxies.
+        r_psf: Circular Gaussian PSF size in the same units as
+            ``r_gal``.
+        ellipticity: Galaxy ellipticity defined as (a - b) / (a + b),
+            where a and b are the semi-major and semi-minor axes.
+            Either a scalar or an array matching the galaxy sizes.
+        psf_size_kind: PSF size convention, either half-light radius
+            ("hlr") or full width at half maximum ("fwhm").
 
     Returns:
-        Galaxy resolution factors.
+        Galaxy resolution factors between zero and one, with the
+        same shape as ``r_gal``.
 
     Raises:
-        ValueError: If ``r_psf`` is negative.
+        ValueError: If sizes are negative or nonfinite, ellipticity
+            is outside [0, 1), array shapes are incompatible, the
+            PSF size convention is unsupported, or both galaxy and
+            PSF sizes are zero.
     """
-    if r_psf < 0:
-        raise ValueError("r_psf must be >= 0")
+    if not np.isfinite(r_psf) or r_psf < 0:
+        raise ValueError("r_psf must be >= 0 and finite")
+
+    if psf_size_kind == "fwhm":
+        r_psf = float(fwhm_to_hlr(r_psf))
+    elif psf_size_kind != "hlr":
+        raise ValueError("psf_size_kind must be 'hlr' or 'fwhm'")
 
     r_gal = np.asarray(r_gal, dtype=float)
-    return r_gal**2 / (r_gal**2 + float(r_psf) ** 2)
+    ellipticity = np.asarray(ellipticity, dtype=float)
+
+    if np.any(~np.isfinite(r_gal)) or np.any(r_gal < 0):
+        raise ValueError("r_gal must be finite and nonnegative")
+
+    if ellipticity.ndim != 0 and ellipticity.shape != r_gal.shape:
+        raise ValueError("ellipticity must be scalar or match r_gal shape")
+
+    q = ellipticity_to_axis_ratio(ellipticity)
+
+    scale = np.maximum(r_gal, r_psf)
+
+    if np.any(scale == 0):
+        raise ValueError("galaxy and PSF sizes cannot both be zero")
+
+    t_gal = (r_gal / scale) ** 2 * (1.0 + q**2)
+    t_psf = 2.0 * (r_psf / scale) ** 2
+
+    return np.asarray(t_gal / (t_gal + t_psf))
 
 
 def shear_selection_weight(
-    r_gal: np.ndarray,
+    r_gal: Arrayish,
     *,
     r_psf: float,
     r_min: float = 0.3,
     kind: SelectionKind = "sigmoid",
     width: float = 0.05,
-) -> np.ndarray:
-    """
-    Compute PSF-dependent shear-selection weights.
+    ellipticity: Arrayish = 0.0,
+    psf_size_kind: PSFSizeKind = "hlr",
+) -> FloatArray:
+    """Compute PSF-dependent shear-selection weights.
 
-    This function assigns each galaxy a weight describing whether it remains
-    usable for shear measurements after accounting for PSF resolution. The
-    selection can be either a hard resolution threshold or a smooth sigmoid
-    transition around the threshold.
+    Selection weights describe whether galaxies remain usable for
+    shear measurements after accounting for PSF resolution. Selection
+    can use a hard threshold or a smooth sigmoid transition.
 
     Args:
-        r_gal: Intrinsic or pre-seeing galaxy sizes.
-        r_psf: Characteristic PSF size in the same units as ``r_gal``.
+        r_gal: Intrinsic semi-major half-light radii of galaxies.
+        r_psf: Circular Gaussian PSF size in the same units as
+            ``r_gal``.
         r_min: Minimum resolution factor required for shear selection.
-        kind: Selection model used to convert resolution into weights.
-        width: Width of the sigmoid transition when ``kind="sigmoid"``.
+        kind: Selection model, either "hard" or "sigmoid".
+        width: Positive, finite width of the sigmoid transition.
+        ellipticity: Galaxy ellipticity defined as (a - b) / (a + b).
+            Either a scalar or an array matching the galaxy sizes.
+        psf_size_kind: PSF size convention, either "hlr" or "fwhm".
 
     Returns:
-        Shear-selection weights between zero and one.
+        Shear-selection weights between zero and one, with the
+        same shape as ``r_gal``.
 
     Raises:
-        ValueError: If ``r_min`` is outside ``[0, 1]``.
-        ValueError: If ``kind`` is not supported.
-        ValueError: If ``width`` is not positive for sigmoid selection.
+        ValueError: If the resolution threshold, selection model,
+            sigmoid width, galaxy geometry or PSF size is invalid.
     """
     if not 0 <= r_min <= 1:
         raise ValueError("r_min must be between 0 and 1")
 
-    resolution = resolution_factor(r_gal, r_psf)
+    resolution = resolution_factor(
+        r_gal,
+        r_psf,
+        ellipticity=ellipticity,
+        psf_size_kind=psf_size_kind,
+    )
 
     if kind == "hard":
-        return (resolution >= float(r_min)).astype(float)
+        return np.asarray(resolution >= float(r_min), dtype=float)
 
     if kind == "sigmoid":
-        if width <= 0:
-            raise ValueError("width must be > 0 for sigmoid selection")
-        x = (resolution - float(r_min)) / float(width)
-        return 1.0 / (1.0 + np.exp(-x))
+        if not np.isfinite(width) or width <= 0:
+            raise ValueError("width must be > 0 and finite for sigmoid selection")
+
+        with np.errstate(over="ignore"):
+            x = (resolution - float(r_min)) / float(width)
+
+        return np.asarray(expit(x))
 
     raise ValueError("kind must be 'hard' or 'sigmoid'")
 

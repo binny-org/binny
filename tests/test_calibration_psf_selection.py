@@ -413,3 +413,228 @@ def test_calibrate_psf_depth_from_mock_returns_selection_metadata() -> None:
     np.testing.assert_allclose(cal["z_edges"], z_edges)
     np.testing.assert_allclose(cal["maglims"], np.array([25.0]))
     np.testing.assert_allclose(cal["r_psf_values"], np.array([0.7]))
+
+
+def test_resolution_factor_elliptical_gaussian() -> None:
+    """Tests that elliptical Gaussian resolution matches second moments."""
+    a = np.array([1.0, 1.0, 1.0])
+    e = np.array([0.0, 1.0 / 3.0, 0.6])
+
+    expected = np.array([0.5, 5.0 / 13.0, 17.0 / 49.0])
+
+    np.testing.assert_allclose(
+        resolution_factor(a, 1.0, ellipticity=e),
+        expected,
+        rtol=1e-14,
+    )
+
+
+def test_resolution_factor_circular_backward_compatibility() -> None:
+    """Tests that circular galaxies recover the original resolution model."""
+    r_gal = np.geomspace(0.01, 10.0, 1000)
+    r_psf = 0.35
+
+    expected = r_gal**2 / (r_gal**2 + r_psf**2)
+
+    np.testing.assert_allclose(
+        resolution_factor(r_gal, r_psf),
+        expected,
+        rtol=1e-14,
+    )
+
+
+def test_resolution_factor_psf_size_conventions() -> None:
+    """Tests that Gaussian PSF HLR and FWHM give identical resolution."""
+    r_gal = np.geomspace(0.01, 10.0, 100)
+    e = np.linspace(0.0, 0.9, 100)
+
+    hlr = resolution_factor(r_gal, 0.35, ellipticity=e, psf_size_kind="hlr")
+    fwhm = resolution_factor(r_gal, 0.7, ellipticity=e, psf_size_kind="fwhm")
+
+    np.testing.assert_array_equal(hlr, fwhm)
+
+
+def test_resolution_factor_decreases_with_ellipticity() -> None:
+    """Tests that resolution decreases with ellipticity at fixed semi-major HLR."""
+    e = np.linspace(0.0, 0.99, 1000)
+    r_gal = np.full_like(e, 0.5)
+
+    result = resolution_factor(r_gal, 0.35, ellipticity=e)
+
+    assert np.all(np.diff(result) < 0)
+    assert np.all((result > 0) & (result < 1))
+
+
+def test_resolution_factor_increases_with_galaxy_size() -> None:
+    """Tests that larger galaxies have higher resolution at fixed ellipticity."""
+    r_gal = np.geomspace(0.01, 10.0, 1000)
+
+    result = resolution_factor(r_gal, 0.35, ellipticity=0.5)
+
+    assert np.all(np.diff(result) > 0)
+
+
+def test_resolution_factor_decreases_with_psf_size() -> None:
+    """Tests that resolution decreases as the PSF becomes larger."""
+    result = np.array(
+        [resolution_factor(0.5, r_psf, ellipticity=0.5) for r_psf in np.geomspace(0.01, 10.0, 100)]
+    )
+
+    assert np.all(np.diff(result) < 0)
+
+
+@pytest.mark.parametrize("scale", [1e-200, 1e-6, 1.0, 1e6, 1e200])
+def test_resolution_factor_scale_invariance(scale: float) -> None:
+    """Tests that resolution is invariant under a common size rescaling."""
+    r_gal = np.array([0.1, 0.5, 1.0])
+    e = np.array([0.0, 0.3, 0.8])
+
+    expected = resolution_factor(r_gal, 0.35, ellipticity=e)
+
+    actual = resolution_factor(
+        scale * r_gal,
+        scale * 0.35,
+        ellipticity=e,
+    )
+
+    np.testing.assert_allclose(actual, expected, rtol=1e-14)
+
+
+def test_resolution_factor_scalar_ellipticity() -> None:
+    """Tests that scalar ellipticity applies to every galaxy."""
+    r_gal = np.array([0.1, 0.5, 1.0])
+
+    np.testing.assert_array_equal(
+        resolution_factor(r_gal, 0.35, ellipticity=0.4),
+        resolution_factor(r_gal, 0.35, ellipticity=np.full_like(r_gal, 0.4)),
+    )
+
+
+def test_resolution_factor_preserves_shape() -> None:
+    """Tests that resolution preserves scalar and multidimensional shapes."""
+    assert resolution_factor(0.5, 0.35).shape == ()
+    assert resolution_factor(np.ones((3, 4)), 0.35).shape == (3, 4)
+
+
+def test_resolution_factor_empty_catalog() -> None:
+    """Tests that resolution supports empty galaxy catalogs."""
+    assert resolution_factor(np.array([]), 0.35).size == 0
+
+
+@pytest.mark.parametrize("size", [-1.0, np.nan, np.inf, -np.inf])
+def test_resolution_factor_invalid_galaxy_size(size: float) -> None:
+    """Tests that invalid intrinsic galaxy sizes are rejected."""
+    with pytest.raises(ValueError, match="r_gal"):
+        resolution_factor(size, 0.35)
+
+
+@pytest.mark.parametrize("size", [np.nan, np.inf, -np.inf])
+def test_resolution_factor_nonfinite_psf(size: float) -> None:
+    """Tests that nonfinite PSF sizes are rejected."""
+    with pytest.raises(ValueError, match="r_psf"):
+        resolution_factor(0.5, size)
+
+
+@pytest.mark.parametrize("e", [-0.1, 1.0, 1.1, np.nan, np.inf])
+def test_resolution_factor_invalid_ellipticity(e: float) -> None:
+    """Tests that unphysical galaxy ellipticities are rejected."""
+    with pytest.raises(ValueError, match="ellipticity"):
+        resolution_factor(0.5, 0.35, ellipticity=e)
+
+
+def test_resolution_factor_ellipticity_shape_mismatch() -> None:
+    """Tests that misaligned galaxy ellipticities are rejected."""
+    with pytest.raises(ValueError, match="match r_gal shape"):
+        resolution_factor(
+            np.ones(3),
+            0.35,
+            ellipticity=np.ones(4) * 0.3,
+        )
+
+
+def test_resolution_factor_invalid_psf_size_kind() -> None:
+    """Tests that unsupported PSF size conventions are rejected."""
+    with pytest.raises(ValueError, match="psf_size_kind"):
+        resolution_factor(
+            0.5,
+            0.35,
+            psf_size_kind="invalid",  # type: ignore[arg-type]
+        )
+
+
+def test_resolution_factor_both_sizes_zero() -> None:
+    """Tests that undefined resolution for two zero sizes is rejected."""
+    with pytest.raises(ValueError, match="cannot both be zero"):
+        resolution_factor(0.0, 0.0)
+
+
+def test_resolution_factor_elliptical_zero_psf() -> None:
+    """Tests that elliptical galaxies are fully resolved without a PSF."""
+    result = resolution_factor(
+        np.array([0.1, 0.5, 1.0]),
+        0.0,
+        ellipticity=np.array([0.1, 0.5, 0.9]),
+    )
+
+    np.testing.assert_array_equal(result, np.ones(3))
+
+
+def test_resolution_factor_zero_galaxy_size() -> None:
+    """Tests that zero-size galaxies have zero resolution for positive PSF size."""
+    result = resolution_factor(0.0, 0.35, ellipticity=0.5)
+
+    assert result == 0.0
+
+
+def test_shear_selection_weight_elliptical_hard_selection() -> None:
+    """Tests that ellipticity affects hard shear selection."""
+    weights = shear_selection_weight(
+        np.ones(3),
+        r_psf=1.0,
+        ellipticity=np.array([0.0, 0.3, 0.8]),
+        r_min=0.45,
+        kind="hard",
+    )
+
+    np.testing.assert_array_equal(weights, [1.0, 0.0, 0.0])
+
+
+def test_shear_selection_weight_psf_size_conventions() -> None:
+    """Tests that shear weights are independent of Gaussian PSF size convention."""
+    r_gal = np.array([0.1, 0.5, 1.0])
+    e = np.array([0.1, 0.3, 0.5])
+
+    hlr = shear_selection_weight(
+        r_gal,
+        r_psf=0.35,
+        ellipticity=e,
+        psf_size_kind="hlr",
+    )
+    fwhm = shear_selection_weight(
+        r_gal,
+        r_psf=0.7,
+        ellipticity=e,
+        psf_size_kind="fwhm",
+    )
+
+    np.testing.assert_array_equal(hlr, fwhm)
+
+
+def test_shear_selection_weight_narrow_sigmoid() -> None:
+    """Tests that narrow sigmoid transitions remain numerically stable."""
+    with np.errstate(over="raise", invalid="raise"):
+        weights = shear_selection_weight(
+            np.array([0.0, 1.0, 10.0]),
+            r_psf=1.0,
+            r_min=0.5,
+            width=1e-300,
+        )
+
+    np.testing.assert_array_equal(weights, [0.0, 0.5, 1.0])
+
+
+@pytest.mark.parametrize("width", [np.nan, np.inf, -np.inf])
+def test_shear_selection_weight_nonfinite_width(width: float) -> None:
+    """Tests that nonfinite sigmoid widths are rejected."""
+    with pytest.raises(ValueError, match="width must be"):
+        shear_selection_weight(0.5, r_psf=0.35, width=width)
