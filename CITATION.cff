@@ -1,11 +1,11 @@
-cff-version: 2.4.0
+cff-version: 1.2.0
 message: >
   If you use this software in your research, cite it using the
   metadata below.
 
 title: "binny: Flexible binning algorithms for cosmology"
 version: 2.4.0
-date-released: 2026-05-17
+date-released: 2026-12-19
 
 authors:
   - given-names: "Nikolina"

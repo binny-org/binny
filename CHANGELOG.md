@@ -1,5 +1,52 @@
 # Changelog
 
+## 2.4.0 - 2026-12-19
+
+### Breaking changes
+
+- Drop Python 3.10 support and require Python 3.11 or later.
+- Normalize mock redshift histograms using their actual bin widths.
+- Restrict calibrated populations to the supplied redshift bin support.
+
+### Added
+
+- Support ellipticity-aware Gaussian PSF resolution calculations.
+- Support Gaussian PSF half-light radius (HLR) and full width at half maximum (FWHM) conventions.
+- Add galaxy geometry utilities for ellipticity, axis ratio, and angular size conversions.
+- Support conversions between semi-major-axis and equivalent-area circularized half-light radii.
+- Propagate object-level galaxy ellipticity throughout PSF selection and calibration.
+- Record the PSF size convention in calibration metadata.
+- Extend Python compatibility testing through Python 3.14.
+
+### Changed
+
+- Preserve the circular-galaxy approximation as the default PSF selection model.
+- Retain HLR as the default PSF size convention.
+- Improve numerical stability of resolution factors and sigmoid selection weights.
+- Strengthen validation of galaxy geometry, PSF sizes, calibration grids, redshift bin edges, and survey areas.
+- Synchronize the dependency lockfile with the updated Python requirements.
+
+### Fixed
+
+- Correct PSF resolution calculations for elliptical Gaussian galaxies.
+- Correct redshift histogram normalization for nonuniform and single-bin grids.
+- Ensure jointly calibrated redshift distributions and selected number densities describe the same galaxy population.
+- Preserve object-level ellipticity alignment during catalogue selection.
+- Handle invalid catalogue entries and zero-weight populations consistently.
+- Eliminate redundant selection-weight calculations during joint calibration.
+
+### Documentation and testing
+
+- Expand the theoretical documentation of Gaussian PSF convolution, galaxy geometry, resolution factors, and population selection.
+- Document angular size conventions, normalization, and model assumptions.
+- Clarify the distinction between selection-weighted source density and noise-equivalent effective number density.
+- Extend the PSF calibration examples and geometry API reference.
+- Add four scientific animations illustrating PSF seeing, galaxy resolution, ellipticity, and magnitude-dependent selection.
+- Add analytical, numerical stability, validation, and regression tests.
+- Independently validate Gaussian convolution through numerical second-moment calculations.
+- Validate 96 calibration configurations across selection models, size conventions, and normalization modes.
+- Pass 2505 unit tests and 17 documentation tests.
+
 ## 2.3.1 - 2026-12-06
 
 ### Added
