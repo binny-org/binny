@@ -50,7 +50,7 @@ Code style
 Binny follows a consistent and explicit coding style:
 
 - Code is formatted and linted using **ruff**
-- The target Python version is **Python ≥ 3.10**
+- The target Python version is **Python ≥ 3.11**
 - Type hints are encouraged where they improve clarity
 
 Before opening a pull request, please run:
@@ -109,7 +109,7 @@ On every push and pull request, the following checks are run:
 
 - ``ruff`` for linting and formatting
 - ``pytest`` for unit tests
-- Multiple Python versions (3.10, 3.11, 3.12)
+- Multiple Python versions (3.11, 3.12, 3.13, 3.14)
 
 Pull requests must pass all CI checks before being merged.
 
