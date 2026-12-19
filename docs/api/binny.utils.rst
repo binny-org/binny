@@ -13,6 +13,7 @@ Submodules
    :maxdepth: 4
 
    binny.utils.broadcasting
+   binny.utils.geometry
    binny.utils.io
    binny.utils.metadata
    binny.utils.normalization
