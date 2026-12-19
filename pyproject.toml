@@ -117,8 +117,8 @@ replace = 'version = "{new_version}"'
 
 [[tool.bumpversion.files]]
 filename = "CITATION.cff"
-search = "version: {current_version}"
-replace = "version: {new_version}"
+search = "\nversion: {current_version}"
+replace = "\nversion: {new_version}"
 
 [tool.tox]
 requires = ["tox>=4.22"]
