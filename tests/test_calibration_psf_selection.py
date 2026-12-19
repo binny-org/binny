@@ -638,3 +638,176 @@ def test_shear_selection_weight_nonfinite_width(width: float) -> None:
     """Tests that nonfinite sigmoid widths are rejected."""
     with pytest.raises(ValueError, match="width must be"):
         shear_selection_weight(0.5, r_psf=0.35, width=width)
+
+
+def test_weighted_nz_ellipticity_alignment() -> None:
+    """Tests that ellipticities remain aligned after magnitude selection."""
+    z = np.array([0.2, 0.4, 0.6, 0.8])
+    mag = np.array([24.0, 27.0, 24.0, 24.0])
+    r_gal = np.ones(4)
+    e = np.array([0.0, 0.9, 0.3, 0.8])
+
+    selected_z, _, nz, weights = weighted_nz_from_mock(
+        z,
+        mag,
+        r_gal,
+        maglim=25.0,
+        r_psf=1.0,
+        z_edges=np.array([0.0, 0.3, 0.7, 1.0]),
+        ellipticity=e,
+        r_min=0.45,
+        selection_kind="hard",
+        normalize=False,
+    )
+
+    np.testing.assert_array_equal(selected_z, [0.2, 0.6, 0.8])
+    np.testing.assert_array_equal(weights, [1.0, 0.0, 0.0])
+    np.testing.assert_array_equal(nz, [1.0, 0.0, 0.0])
+
+
+def test_weighted_nz_invalid_geometry() -> None:
+    """Tests that invalid object-level galaxy geometry is filtered."""
+    z = np.arange(1, 9) / 10.0
+    mag = np.full(8, 24.0)
+    r_gal = np.array([1.0, -1.0, np.nan, 1.0, 1.0, 1.0, 1.0, 0.5])
+    e = np.array([0.0, 0.0, 0.0, np.nan, -0.1, 1.0, np.inf, 0.4])
+
+    selected_z, _, _, weights = weighted_nz_from_mock(
+        z,
+        mag,
+        r_gal,
+        maglim=25.0,
+        r_psf=0.35,
+        z_edges=np.linspace(0.0, 1.0, 11),
+        ellipticity=e,
+    )
+
+    np.testing.assert_array_equal(selected_z, z[[0, 7]])
+
+    expected = shear_selection_weight(
+        r_gal[[0, 7]],
+        r_psf=0.35,
+        ellipticity=e[[0, 7]],
+    )
+
+    np.testing.assert_array_equal(weights, expected)
+
+
+def test_weighted_nz_psf_size_conventions() -> None:
+    """Tests that weighted redshift distributions agree for HLR and FWHM."""
+    kwargs = {
+        "z_true": np.array([0.2, 0.4, 0.6, 0.8]),
+        "mag": np.full(4, 24.0),
+        "r_gal": np.array([0.1, 0.3, 0.5, 0.8]),
+        "ellipticity": np.array([0.0, 0.2, 0.4, 0.6]),
+        "maglim": 25.0,
+        "z_edges": np.linspace(0.0, 1.0, 6),
+    }
+
+    hlr = weighted_nz_from_mock(**kwargs, r_psf=0.35, psf_size_kind="hlr")
+    fwhm = weighted_nz_from_mock(**kwargs, r_psf=0.7, psf_size_kind="fwhm")
+
+    for a, b in zip(hlr, fwhm, strict=True):
+        np.testing.assert_array_equal(a, b)
+
+
+def test_selected_density_ellipticity_dependence() -> None:
+    """Tests that ellipticity propagates into selection-weighted density."""
+    mag = np.full(3, 24.0)
+    r_gal = np.ones(3)
+
+    circular = selected_number_density_from_mock(
+        mag,
+        r_gal,
+        maglim=25.0,
+        r_psf=1.0,
+        area_deg2=1.0,
+        r_min=0.45,
+    )
+
+    elliptical = selected_number_density_from_mock(
+        mag,
+        r_gal,
+        maglim=25.0,
+        r_psf=1.0,
+        area_deg2=1.0,
+        r_min=0.45,
+        ellipticity=np.array([0.0, 0.3, 0.8]),
+    )
+
+    np.testing.assert_allclose(circular, 3.0 / 3600.0)
+    np.testing.assert_allclose(elliptical, 1.0 / 3600.0)
+
+
+def test_selected_density_psf_size_conventions() -> None:
+    """Tests that selected densities agree for Gaussian HLR and FWHM."""
+    kwargs = {
+        "mag": np.full(4, 24.0),
+        "r_gal": np.array([0.1, 0.3, 0.5, 0.8]),
+        "ellipticity": np.array([0.0, 0.2, 0.4, 0.6]),
+        "maglim": 25.0,
+        "area_deg2": 1.0,
+        "selection_kind": "sigmoid",
+    }
+
+    hlr = selected_number_density_from_mock(**kwargs, r_psf=0.35, psf_size_kind="hlr")
+    fwhm = selected_number_density_from_mock(**kwargs, r_psf=0.7, psf_size_kind="fwhm")
+
+    assert hlr == fwhm
+
+
+def test_calibration_psf_size_conventions() -> None:
+    """Tests that the complete calibration grid agrees for HLR and FWHM."""
+    kwargs = {
+        "z_true": np.array([0.2, 0.4, 0.6, 0.8]),
+        "mag": np.array([24.0, 24.5, 25.0, 25.5]),
+        "r_gal": np.array([0.1, 0.3, 0.5, 0.8]),
+        "ellipticity": np.array([0.0, 0.2, 0.4, 0.6]),
+        "maglims": np.array([24.5, 25.5]),
+        "area_deg2": 1.0,
+        "z_edges": np.linspace(0.0, 1.0, 6),
+    }
+
+    hlr = calibrate_psf_depth_from_mock(
+        **kwargs,
+        r_psf_values=np.array([0.15, 0.35, 0.5]),
+        psf_size_kind="hlr",
+    )
+
+    fwhm = calibrate_psf_depth_from_mock(
+        **kwargs,
+        r_psf_values=np.array([0.3, 0.7, 1.0]),
+        psf_size_kind="fwhm",
+    )
+
+    assert hlr["psf_size_kind"] == "hlr"
+    assert fwhm["psf_size_kind"] == "fwhm"
+
+    for a, b in zip(hlr["results"], fwhm["results"], strict=True):
+        for key in ("z", "z_mid", "nz", "weights", "n_selected_arcmin2"):
+            np.testing.assert_array_equal(a[key], b[key])
+
+        assert b["r_psf"] == 2.0 * a["r_psf"]
+
+
+def test_calibration_ellipticity_propagation() -> None:
+    """Tests that calibration propagates object-level ellipticities."""
+    cal = calibrate_psf_depth_from_mock(
+        np.array([0.2, 0.4, 0.6]),
+        np.full(3, 24.0),
+        np.ones(3),
+        ellipticity=np.array([0.0, 0.3, 0.8]),
+        maglims=np.array([25.0]),
+        r_psf_values=np.array([1.0]),
+        area_deg2=1.0,
+        z_edges=np.array([0.0, 0.3, 0.5, 1.0]),
+        r_min=0.45,
+        selection_kind="hard",
+        normalize_nz=False,
+    )
+
+    result = cal["results"][0]
+
+    np.testing.assert_array_equal(result["weights"], [1.0, 0.0, 0.0])
+    np.testing.assert_array_equal(result["nz"], [1.0, 0.0, 0.0])
+    np.testing.assert_allclose(result["n_selected_arcmin2"], 1.0 / 3600.0)
