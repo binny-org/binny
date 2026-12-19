@@ -18,7 +18,8 @@ Binny provides
 :func:`binny.calibration.calibrate_psf_depth_from_mock`
 to estimate these effects directly from mock catalogs.
 
-Given true galaxy redshifts, apparent magnitudes, and galaxy sizes,
+Given true galaxy redshifts, apparent magnitudes, intrinsic galaxy
+half-light radii, and optionally ellipticities,
 the calibration computes:
 
 - PSF-dependent source-selection weights,
@@ -29,11 +30,81 @@ the calibration computes:
 The resulting calibration can be used to propagate image-quality changes
 into weak-lensing forecasts.
 
+Galaxy geometry and PSF resolution
+----------------------------------
+
+At fixed intrinsic semi-major half-light radius, elliptical galaxies
+have smaller second-moment traces than circular galaxies. Their
+resolution factors are consequently smaller for the same circular PSF.
+
+The following example compares resolution factors for different
+ellipticities and verifies the equivalence of Gaussian PSF size
+conventions.
+
+.. plot::
+   :include-source: True
+   :width: 700
+
+   import matplotlib.pyplot as plt
+   import numpy as np
+
+   from binny.calibration import resolution_factor
+   from binny.style import palette
+   from binny.utils.geometry import fwhm_to_hlr
+
+   r_gal = np.linspace(0.0, 1.5, 500)
+   fwhm = 0.7
+   hlr = float(fwhm_to_hlr(fwhm))
+
+   ellipticities = [0.0, 0.3, 0.6, 0.9]
+
+   fig, ax = plt.subplots(figsize=(7.5, 5.0), dpi=300)
+
+   for color, e in zip(palette[:4], ellipticities, strict=True):
+       resolution = resolution_factor(
+           r_gal,
+           fwhm,
+           ellipticity=e,
+           psf_size_kind="fwhm",
+       )
+
+       resolution_hlr = resolution_factor(
+           r_gal,
+           hlr,
+           ellipticity=e,
+           psf_size_kind="hlr",
+       )
+
+       np.testing.assert_allclose(resolution, resolution_hlr)
+
+       ax.plot(
+           r_gal,
+           resolution,
+           color=color,
+           lw=3.0,
+           label=rf"$e={e:.1f}$",
+       )
+
+   ax.set_xlabel(r"Galaxy semi-major HLR $a$ [arcsec]")
+   ax.set_ylabel(r"Resolution factor $R$")
+   ax.set_title("Galaxy geometry and PSF resolution")
+   ax.set_ylim(0.0, 1.0)
+   ax.legend(frameon=False)
+
+   plt.tight_layout()
+
+
 Synthetic mock catalog
 ----------------------
 
 For demonstration purposes we construct a simple mock galaxy sample with
-redshifts, magnitudes, and intrinsic sizes.
+redshifts, magnitudes, intrinsic semi-major half-light radii, and
+ellipticities.
+
+For illustration, galaxy axis ratios are drawn uniformly between
+0.2 and 1.0. This is a synthetic population rather than an empirical
+model of galaxy morphology. All angular sizes are expressed in arcseconds,
+and PSF sizes are specified as Gaussian FWHM.
 
 The galaxy-size distribution is chosen such that high-redshift galaxies
 are typically smaller on the sky, making them more susceptible to PSF
@@ -68,9 +139,12 @@ selection effects.
    )
    r_gal = np.clip(r_gal, 0.05, None)
 
+   q = rng.uniform(0.2, 1.0, size=z_true.size)
+   ellipticity = (1.0 - q) / (1.0 + q)
+
    color = palette[1]
 
-   fig, ax = plt.subplots(figsize=(7.5, 5.0))
+   fig, ax = plt.subplots(figsize=(7.5, 5.0), dpi=300)
 
    ax.scatter(
        z_true,
@@ -81,7 +155,7 @@ selection effects.
    )
 
    ax.set_xlabel(r"True redshift $z$")
-   ax.set_ylabel(r"Galaxy size $R_{\rm gal}$")
+   ax.set_ylabel(r"Galaxy semi-major HLR $a$ [arcsec]")
    ax.set_title("Synthetic mock galaxy sizes")
 
    plt.tight_layout()
@@ -128,6 +202,9 @@ which changes the normalized redshift distribution.
    )
    r_gal = np.clip(r_gal, 0.05, None)
 
+   q = rng.uniform(0.2, 1.0, size=z_true.size)
+   ellipticity = (1.0 - q) / (1.0 + q)
+
    maglim = 25.0
    r_psf_values = np.array([0.35, 0.50, 0.65, 0.80])
    z_edges = np.linspace(0.0, 3.0, 41)
@@ -136,6 +213,8 @@ which changes the normalized redshift distribution.
        z_true=z_true,
        mag=mag,
        r_gal=r_gal,
+       ellipticity=ellipticity,
+       psf_size_kind="fwhm",
        maglims=np.array([maglim]),
        r_psf_values=r_psf_values,
        area_deg2=100.0,
@@ -146,7 +225,7 @@ which changes the normalized redshift distribution.
 
    colors = palette[:len(r_psf_values)]
 
-   fig, ax = plt.subplots(figsize=(8.0, 5.2))
+   fig, ax = plt.subplots(figsize=(8.0, 5.2), dpi=300)
 
    for color, row in zip(colors, result["results"], strict=True):
        if np.isclose(row["maglim"], maglim):
@@ -155,7 +234,7 @@ which changes the normalized redshift distribution.
                z_edges,
                color=color,
                linewidth=3.0,
-               label=rf"$R_{{\rm PSF}}={row['r_psf']:.2f}$",
+               label=rf"PSF FWHM $={row['r_psf']:.2f}$ arcsec",
            )
 
    ax.set_xlabel(r"Redshift $z$")
@@ -207,6 +286,9 @@ parametric representation of the PSF-dependent source sample.
    )
    r_gal = np.clip(r_gal, 0.05, None)
 
+   q = rng.uniform(0.2, 1.0, size=z_true.size)
+   ellipticity = (1.0 - q) / (1.0 + q)
+
    maglim = 25.0
    r_psf_values = np.array([0.35, 0.50, 0.65, 0.80])
    z_edges = np.linspace(0.0, 3.0, 41)
@@ -215,6 +297,8 @@ parametric representation of the PSF-dependent source sample.
        z_true=z_true,
        mag=mag,
        r_gal=r_gal,
+       ellipticity=ellipticity,
+       psf_size_kind="fwhm",
        maglims=np.array([maglim]),
        r_psf_values=r_psf_values,
        area_deg2=100.0,
@@ -227,7 +311,7 @@ parametric representation of the PSF-dependent source sample.
 
    z_fine = np.linspace(0.0, 3.0, 600)
 
-   fig, ax = plt.subplots(figsize=(8.0, 5.2))
+   fig, ax = plt.subplots(figsize=(8.0, 5.2), dpi=300)
 
    for color, row in zip(colors, result["results"], strict=True):
        if not np.isclose(row["maglim"], maglim):
@@ -266,7 +350,7 @@ parametric representation of the PSF-dependent source sample.
            nz_fit,
            color=color,
            lw=3.0,
-           label=rf"$R_{{\rm PSF}}={row['r_psf']:.2f}$",
+           label=rf"PSF FWHM $={row['r_psf']:.2f}$ arcsec",
        )
 
    ax.set_xlabel(r"Redshift $z$")
@@ -320,6 +404,9 @@ redshift distribution and its smooth Smail fit.
    )
    r_gal = np.clip(r_gal, 0.05, None)
 
+   q = rng.uniform(0.2, 1.0, size=z_true.size)
+   ellipticity = (1.0 - q) / (1.0 + q)
+
    maglim = 25.0
    r_psf = 0.65
    z_edges = np.linspace(0.0, 3.0, 41)
@@ -327,13 +414,15 @@ redshift distribution and its smooth Smail fit.
 
    colors = [palette[1], palette[3]]
 
-   fig, ax = plt.subplots(figsize=(8.0, 5.2))
+   fig, ax = plt.subplots(figsize=(8.0, 5.2), dpi=300)
 
    for color, selection_kind in zip(colors, ["hard", "sigmoid"], strict=True):
        result = calibrate_psf_depth_from_mock(
            z_true=z_true,
            mag=mag,
            r_gal=r_gal,
+           ellipticity=ellipticity,
+           psf_size_kind="fwhm",
            maglims=np.array([maglim]),
            r_psf_values=np.array([r_psf]),
            area_deg2=100.0,
@@ -432,6 +521,9 @@ the PSF becomes larger.
    )
    r_gal = np.clip(r_gal, 0.05, None)
 
+   q = rng.uniform(0.2, 1.0, size=z_true.size)
+   ellipticity = (1.0 - q) / (1.0 + q)
+
    maglim = 25.0
    r_psf_values = np.linspace(0.3, 1.0, 12)
    z_edges = np.linspace(0.0, 3.0, 41)
@@ -440,6 +532,8 @@ the PSF becomes larger.
        z_true=z_true,
        mag=mag,
        r_gal=r_gal,
+       ellipticity=ellipticity,
+       psf_size_kind="fwhm",
        maglims=np.array([maglim]),
        r_psf_values=r_psf_values,
        area_deg2=100.0,
@@ -458,7 +552,7 @@ the PSF becomes larger.
 
    color = palette[3]
 
-   fig, ax = plt.subplots(figsize=(7.5, 5.0))
+   fig, ax = plt.subplots(figsize=(7.5, 5.0), dpi=300)
 
    ax.plot(
        psf,
@@ -477,7 +571,7 @@ the PSF becomes larger.
        zorder=2,
    )
 
-   ax.set_xlabel(r"$R_{\rm PSF}$")
+   ax.set_xlabel(r"PSF FWHM [arcsec]")
    ax.set_ylabel(r"$n_{\rm selected}$ [arcmin$^{-2}$]")
    ax.set_title(r"Selected source density versus PSF size")
 
@@ -526,6 +620,9 @@ depth jointly affect the selected weak-lensing source sample.
    )
    r_gal = np.clip(r_gal, 0.05, None)
 
+   q = rng.uniform(0.2, 1.0, size=z_true.size)
+   ellipticity = (1.0 - q) / (1.0 + q)
+
    maglims = np.array([23.0, 23.5, 24.0, 24.5, 25.0])
    r_psf_values = np.array([0.35, 0.50, 0.65, 0.80, 0.95])
    z_edges = np.linspace(0.0, 3.0, 41)
@@ -534,6 +631,8 @@ depth jointly affect the selected weak-lensing source sample.
        z_true=z_true,
        mag=mag,
        r_gal=r_gal,
+       ellipticity=ellipticity,
+       psf_size_kind="fwhm",
        maglims=maglims,
        r_psf_values=r_psf_values,
        area_deg2=100.0,
@@ -557,7 +656,7 @@ depth jointly affect the selected weak-lensing source sample.
    colors[:, -1] = 0.6
    cmap_transparent = ListedColormap(colors)
 
-   fig, ax = plt.subplots(figsize=(7.8, 5.2))
+   fig, ax = plt.subplots(figsize=(7.8, 5.2), dpi=300)
 
    im = ax.imshow(
        grid,
@@ -592,7 +691,7 @@ depth jointly affect the selected weak-lensing source sample.
            )
 
    ax.set_xlabel(r"Limiting magnitude $m_{\rm lim}$")
-   ax.set_ylabel(r"$R_{\rm PSF}$")
+   ax.set_ylabel(r"PSF FWHM [arcsec]")
    ax.set_title(r"$n_{\rm selected}$ across depth and PSF size")
 
    plt.colorbar(
@@ -614,7 +713,7 @@ The hard cut keeps or removes galaxies abruptly once their resolution factor
 crosses the selection threshold. The sigmoid model instead assigns continuous
 weights between zero and one, giving a smoother approximation to how shear
 measurement efficiency changes as galaxies become less resolved relative to
-the PSF.
+the PSF. Both selection models below use a fixed galaxy ellipticity of 0.4.
 
 .. plot::
    :include-source: True
@@ -633,6 +732,8 @@ the PSF.
    hard = shear_selection_weight(
        r_gal,
        r_psf=r_psf,
+       ellipticity=0.4,
+       psf_size_kind="fwhm",
        r_min=0.3,
        kind="hard",
    )
@@ -640,6 +741,8 @@ the PSF.
    sigmoid = shear_selection_weight(
        r_gal,
        r_psf=r_psf,
+       ellipticity=0.4,
+       psf_size_kind="fwhm",
        r_min=0.3,
        kind="sigmoid",
        width=0.05,
@@ -647,7 +750,7 @@ the PSF.
 
    colors = [palette[1], palette[3]]
 
-   fig, ax = plt.subplots(figsize=(7.5, 5.0))
+   fig, ax = plt.subplots(figsize=(7.5, 5.0), dpi=300)
 
    ax.plot(
        r_gal,
@@ -666,7 +769,7 @@ the PSF.
        label="sigmoid selection",
    )
 
-   ax.set_xlabel(r"Galaxy size $R_{\rm gal}$")
+   ax.set_xlabel(r"Galaxy semi-major HLR $a$ [arcsec]")
    ax.set_ylabel("Selection weight")
    ax.set_title(r"PSF-dependent shear-selection weight")
    ax.legend(frameon=False)

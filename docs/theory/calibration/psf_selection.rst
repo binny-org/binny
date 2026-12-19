@@ -27,7 +27,8 @@ This is exposed through
 :func:`binny.calibration.calibrate_psf_depth_from_mock`.
 
 The idea is straightforward. Given a mock catalog containing true
-redshifts, apparent magnitudes, and galaxy sizes, one considers a
+redshifts, apparent magnitudes, intrinsic galaxy sizes, and optionally
+galaxy ellipticities, one considers a
 sequence of survey depths and PSF values. For each combination, galaxies
 are first selected by magnitude and then weighted according to how well
 they are resolved relative to the PSF.
@@ -53,23 +54,155 @@ where :math:`m` is the apparent magnitude of a galaxy and
 Second, the contribution of each selected galaxy is weighted according
 to how well it is resolved relative to the PSF.
 
-Binny describes this through a resolution factor,
+Galaxy geometry and resolution
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Binny models the intrinsic galaxy as an elliptical Gaussian and the
+point-spread function as a circular Gaussian.
+
+Let :math:`a` and :math:`b` denote the intrinsic semi-major and
+semi-minor half-light radii of the galaxy, respectively.
+The axis ratio and ellipticity are defined as
 
 .. math::
 
-   R =
-   \frac{r_{\rm gal}^2}
-        {r_{\rm gal}^2 + r_{\rm PSF}^2}
-     = \frac{1}{1+(r_{\rm PSF}/r_{\rm gal})^2},
+   q = \frac{b}{a},
+   \qquad
+   e = \frac{a-b}{a+b},
+   \qquad
+   q = \frac{1-e}{1+e}.
 
-where :math:`r_{\rm gal}` is a characteristic galaxy size and
-:math:`r_{\rm PSF}` is the characteristic PSF size in the same units.
-A galaxy is *resolved* if its resolution factor is around 1,
-and is *unresolved* if its resolution factor is around 0.
+The supported ellipticity convention is :math:`0 \leq e < 1`.
+This is the ellipticity magnitude, rather than the alternative
+second-moment distortion convention.
+
+For a Gaussian galaxy, the trace of the intrinsic second-moment
+matrix is
+
+.. math::
+
+   T_{\rm gal}
+   = \frac{a^2+b^2}{2\ln 2}
+   = \frac{a^2(1+q^2)}{2\ln 2}.
+
+For a circular Gaussian PSF with half-light radius
+:math:`r_{\rm PSF}`, the corresponding trace is
+
+.. math::
+
+   T_{\rm PSF}
+   = \frac{2r_{\rm PSF}^2}{2\ln 2}.
+
+Under convolution, the second-moment matrices add, giving
+
+.. math::
+
+   T_{\rm obs} = T_{\rm gal} + T_{\rm PSF}.
+
+The resolution factor is therefore
+
+.. math::
+
+   R
+   = 1-\frac{T_{\rm PSF}}{T_{\rm obs}}
+   = \frac{T_{\rm gal}}{T_{\rm gal}+T_{\rm PSF}}
+   = \frac{a^2(1+q^2)}
+          {a^2(1+q^2)+2r_{\rm PSF}^2}.
+
+For circular galaxies, :math:`e=0` and :math:`q=1`, recovering
+the original resolution model,
+
+.. math::
+
+   R = \frac{a^2}{a^2+r_{\rm PSF}^2}.
+
+A resolution factor close to one corresponds to a well-resolved
+galaxy, while a value close to zero corresponds to a poorly
+resolved galaxy.
+
+At fixed intrinsic semi-major half-light radius, increasing
+ellipticity reduces the resolution factor because the galaxy
+second-moment trace becomes smaller.
+
+This calculation is implemented in
+:func:`binny.calibration.resolution_factor`.
+
+Size conventions
+^^^^^^^^^^^^^^^^
+
+The galaxy-size input ``r_gal`` represents the intrinsic semi-major
+half-light radius. The PSF-size input supports two conventions:
+
+- ``psf_size_kind="hlr"``: circular PSF half-light radius (default).
+- ``psf_size_kind="fwhm"``: circular PSF full width at half maximum.
+
+For a circular two-dimensional Gaussian with standard deviation
+:math:`\sigma`,
+
+.. math::
+
+   r_{\rm HLR} = \sqrt{2\ln 2}\,\sigma,
+
+.. math::
+
+   \mathrm{FWHM} = 2\sqrt{2\ln 2}\,\sigma,
+
+and consequently
+
+.. math::
+
+   r_{\rm HLR} = \frac{\mathrm{FWHM}}{2}.
+
+The conversion is specific to Gaussian profiles and should not be
+applied directly to arbitrary PSF profiles, such as Moffat profiles.
+
+Galaxy and PSF sizes must be expressed in consistent angular units.
+The resolution factor is dimensionless and invariant under a common
+rescaling of both sizes.
+
+Some catalogs report an equivalent-area circularized half-light
+radius instead of the semi-major half-light radius. These are related by
+
+.. math::
+
+   r_{\rm circ} = \sqrt{ab} = a\sqrt{q},
+
+.. math::
+
+   a = \frac{r_{\rm circ}}{\sqrt{q}}.
+
+The equivalent-area circularized radius is not necessarily the radius
+of a circular aperture containing half of the total galaxy flux.
+
+Binny provides the corresponding conversions through
+:mod:`binny.utils.geometry`.
+
+Selection weights
+^^^^^^^^^^^^^^^^^
 
 The resolution factor is converted into a source-selection weight
-:math:`w(R)`, either through a hard threshold or through a smooth
-transition around a minimum resolution threshold.
+:math:`w(R)` using either a hard threshold,
+
+.. math::
+
+   w_{\rm hard}(R) =
+   \begin{cases}
+      1, & R \geq R_{\rm min}, \\
+      0, & R < R_{\rm min},
+   \end{cases}
+
+or a smooth sigmoid transition,
+
+.. math::
+
+   w_{\rm sigmoid}(R)
+   = \frac{1}{1+\exp[-(R-R_{\rm min})/\Delta R]},
+
+where :math:`R_{\rm min}` is the minimum resolution threshold and
+:math:`\Delta R > 0` controls the transition width.
+
+These selection models are implemented in
+:func:`binny.calibration.shear_selection_weight`.
 
 These weights are then used when estimating source redshift
 distributions and selection-weighted source densities from the mock
@@ -118,6 +251,11 @@ What the calibration does not do
 The calibration tools are designed to provide a phenomenological summary
 of how source populations change with image quality. They are not
 intended to reproduce every aspect of a shear measurement pipeline.
+
+The resolution model assumes elliptical Gaussian galaxies, a circular
+Gaussian PSF, and unweighted second moments. It does not model arbitrary
+surface-brightness profiles, PSF anisotropy, measurement noise, or
+orientation-dependent shear-selection effects.
 
 In particular, the calibration should not be interpreted as a complete
 model of shape measurement, PSF correction, or shear estimation.
@@ -171,7 +309,8 @@ Binny implements calibration tools for PSF-dependent source selection
 because image quality can alter both the selected source density and
 the redshift distribution used in weak lensing forecasts.
 
-Using mock catalogs containing galaxy redshifts, magnitudes, and sizes,
+Using mock catalogs containing galaxy redshifts, magnitudes, sizes,
+and optionally ellipticities,
 the calibration constructs source populations across a range of survey
 depths and PSF conditions.
 
