@@ -1,6 +1,6 @@
 [project]
 name = "pybinny"
-version = "2.3.1"
+version = "2.4.0"
 description = "Flexible tomographic binning algorithms for cosmology."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -101,7 +101,7 @@ where = ["src"]
 ]
 
 [tool.bumpversion]
-current_version = "2.3.1"
+current_version = "2.4.0"
 commit = true
 tag = true
 
