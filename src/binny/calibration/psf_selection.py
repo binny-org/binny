@@ -241,17 +241,24 @@ def weighted_nz_from_mock(
     the selected redshifts, redshift-bin centers, weighted distribution, and
     selection weights.
 
+    Only galaxies with finite, nonnegative redshifts within the supplied
+    redshift-bin edges are included. Both outer boundaries are inclusive.
+    Invalid catalog entries are excluded.
+
     Args:
         z_true: True galaxy redshifts from the mock catalog.
         mag: Apparent magnitudes of the same galaxies.
         r_gal: Intrinsic semi-major half-light radii of galaxies.
         maglim: Limiting magnitude used to define the source sample.
         r_psf: Circular Gaussian PSF size in the same units as ``r_gal``.
-        z_edges: Redshift-bin edges used to histogram the selected sample.
+        z_edges: Finite, strictly increasing redshift-bin edges defining
+            the support of the selected population.
         r_min: Minimum resolution factor required for shear selection.
         selection_kind: Selection model used to convert resolution into weights.
         width: Width of the sigmoid transition for smooth selection.
-        normalize: Whether to normalize the redshift distribution to unit area.
+        normalize: If True, return a piecewise-constant probability density
+            normalized using the bin widths. If False, return weighted counts.
+            Distributions with zero total weight remain zero.
         ellipticity: Scalar or object-level galaxy ellipticities,
             defined as (a - b) / (a + b).
         psf_size_kind: PSF size convention, either "hlr" or "fwhm".
@@ -264,7 +271,9 @@ def weighted_nz_from_mock(
         ValueError: If catalog arrays or ellipticity have incompatible shapes.
         ValueError: If scalar ellipticity, PSF size, PSF size convention,
             or selection parameters are invalid.
-        ValueError: If ``z_edges`` does not contain at least two bin edges.
+        ValueError: If ``z_edges`` is not one-dimensional, contains fewer
+            than two edges, or is not finite and strictly increasing.
+        ValueError: If ``maglim`` is not finite.
     """
     z_true = np.asarray(z_true, dtype=float)
     mag = np.asarray(mag, dtype=float)
@@ -275,10 +284,20 @@ def weighted_nz_from_mock(
         raise ValueError("z_true, mag, and r_gal must have matching shapes")
     if z_edges.ndim != 1 or z_edges.size < 2:
         raise ValueError("z_edges must be a one-dimensional array with at least two edges")
+    if np.any(~np.isfinite(z_edges)) or np.any(np.diff(z_edges) <= 0):
+        raise ValueError("z_edges must be finite and strictly increasing")
+    if not np.isfinite(maglim):
+        raise ValueError("maglim must be finite")
 
     e = _catalog_ellipticity(r_gal, ellipticity)
     valid = np.isfinite(z_true) & np.isfinite(mag) & _valid_catalog_geometry(r_gal, e, r_psf)
-    selected = valid & (z_true >= 0) & (mag <= float(maglim))
+    selected = (
+        valid
+        & (z_true >= 0)
+        & (z_true >= z_edges[0])
+        & (z_true <= z_edges[-1])
+        & (mag <= float(maglim))
+    )
 
     weights = shear_selection_weight(
         r_gal[selected],
@@ -300,9 +319,9 @@ def weighted_nz_from_mock(
     nz = nz.astype(float)
 
     if normalize:
-        area = np.trapezoid(nz, z_mid)
-        if area > 0:
-            nz = nz / area
+        total_weight = np.sum(nz)
+        if total_weight > 0:
+            nz = (nz / total_weight) / np.diff(z_edges)
 
     return z_true[selected], z_mid, nz, weights
 
@@ -327,6 +346,10 @@ def selected_number_density_from_mock(
     include shape measurement noise and is therefore distinct from the
     noise-equivalent weak-lensing effective number density.
 
+    This calculation does not impose a redshift selection. For densities
+    associated with a calibrated redshift distribution, use
+    ``calibrate_psf_depth_from_mock``.
+
     Args:
         mag: Apparent magnitudes from the mock catalog.
         r_gal: Intrinsic semi-major half-light radii of galaxies.
@@ -347,17 +370,21 @@ def selected_number_density_from_mock(
         ValueError: If catalog arrays or ellipticity have incompatible shapes.
         ValueError: If scalar ellipticity, PSF size, PSF size convention,
             or selection parameters are invalid.
-        ValueError: If ``area_deg2`` is not positive.
+        ValueError: If ``area_deg2`` is not finite and positive.
+        ValueError: If ``maglim`` is not finite.
     """
     mag = np.asarray(mag, dtype=float)
     r_gal = np.asarray(r_gal, dtype=float)
 
     if mag.shape != r_gal.shape:
         raise ValueError("mag and r_gal must have matching shapes")
-    if area_deg2 <= 0:
-        raise ValueError("area_deg2 must be > 0")
+    if not np.isfinite(area_deg2) or area_deg2 <= 0:
+        raise ValueError("area_deg2 must be > 0 and finite")
 
     e = _catalog_ellipticity(r_gal, ellipticity)
+    if not np.isfinite(maglim):
+        raise ValueError("maglim must be finite")
+
     valid = np.isfinite(mag) & _valid_catalog_geometry(r_gal, e, r_psf)
     selected = valid & (mag <= float(maglim))
 
@@ -399,6 +426,10 @@ def calibrate_psf_depth_from_mock(
     limiting magnitudes and PSF sizes. It is intended for forecasting studies
     that compare baseline and as-built survey scenarios.
 
+    Each redshift distribution and its associated number density are
+    calculated from the same population and selection weights within
+    the supplied redshift support.
+
     Args:
         z_true: True galaxy redshifts from the mock catalog.
         mag: Apparent magnitudes of the same galaxies.
@@ -407,11 +438,14 @@ def calibrate_psf_depth_from_mock(
         r_psf_values: Nonempty one-dimensional array of finite,
             nonnegative circular Gaussian PSF sizes.
         area_deg2: Survey or mock area in square degrees.
-        z_edges: Redshift-bin edges used to histogram the selected samples.
+        z_edges: Finite, strictly increasing redshift-bin edges defining
+            the support of each selected population.
         r_min: Minimum resolution factor required for shear selection.
         selection_kind: Selection model used to convert resolution into weights.
         width: Width of the sigmoid transition for smooth selection.
-        normalize_nz: Whether to normalize each redshift distribution to unit area.
+        normalize_nz: If True, return piecewise-constant probability
+            densities normalized using the bin widths. If False, return
+            weighted counts. Distributions with zero total weight remain zero.
         ellipticity: Scalar or object-level galaxy ellipticities,
             defined as (a - b) / (a + b).
         psf_size_kind: PSF size convention, either "hlr" or "fwhm".
@@ -426,9 +460,11 @@ def calibrate_psf_depth_from_mock(
         ValueError: If catalog arrays or ellipticity have incompatible shapes.
         ValueError: If scalar ellipticity, PSF size, PSF size convention,
             or selection parameters are invalid.
-        ValueError: If ``area_deg2`` is not positive.
+        ValueError: If ``area_deg2`` is not finite and positive.
         ValueError: If either calibration grid axis is empty, invalid,
             or not one-dimensional.
+        ValueError: If ``z_edges`` is not one-dimensional, contains fewer
+            than two edges, or is not finite and strictly increasing.
     """
     z_true = np.asarray(z_true, dtype=float)
     mag = np.asarray(mag, dtype=float)
@@ -439,8 +475,8 @@ def calibrate_psf_depth_from_mock(
 
     if z_true.shape != mag.shape or z_true.shape != r_gal.shape:
         raise ValueError("z_true, mag, and r_gal must have matching shapes")
-    if area_deg2 <= 0:
-        raise ValueError("area_deg2 must be > 0")
+    if not np.isfinite(area_deg2) or area_deg2 <= 0:
+        raise ValueError("area_deg2 must be > 0 and finite")
 
     if maglims.ndim != 1 or maglims.size == 0:
         raise ValueError("maglims must be a nonempty one-dimensional array")
@@ -473,18 +509,7 @@ def calibrate_psf_depth_from_mock(
                 normalize=normalize_nz,
             )
 
-            selected_density = selected_number_density_from_mock(
-                mag=mag,
-                r_gal=r_gal,
-                maglim=float(maglim),
-                r_psf=float(r_psf),
-                ellipticity=e,
-                psf_size_kind=psf_size_kind,
-                area_deg2=area_deg2,
-                r_min=r_min,
-                selection_kind=selection_kind,
-                width=width,
-            )
+            selected_density = float(np.sum(weights) / deg2_to_arcmin2(area_deg2))
 
             results.append(
                 {

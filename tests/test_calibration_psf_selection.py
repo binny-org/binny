@@ -107,7 +107,8 @@ def test_weighted_nz_from_mock_returns_normalized_distribution() -> None:
     np.testing.assert_allclose(weights, np.ones(3))
     assert z_mid.shape == nz.shape
     np.testing.assert_allclose(z_mid, np.array([0.25, 0.75, 1.25]))
-    np.testing.assert_allclose(np.trapezoid(nz, z_mid), 1.0)
+    np.testing.assert_allclose(np.sum(nz * np.diff(z_edges)), 1.0)
+    np.testing.assert_allclose(nz, np.array([4.0 / 3.0, 2.0 / 3.0, 0.0]))
 
 
 def test_weighted_nz_from_mock_returns_selected_redshifts_and_weights() -> None:
@@ -857,4 +858,218 @@ def test_calibration_invalid_psf_grid(values: np.ndarray) -> None:
             r_psf_values=values,
             area_deg2=1.0,
             z_edges=np.array([0.0, 1.0]),
+        )
+
+
+def test_weighted_nz_nonuniform_bin_normalization() -> None:
+    """Tests that nonuniform histogram bins preserve probability mass."""
+    z_edges = np.array([0.0, 0.2, 0.8, 1.8])
+
+    _, _, nz, weights = weighted_nz_from_mock(
+        np.array([0.1, 0.5, 1.3]),
+        np.full(3, 23.0),
+        np.full(3, 0.5),
+        maglim=25.0,
+        r_psf=0.35,
+        z_edges=z_edges,
+        selection_kind="hard",
+    )
+
+    expected = 1.0 / (3.0 * np.diff(z_edges))
+
+    np.testing.assert_allclose(weights, np.ones(3))
+    np.testing.assert_allclose(nz, expected)
+    np.testing.assert_allclose(nz * np.diff(z_edges), np.full(3, 1.0 / 3.0))
+    np.testing.assert_allclose(np.sum(nz * np.diff(z_edges)), 1.0)
+
+
+def test_weighted_nz_single_bin_normalization() -> None:
+    """Tests that a single redshift bin has unit integrated probability."""
+    _, _, nz, weights = weighted_nz_from_mock(
+        np.array([0.1, 0.5, 1.3]),
+        np.full(3, 23.0),
+        np.full(3, 0.5),
+        maglim=25.0,
+        r_psf=0.35,
+        z_edges=np.array([0.0, 2.0]),
+        selection_kind="hard",
+    )
+
+    np.testing.assert_allclose(weights, np.ones(3))
+    np.testing.assert_allclose(nz, np.array([0.5]))
+
+
+def test_weighted_nz_respects_redshift_support() -> None:
+    """Tests that returned galaxies lie within the histogram support."""
+    z = np.array([-0.1, 0.1, 0.2, 0.5, 1.0, 1.1, np.nan])
+    edges = np.array([0.2, 0.5, 1.0])
+
+    selected_z, _, nz, weights = weighted_nz_from_mock(
+        z,
+        np.full(z.size, 23.0),
+        np.full(z.size, 0.5),
+        maglim=25.0,
+        r_psf=0.35,
+        z_edges=edges,
+        selection_kind="hard",
+        normalize=False,
+    )
+
+    np.testing.assert_array_equal(selected_z, np.array([0.2, 0.5, 1.0]))
+    np.testing.assert_allclose(weights, np.ones(3))
+    np.testing.assert_allclose(nz, np.array([1.0, 2.0]))
+    np.testing.assert_allclose(nz.sum(), weights.sum())
+
+
+def test_weighted_nz_zero_selection_weights() -> None:
+    """Tests that zero total selection weight produces a zero distribution."""
+    with np.errstate(divide="raise", invalid="raise"):
+        _, _, nz, weights = weighted_nz_from_mock(
+            np.array([0.2, 0.8]),
+            np.full(2, 23.0),
+            np.zeros(2),
+            maglim=25.0,
+            r_psf=0.35,
+            z_edges=np.array([0.0, 0.5, 1.0]),
+            selection_kind="hard",
+        )
+
+    np.testing.assert_array_equal(weights, np.zeros(2))
+    np.testing.assert_array_equal(nz, np.zeros(2))
+
+
+@pytest.mark.parametrize("normalize_nz", [True, False])
+@pytest.mark.parametrize("selection_kind", ["hard", "sigmoid"])
+def test_psf_calibration_population_consistency(
+    normalize_nz: bool,
+    selection_kind: str,
+) -> None:
+    """Tests that calibrated densities and redshift distributions share a population."""
+    z = np.array([-0.1, 0.1, 0.2, 0.5, 1.0, 1.1, np.nan])
+    mag = np.full(z.size, 23.0)
+    r_gal = np.linspace(0.2, 0.8, z.size)
+    ellipticity = np.linspace(0.0, 0.8, z.size)
+    edges = np.array([0.2, 0.5, 1.0])
+    area = 2.0
+
+    result = calibrate_psf_depth_from_mock(
+        z,
+        mag,
+        r_gal,
+        maglims=np.array([25.0]),
+        r_psf_values=np.array([0.35]),
+        area_deg2=area,
+        z_edges=edges,
+        ellipticity=ellipticity,
+        selection_kind=selection_kind,
+        normalize_nz=normalize_nz,
+    )
+
+    row = result["results"][0]
+
+    np.testing.assert_array_equal(row["z"], np.array([0.2, 0.5, 1.0]))
+
+    expected_weights = shear_selection_weight(
+        r_gal[2:5],
+        r_psf=0.35,
+        ellipticity=ellipticity[2:5],
+        kind=selection_kind,
+    )
+
+    expected_counts = np.array(
+        [
+            expected_weights[0],
+            expected_weights[1:].sum(),
+        ]
+    )
+
+    np.testing.assert_allclose(row["weights"], expected_weights)
+    np.testing.assert_allclose(
+        row["n_selected_arcmin2"],
+        expected_weights.sum() / (3600.0 * area),
+    )
+
+    if normalize_nz:
+        expected_nz = expected_counts / expected_counts.sum() / np.diff(edges)
+        np.testing.assert_allclose(row["nz"], expected_nz)
+        np.testing.assert_allclose(np.sum(row["nz"] * np.diff(edges)), 1.0)
+    else:
+        np.testing.assert_allclose(row["nz"], expected_counts)
+        np.testing.assert_allclose(row["nz"].sum(), row["weights"].sum())
+
+
+@pytest.mark.parametrize(
+    "z_edges",
+    [
+        np.array([0.0, np.nan, 1.0]),
+        np.array([0.0, np.inf]),
+        np.array([0.0, 0.5, 0.5, 1.0]),
+        np.array([0.0, 1.0, 0.5]),
+    ],
+)
+def test_weighted_nz_rejects_invalid_edge_values(z_edges: np.ndarray) -> None:
+    """Tests that histogram edges must be finite and strictly increasing."""
+    with pytest.raises(ValueError, match="z_edges must be"):
+        weighted_nz_from_mock(
+            np.array([0.5]),
+            np.array([23.0]),
+            np.array([0.5]),
+            maglim=25.0,
+            r_psf=0.35,
+            z_edges=z_edges,
+        )
+
+
+@pytest.mark.parametrize("area_deg2", [np.nan, np.inf, -np.inf])
+def test_psf_density_rejects_nonfinite_area(area_deg2: float) -> None:
+    """Tests that selected number densities require a finite survey area."""
+    with pytest.raises(ValueError, match="area_deg2 must be"):
+        selected_number_density_from_mock(
+            np.array([23.0]),
+            np.array([0.5]),
+            maglim=25.0,
+            r_psf=0.35,
+            area_deg2=area_deg2,
+        )
+
+
+@pytest.mark.parametrize("area_deg2", [np.nan, np.inf, -np.inf])
+def test_psf_calibration_rejects_nonfinite_area(area_deg2: float) -> None:
+    """Tests that joint PSF calibration requires a finite survey area."""
+    with pytest.raises(ValueError, match="area_deg2 must be"):
+        calibrate_psf_depth_from_mock(
+            np.array([0.5]),
+            np.array([23.0]),
+            np.array([0.5]),
+            maglims=np.array([25.0]),
+            r_psf_values=np.array([0.35]),
+            area_deg2=area_deg2,
+            z_edges=np.array([0.0, 1.0]),
+        )
+
+
+@pytest.mark.parametrize("maglim", [np.nan, np.inf, -np.inf])
+def test_weighted_nz_rejects_nonfinite_maglim(maglim: float) -> None:
+    """Tests that redshift calibration requires a finite magnitude limit."""
+    with pytest.raises(ValueError, match="maglim must be finite"):
+        weighted_nz_from_mock(
+            np.array([0.5]),
+            np.array([23.0]),
+            np.array([0.5]),
+            maglim=maglim,
+            r_psf=0.35,
+            z_edges=np.array([0.0, 1.0]),
+        )
+
+
+@pytest.mark.parametrize("maglim", [np.nan, np.inf, -np.inf])
+def test_psf_density_rejects_nonfinite_maglim(maglim: float) -> None:
+    """Tests that selected number densities require a finite magnitude limit."""
+    with pytest.raises(ValueError, match="maglim must be finite"):
+        selected_number_density_from_mock(
+            np.array([23.0]),
+            np.array([0.5]),
+            maglim=maglim,
+            r_psf=0.35,
+            area_deg2=1.0,
         )
