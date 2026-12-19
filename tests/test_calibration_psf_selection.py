@@ -811,3 +811,50 @@ def test_calibration_ellipticity_propagation() -> None:
     np.testing.assert_array_equal(result["weights"], [1.0, 0.0, 0.0])
     np.testing.assert_array_equal(result["nz"], [1.0, 0.0, 0.0])
     np.testing.assert_allclose(result["n_selected_arcmin2"], 1.0 / 3600.0)
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        np.array([]),
+        np.array([[24.0, 25.0]]),
+        np.array([np.nan]),
+        np.array([np.inf]),
+    ],
+)
+def test_calibration_invalid_maglims(values: np.ndarray) -> None:
+    """Tests that invalid limiting-magnitude grids are rejected."""
+    with pytest.raises(ValueError, match="maglims"):
+        calibrate_psf_depth_from_mock(
+            np.array([0.5]),
+            np.array([24.0]),
+            np.array([0.5]),
+            maglims=values,
+            r_psf_values=np.array([0.35]),
+            area_deg2=1.0,
+            z_edges=np.array([0.0, 1.0]),
+        )
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        np.array([]),
+        np.array([[0.3, 0.5]]),
+        np.array([-0.1]),
+        np.array([np.nan]),
+        np.array([np.inf]),
+    ],
+)
+def test_calibration_invalid_psf_grid(values: np.ndarray) -> None:
+    """Tests that invalid PSF-size grids are rejected."""
+    with pytest.raises(ValueError, match="r_psf_values"):
+        calibrate_psf_depth_from_mock(
+            np.array([0.5]),
+            np.array([24.0]),
+            np.array([0.5]),
+            maglims=np.array([25.0]),
+            r_psf_values=values,
+            area_deg2=1.0,
+            z_edges=np.array([0.0, 1.0]),
+        )

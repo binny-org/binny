@@ -403,8 +403,9 @@ def calibrate_psf_depth_from_mock(
         z_true: True galaxy redshifts from the mock catalog.
         mag: Apparent magnitudes of the same galaxies.
         r_gal: Intrinsic semi-major half-light radii of galaxies.
-        maglims: Limiting magnitudes to evaluate.
-        r_psf_values: Circular Gaussian PSF sizes to evaluate.
+        maglims: Nonempty one-dimensional array of finite limiting magnitudes.
+        r_psf_values: Nonempty one-dimensional array of finite,
+            nonnegative circular Gaussian PSF sizes.
         area_deg2: Survey or mock area in square degrees.
         z_edges: Redshift-bin edges used to histogram the selected samples.
         r_min: Minimum resolution factor required for shear selection.
@@ -417,13 +418,17 @@ def calibrate_psf_depth_from_mock(
 
     Returns:
         Dictionary containing the calibration grid, redshift distributions,
-        and selection-weighted galaxy densities.
+        and selection-weighted galaxy densities. The PSF size convention
+        is recorded in ``psf_size_kind``, and the returned PSF sizes
+        retain the input convention.
 
     Raises:
         ValueError: If catalog arrays or ellipticity have incompatible shapes.
         ValueError: If scalar ellipticity, PSF size, PSF size convention,
             or selection parameters are invalid.
         ValueError: If ``area_deg2`` is not positive.
+        ValueError: If either calibration grid axis is empty, invalid,
+            or not one-dimensional.
     """
     z_true = np.asarray(z_true, dtype=float)
     mag = np.asarray(mag, dtype=float)
@@ -436,6 +441,16 @@ def calibrate_psf_depth_from_mock(
         raise ValueError("z_true, mag, and r_gal must have matching shapes")
     if area_deg2 <= 0:
         raise ValueError("area_deg2 must be > 0")
+
+    if maglims.ndim != 1 or maglims.size == 0:
+        raise ValueError("maglims must be a nonempty one-dimensional array")
+    if np.any(~np.isfinite(maglims)):
+        raise ValueError("maglims must be finite")
+
+    if r_psf_values.ndim != 1 or r_psf_values.size == 0:
+        raise ValueError("r_psf_values must be a nonempty one-dimensional array")
+    if np.any(~np.isfinite(r_psf_values)) or np.any(r_psf_values < 0):
+        raise ValueError("r_psf_values must be finite and nonnegative")
 
     e = _catalog_ellipticity(r_gal, ellipticity)
 
