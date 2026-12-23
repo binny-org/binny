@@ -745,3 +745,14 @@ Thus:
 - clustering correlations use **lens--lens bin pairs**
 - galaxy--galaxy lensing uses **lens--source bin pairs**
 - cosmic shear uses **source--source bin pairs**
+
+Bin boundaries
+--------------
+
+Consecutive bins use left-inclusive, right-exclusive intervals,
+except for the final bin, which includes its upper boundary.
+This applies to deterministic and spectroscopic assignments and
+zero-scatter photometric redshift components.
+
+Standalone single-bin selection functions exclude the upper
+boundary by default.
