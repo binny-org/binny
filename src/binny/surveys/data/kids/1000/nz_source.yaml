@@ -1,0 +1,33 @@
+calibration: SOM
+source_members:
+- KiDS1000_cosmis_shear_data_release/data_fits/cosebis_KIDS1000_BlindC_with_m_bias_V1.0.0A_ugriZYJHKs_photoz_SG_mask_LF_svn_309c_2Dbins_v2_goldclasses_Flag_SOM_Fid.fits
+source_member_sha256: a10bfb74664ff484aec4287e2e915d32cf2380a746e55e6bcf869361c80179c9
+extension: NZ_SOURCE
+redshift_coordinate: histogram_edges_and_centres
+n_bins: 5
+n_redshift_samples: 119
+NGAL:
+- 0.55272908
+- 1.06005607
+- 1.66264919
+- 1.12917259
+- 1.17551537
+SIG_E:
+- 0.2696216
+- 0.25788498
+- 0.27258682
+- 0.25393726
+- 0.27027384
+release: '1000'
+source_archive: KiDS1000_cosmic_shear_data_release.tgz
+source_archive_sha256: 97729199aeb23238767921f58f36341317aa5251beab99e2575eb35fe78c7bb3
+columns:
+- z_low
+- z_mid
+- z_high
+- bin1
+- bin2
+- bin3
+- bin4
+- bin5
+normalization: original_released_values

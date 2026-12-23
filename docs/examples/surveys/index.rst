@@ -20,7 +20,7 @@ List all available surveys:
 
 .. code-block:: text
 
-   ['des', 'desi', 'euclid', 'lsst', 'roman']
+   ['des', 'desi', 'euclid', 'kids', 'lsst', 'roman']
 
 Inspect the available presets for any survey:
 
@@ -69,5 +69,6 @@ Survey examples
    des
    desi
    euclid
+   kids
    lsst
    roman

@@ -1,0 +1,33 @@
+calibration: SOM
+source_members:
+- KiDS1000_vdB22_cosmic_shear_data_release/cosmosis_input/Fid_cosebis_K1000_NS_blindC_with_m_bias_nbins5_theta_0.50_300.00_cosmosis.fits
+source_member_sha256: 631c2000db1a82f1d920933e933fc648e110f15b9c9f5a0b1d92ad658a45d5b0
+extension: NZ_SOURCE
+redshift_coordinate: histogram_edges_and_centres
+n_bins: 5
+n_redshift_samples: 119
+NGAL:
+- 0.6168661378069548
+- 1.179640107280572
+- 1.776799406358872
+- 1.240640979003825
+- 1.172590817647689
+SIG_E:
+- 0.2715392410755157
+- 0.2613031715154648
+- 0.2740545123815536
+- 0.2572402954101562
+- 0.2704111784696579
+release: 1000_vdb22
+source_archive: KiDS1000_vdB22_cosmic_shear_data_release.tar.gz
+source_archive_sha256: 675b5a8ae65d46cd9f3227c3e31c71f1aadf168a4f93b0171658ae617cc7eaf5
+columns:
+- z_low
+- z_mid
+- z_high
+- bin1
+- bin2
+- bin3
+- bin4
+- bin5
+normalization: original_released_values
