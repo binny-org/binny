@@ -2,6 +2,28 @@
 
 name: "example_photoz_full"  # optional name for the survey/setup
 
+# Optional descriptive analysis metadata.
+# These are illustrative user-defined settings, not survey defaults.
+# Binny preserves these values but does not apply them.
+survey_meta:
+  analysis:
+    example:
+      observables:
+        - cosmic_shear
+      multipole_ranges:
+        cosmic_shear:
+          min: 20
+          max: 2000
+      angular_scale_cuts:
+        cosmic_shear:
+          unit: arcmin
+          min: 5.0
+          max: 250.0
+      physical_scale_cuts:
+        galaxy_galaxy_lensing:
+          unit: Mpc/h
+          min: 5.0
+
 # True-redshift grid used for evaluating n(z) and all outputs n_i(z)
 z_grid:
   start: 0.0
@@ -19,6 +41,16 @@ tomography:
         n_gal_arcmin2: 10.0
       ellipticity_dispersion:
         sigma_e: 0.26
+
+      # Optional sample-specific analysis choices.
+      # These do not remove or modify the constructed bins.
+      analysis:
+        example:
+          bin_numbering: zero_based
+          excluded_bins: [1]
+          correlation_selection:
+            topology:
+              name: pairs_upper_triangle
 
     nz:  # parent / underlying true-redshift distribution n(z)
       model: smail

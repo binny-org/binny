@@ -2,6 +2,24 @@
 
 name: "example_specz_full"  # optional name for the survey/setup
 
+# Optional descriptive analysis metadata.
+# Illustrative user-defined settings, not survey defaults.
+# These settings are not applied during tomography construction.
+survey_meta:
+  analysis:
+    example:
+      observables:
+        - galaxy_clustering
+      multipole_ranges:
+        galaxy_clustering:
+          min: 20
+          max: 500
+      wavenumber_ranges:
+        galaxy_clustering:
+          unit: h/Mpc
+          min: 0.01
+          max: 0.2
+
 # True-redshift grid used for all outputs n_obs_i(z)
 z_grid:
   start: 0.0
@@ -13,6 +31,15 @@ tomography:
     year: '3'  # string is recommended for stable keys
 
     kind: specz  # dispatcher: specz
+
+    sample_properties:
+      analysis:
+        example:
+          bin_numbering: zero_based
+          included_bins: [0, 2, 3]
+          correlation_selection:
+            topology:
+              name: pairs_diagonal
 
     nz:  # parent / underlying true-redshift distribution n(z)
       model: smail
