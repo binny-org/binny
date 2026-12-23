@@ -1140,10 +1140,10 @@ The quantities can be accessed directly from the preset metadata.
    properties = result.spec["sample_properties"]
 
    published = properties.get("published_shape_statistics", {})
-   released = properties.get("released_shape_noise", {})
+   released = properties.get("released_ellipticity_dispersion", {})
 
    sigma_e_published = (
-       published.get("shape_noise", {}).get("per_bin")
+       published.get("ellipticity_dispersion", {}).get("per_bin")
    )
 
    sigma_e_released = released.get("per_bin")

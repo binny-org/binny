@@ -126,7 +126,7 @@ PUBLISHED_SHAPE_STATISTICS = {
             "total": 6.17,
             "reference_equation": "Joachimi et al. (2021), C.12",
         },
-        "shape_noise": {
+        "ellipticity_dispersion": {
             "convention": "per_component",
             "per_bin": [0.270, 0.258, 0.273, 0.254, 0.270],
             "total": 0.265,
@@ -150,7 +150,7 @@ PUBLISHED_SHAPE_STATISTICS = {
                 "full_catalogue": 6.85,
             },
         },
-        "shape_noise": {
+        "ellipticity_dispersion": {
             "convention": "per_component",
             "per_bin": [0.293, 0.287, 0.279, 0.288],
             "full_catalogue": 0.290,
@@ -167,7 +167,7 @@ PUBLISHED_SHAPE_STATISTICS = {
             "total": 7.38,
             "reference_definition": "Heymans et al. (2012)",
         },
-        "shape_noise": {
+        "ellipticity_dispersion": {
             "convention": "per_component",
             "per_bin": [0.276, 0.269, 0.290, 0.281, 0.294],
             "total": 0.283,
@@ -183,7 +183,7 @@ PUBLISHED_SHAPE_STATISTICS = {
             "total": 8.79,
             "reference_equation": "Joachimi et al. (2021), C.12",
         },
-        "shape_noise": {
+        "ellipticity_dispersion": {
             "convention": "per_component",
             "per_bin": [0.28, 0.27, 0.29, 0.26, 0.28, 0.30],
             "total": 0.28,
@@ -350,7 +350,7 @@ def build_kids_presets(data_dir: Path) -> dict:
             }
 
         if "SIG_E" in metadata:
-            properties["released_shape_noise"] = {
+            properties["released_ellipticity_dispersion"] = {
                 "per_bin": metadata["SIG_E"],
                 "source": "FITS SIG_E headers",
                 "definition_status": "unverified",

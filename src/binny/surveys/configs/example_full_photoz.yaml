@@ -17,7 +17,7 @@ tomography:
     sample_properties:
       number_density:
         n_gal_arcmin2: 10.0
-      shape_noise:
+      ellipticity_dispersion:
         sigma_e: 0.26
 
     nz:  # parent / underlying true-redshift distribution n(z)

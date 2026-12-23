@@ -58,7 +58,7 @@ def test_parse_entry_preserves_sample_properties() -> None:
             "number_density": {
                 "n_gal_arcmin2": 10.0,
             },
-            "shape_noise": {
+            "ellipticity_dispersion": {
                 "sigma_e": 0.26,
             },
             "shot_noise": {
@@ -75,7 +75,7 @@ def test_parse_entry_preserves_sample_properties() -> None:
     props = spec["sample_properties"]
 
     assert props["number_density"]["n_gal_arcmin2"] == pytest.approx(10.0)
-    assert props["shape_noise"]["sigma_e"] == pytest.approx(0.26)
+    assert props["ellipticity_dispersion"]["sigma_e"] == pytest.approx(0.26)
     assert props["shot_noise"]["model"] == "poisson"
     assert props["footprint"]["survey_area"] == pytest.approx(12000.0)
     assert props["footprint"]["frac_sky"] == pytest.approx(0.29)
@@ -98,7 +98,7 @@ def test_parse_entry_rejects_non_mapping_sample_properties() -> None:
     "bad_key",
     [
         "number_density",
-        "shape_noise",
+        "ellipticity_dispersion",
         "shot_noise",
         "volume",
         "footprint",

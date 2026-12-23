@@ -94,7 +94,7 @@ tomography:
           - 1.52
           - 1.09
           full_catalogue: 6.85
-      shape_noise:
+      ellipticity_dispersion:
         convention: per_component
         per_bin:
         - 0.293
@@ -204,7 +204,7 @@ tomography:
         - 1.44
         total: 7.38
         reference_definition: Heymans et al. (2012)
-      shape_noise:
+      ellipticity_dispersion:
         convention: per_component
         per_bin:
         - 0.276
@@ -313,7 +313,7 @@ tomography:
         - 1.31
         total: 6.17
         reference_equation: Joachimi et al. (2021), C.12
-      shape_noise:
+      ellipticity_dispersion:
         convention: per_component
         per_bin:
         - 0.27
@@ -339,7 +339,7 @@ tomography:
       definition: NGAL-weighted mixture
       interpretation: Relative FITS NGAL weights, not verified galaxy counts or sums
         of shear weights.
-    released_shape_noise:
+    released_ellipticity_dispersion:
       per_bin:
       - 0.2696216
       - 0.25788498
@@ -424,7 +424,7 @@ tomography:
       definition: NGAL-weighted mixture
       interpretation: Relative FITS NGAL weights, not verified galaxy counts or sums
         of shear weights.
-    released_shape_noise:
+    released_ellipticity_dispersion:
       per_bin:
       - 0.2715392410755157
       - 0.2613031715154648
@@ -541,7 +541,7 @@ tomography:
         - 1.07
         total: 8.79
         reference_equation: Joachimi et al. (2021), C.12
-      shape_noise:
+      ellipticity_dispersion:
         convention: per_component
         per_bin:
         - 0.28
@@ -572,7 +572,7 @@ tomography:
       definition: NGAL-weighted mixture
       interpretation: Relative FITS NGAL weights, not verified galaxy counts or sums
         of shear weights.
-    released_shape_noise:
+    released_ellipticity_dispersion:
       per_bin:
       - 0.2771685883725985
       - 0.2715552181402893

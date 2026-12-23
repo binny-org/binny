@@ -52,7 +52,7 @@ def test_kids_preset_metadata(release, n_bins):
     assert np.all(np.diff(edges) > 0)
     assert len(properties["provenance"]["source_archive_sha256"]) == 64
 
-    for key in ("released_number_density", "released_shape_noise"):
+    for key in ("released_number_density", "released_ellipticity_dispersion"):
         if key in properties:
             values = np.asarray(properties[key]["per_bin"])
 
@@ -73,7 +73,7 @@ def test_kids_fits_metadata_preserved(release):
     properties = entry["sample_properties"]
 
     assert properties["released_number_density"]["per_bin"] == metadata["NGAL"]
-    assert properties["released_shape_noise"]["per_bin"] == metadata["SIG_E"]
+    assert properties["released_ellipticity_dispersion"]["per_bin"] == metadata["SIG_E"]
 
 
 @pytest.mark.parametrize("release,n_bins", RELEASES)
@@ -85,10 +85,10 @@ def test_kids_shape_noise_available(release, n_bins):
 
     properties = entry["sample_properties"]
     published = properties.get("published_shape_statistics", {})
-    released = properties.get("released_shape_noise", {})
+    released = properties.get("released_ellipticity_dispersion", {})
 
     values = [
-        published.get("shape_noise", {}).get("per_bin"),
+        published.get("ellipticity_dispersion", {}).get("per_bin"),
         released.get("per_bin"),
     ]
 

@@ -33,7 +33,7 @@ tomography:
     sample_properties:
       number_density:
         n_gal_arcmin2: 51.0  # surface density [gal/arcmin^2]; optional
-      shape_noise:
+      ellipticity_dispersion:
         sigma_e: 0.37  # ellipticity dispersion / Roman Wenzl22 covariance convention
 
     nz:
@@ -81,7 +81,7 @@ tomography:
     sample_properties:
       number_density:
         n_gal_arcmin2: 51.0  # surface density [gal/arcmin^2]; optional
-      shape_noise:
+      ellipticity_dispersion:
         sigma_e: 0.37  # ellipticity dispersion / Roman Wenzl22 covariance convention
 
     nz:
@@ -129,7 +129,7 @@ tomography:
     sample_properties:
       number_density:
         n_gal_arcmin2: 43.0  # surface density [gal/arcmin^2]; optional
-      shape_noise:
+      ellipticity_dispersion:
         sigma_e: 0.37  # ellipticity dispersion / Roman Wenzl22 covariance convention
 
     nz:

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Survey metadata
+
+- Standardize ellipticity dispersion metadata across survey configurations.
+- Rename `shape_noise` to `ellipticity_dispersion` and
+  `released_shape_noise` to `released_ellipticity_dispersion`.
+- Preserve existing numerical values and statistical conventions.
+
+
 ### KiDS survey support
 
 - Add five source galaxy presets covering KiDS-450, KiDS+VIKING-450,
