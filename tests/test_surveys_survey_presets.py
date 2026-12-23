@@ -683,3 +683,105 @@ def test_survey_tail_extension_preserves_predefined_tomography():
             extended.bins[i],
             original.bins[i],
         )
+
+
+@pytest.mark.parametrize("scheme", ["equidistant", "equipopulated"])
+def test_survey_override_explicit_to_generated_bins(scheme):
+    """Tests that generated binning replaces explicit bin boundaries."""
+    result = build_survey_tomography(
+        "desi",
+        sample="lrg_sgc",
+        overrides={
+            "bins": {
+                "scheme": scheme,
+                "n_bins": 3,
+                "range": [0.4, 1.1],
+            },
+        },
+        include_tomo_metadata=True,
+    )
+
+    assert result.n_bins == 3
+    assert result.spec["bins"]["scheme"] == scheme
+    assert "edges" not in result.spec["bins"]
+
+
+def test_survey_override_generated_to_explicit_bins():
+    """Tests that explicit bin boundaries replace generated binning."""
+    edges = [0.2, 0.4, 0.8, 1.2]
+
+    result = build_survey_tomography(
+        "lsst",
+        role="lens",
+        year="1",
+        overrides={"bins": {"edges": edges}},
+        include_tomo_metadata=True,
+    )
+
+    assert result.n_bins == len(edges) - 1
+    assert "scheme" not in result.spec["bins"]
+    assert "n_bins" not in result.spec["bins"]
+
+    np.testing.assert_allclose(
+        result.metadata["bins"]["bin_edges"],
+        edges,
+    )
+
+
+def test_survey_override_rejects_conflicting_binning_modes():
+    """Tests that overrides containing conflicting binning modes are rejected."""
+    with pytest.raises(ValueError, match="bins must specify exactly one"):
+        build_survey_tomography(
+            "desi",
+            sample="lrg_sgc",
+            overrides={
+                "bins": {
+                    "edges": [0.4, 0.8, 1.1],
+                    "scheme": "equidistant",
+                    "n_bins": 2,
+                },
+            },
+        )
+
+
+def test_list_surveys():
+    """Tests that public survey discovery matches available configurations."""
+    from binny.surveys import list_surveys
+
+    assert list_surveys() == list_survey_configs()
+
+
+@pytest.mark.parametrize("survey", list_survey_configs())
+def test_list_survey_presets(survey):
+    """Tests that preset discovery reflects the survey configuration."""
+    from binny.surveys import list_survey_presets, load_survey_config
+
+    cfg = load_survey_config(survey)
+    entries = cfg["tomography"]
+    presets = list_survey_presets(survey)
+
+    fields = ("name", "role", "year", "scenario", "sample", "kind")
+
+    assert len(presets) == len(entries)
+
+    for preset, entry in zip(presets, entries, strict=True):
+        expected = {key: entry[key] for key in fields if key in entry}
+        assert preset == expected
+
+
+def test_list_survey_presets_case_insensitive():
+    """Tests that survey preset discovery is case insensitive."""
+    from binny.surveys import list_survey_presets
+
+    assert list_survey_presets(" DESI ") == list_survey_presets("desi")
+
+
+def test_list_survey_presets_desi_inventory():
+    """Tests that discovery includes every packaged DESI tracer and region."""
+    from binny.surveys import list_survey_presets
+
+    presets = list_survey_presets("desi")
+
+    assert len(presets) == 12
+    assert len({preset["sample"] for preset in presets}) == 12
+    assert all(preset["kind"] == "specz" for preset in presets)

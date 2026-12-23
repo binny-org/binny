@@ -206,7 +206,7 @@ def test_parse_entry_accepts_tabulated_source_block() -> None:
         "nz": {
             "model": "tabulated",
             "source": {
-                "path": "desi_lrg_nz.txt",
+                "path": "desi/dr1/v1.5/LRG_SGC_nz.txt",
                 "z_col": 0,
                 "nz_col": 1,
                 "skiprows": 0,
@@ -222,7 +222,7 @@ def test_parse_entry_accepts_tabulated_source_block() -> None:
     assert spec["sample"] == "lrg"
     assert spec["kind"] == "specz"
     assert spec["nz"]["model"] == "tabulated"
-    assert spec["nz"]["source"]["path"] == "desi_lrg_nz.txt"
+    assert spec["nz"]["source"]["path"] == "desi/dr1/v1.5/LRG_SGC_nz.txt"
     assert np.allclose(spec["bins"]["edges"], [0.4, 1.0])
 
 

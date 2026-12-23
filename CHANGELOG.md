@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### DESI DR1 survey support
+
+- Add all twelve official DESI DR1 v1.5 redshift distributions,
+  preserving original filenames and file contents.
+- Replace legacy DESI presets with explicit tracer- and region-specific presets.
+- Document data provenance, licensing and SHA-256 checksums.
+- Add a public DESI data downloader and command-line interface.
+- Add survey area, weighted population and comoving density metadata.
+- Add `list_surveys` and `list_survey_presets` for preset discovery.
+- Fix binning overrides when switching between explicit and generated boundaries.
+- Reorganize survey examples into dedicated survey pages.
+- Add DESI redshift and comoving-distance tomography examples.
+
+
+
 ### Added
 
 - Add `nz_upper_bound` and `nz_grid` for population-based redshift extent and grid construction.

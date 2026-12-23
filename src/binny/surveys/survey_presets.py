@@ -51,6 +51,34 @@ def list_survey_configs() -> list[str]:
     return sorted(set(surveys))
 
 
+def list_surveys() -> list[str]:
+    """List available built-in surveys.
+
+    Returns:
+        Sorted survey names accepted by the survey preset API.
+    """
+    return list_survey_configs()
+
+
+def list_survey_presets(survey: str) -> list[dict[str, Any]]:
+    """List available tomography presets for a built-in survey.
+
+    Args:
+        survey: Survey name returned by ``list_surveys``.
+
+    Returns:
+        Preset descriptions and available selection arguments.
+        Fields not specified in the configuration are omitted.
+    """
+    cfg = load_survey_config(survey)
+    fields = ("name", "role", "year", "scenario", "sample", "kind")
+
+    return [
+        {key: entry[key] for key in fields if key in entry}
+        for entry in cu._iter_tomography_entries(cfg)
+    ]
+
+
 def show_survey_config(
     survey: str,
     *,
@@ -151,6 +179,15 @@ def build_survey_tomography(
     if overrides:
         for key, value in overrides.items():
             if isinstance(value, Mapping) and isinstance(spec.get(key), Mapping):
+                if key == "bins":
+                    modes = {"edges", "scheme", "segments"}
+                    old_modes = modes.intersection(spec[key])
+                    new_modes = modes.intersection(value)
+
+                    if new_modes and new_modes != old_modes:
+                        spec[key] = dict(value)
+                        continue
+
                 spec[key] = {**spec[key], **value}
             else:
                 spec[key] = value

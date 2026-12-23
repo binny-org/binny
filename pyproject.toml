@@ -95,10 +95,7 @@ package-dir = { "" = "src" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-"binny.surveys" = [
-  "configs/*.yaml",
-  "data/*",
-]
+"binny.surveys" = ["configs/*.yaml", "data/*", "data/desi/*/*/*.txt"]
 
 [tool.bumpversion]
 current_version = "2.4.0"

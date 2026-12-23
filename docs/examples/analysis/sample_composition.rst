@@ -47,15 +47,15 @@ the target grid unless ``z_target`` is provided explicitly.
    lrg = build_survey_tomography(
        survey="desi",
        role="lens",
-       sample="lrg",
-       overrides={"bins": {"edges": [0.4, 0.6, 0.8, 1.0]}},
+       sample="lrg_ngc",
+       overrides={"bins": {"edges": [0.4, 0.6, 0.8, 1.1]}},
    )
 
    elg = build_survey_tomography(
        survey="desi",
        role="lens",
-       sample="elg",
-       overrides={"bins": {"edges": [0.6, 0.9, 1.2, 1.5]}},
+       sample="elg_ngc",
+       overrides={"bins": {"edges": [0.8, 1.0, 1.3, 1.6]}},
    )
 
    z_combined, nz_combined = combine_parent_nz(
@@ -96,15 +96,15 @@ with their combined parent distribution.
    lrg = build_survey_tomography(
        survey="desi",
        role="lens",
-       sample="lrg",
-       overrides={"bins": {"edges": [0.4, 0.6, 0.8, 1.0]}},
+       sample="lrg_ngc",
+       overrides={"bins": {"edges": [0.4, 0.6, 0.8, 1.1]}},
    )
 
    elg = build_survey_tomography(
        survey="desi",
        role="lens",
-       sample="elg",
-       overrides={"bins": {"edges": [0.6, 0.9, 1.2, 1.5]}},
+       sample="elg_ngc",
+       overrides={"bins": {"edges": [0.8, 1.0, 1.3, 1.6]}},
    )
 
    z_combined, nz_combined = combine_parent_nz(
@@ -263,15 +263,15 @@ tomographic sample obtained by summing matching bin indices.
    lrg = build_survey_tomography(
        survey="desi",
        role="lens",
-       sample="lrg",
-       overrides={"bins": {"edges": [0.4, 0.6, 0.8, 1.0]}},
+       sample="lrg_ngc",
+       overrides={"bins": {"edges": [0.4, 0.6, 0.8, 1.1]}},
    )
 
    elg = build_survey_tomography(
        survey="desi",
        role="lens",
-       sample="elg",
-       overrides={"bins": {"edges": [0.6, 0.9, 1.2, 1.5]}},
+       sample="elg_ngc",
+       overrides={"bins": {"edges": [0.8, 1.0, 1.3, 1.6]}},
    )
 
    combined = combine_tomographies(
