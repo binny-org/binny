@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 from scipy.special import ndtr
 
+from binny.binning import specz_assignment
 from binny.binning.assignments import deterministic_assignment
 from binny.binning.core import build_bins
 from binny.binning.photoz import photoz_assignment
@@ -27,13 +28,15 @@ def make_parent(z):
 
 
 def independent_top_hat(z, edges):
-    """Construct left-inclusive, right-exclusive true-redshift bins."""
-    return np.stack(
+    """Construct disjoint bins including the final upper boundary."""
+    selection = np.stack(
         [
             ((z >= lower) & (z < upper)).astype(float)
             for lower, upper in zip(edges[:-1], edges[1:], strict=True)
         ]
     )
+    selection[-1, z == edges[-1]] = 1.0
+    return selection
 
 
 def independent_photoz_probability(z, lower, upper, scatter, offset, scale):
@@ -342,3 +345,22 @@ def test_tomography_result():
     assert result.bin_indices == [0, 1]
     np.testing.assert_array_equal(result[0], bins[0])
     np.testing.assert_array_equal(result[1], bins[1])
+
+
+@pytest.mark.parametrize(
+    "assignment",
+    [deterministic_assignment, specz_assignment, photoz_assignment],
+)
+def test_assignment_includes_final_boundary(assignment):
+    """Tests that bin assignments include the final edge without overlap."""
+    z = np.array([0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0])
+    edges = np.array([0.5, 1.5, 2.5])
+
+    expected = np.array(
+        [
+            [0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+            [0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0],
+        ]
+    )
+
+    np.testing.assert_array_equal(assignment(z, edges), expected)

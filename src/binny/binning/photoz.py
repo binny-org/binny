@@ -174,6 +174,7 @@ def photoz_assignment_probability(
     outlier_scatter_scale: float | None = None,
     outlier_mean_offset: float = 0.0,
     outlier_mean_scale: float = 1.0,
+    inclusive_right: bool = False,
 ) -> FloatArray:
     """Compute the probability of assignment to one photo-z bin.
 
@@ -188,6 +189,7 @@ def photoz_assignment_probability(
         outlier_scatter_scale: Outlier Gaussian scatter scale.
         outlier_mean_offset: Outlier Gaussian mean offset.
         outlier_mean_scale: Outlier Gaussian mean scale.
+        inclusive_right: Whether to include the upper edge for zero scatter.
 
     Returns:
         Bin-assignment probabilities evaluated on the true-z grid.
@@ -224,6 +226,7 @@ def photoz_assignment_probability(
         scatter_scale=scatter_scale,
         mean_offset=mean_offset,
         mean_scale=mean_scale,
+        inclusive_right=inclusive_right,
     )
 
     if not outliers_enabled:
@@ -236,6 +239,7 @@ def photoz_assignment_probability(
         scatter_scale=outlier_scatter_scale,
         mean_offset=outlier_mean_offset,
         mean_scale=outlier_mean_scale,
+        inclusive_right=inclusive_right,
     )
 
     return (1.0 - outlier_frac) * p_core + outlier_frac * p_out
@@ -249,6 +253,7 @@ def _bin_prob_gaussian_photoz(
     scatter_scale: float,
     mean_offset: float,
     mean_scale: float = 1.0,
+    inclusive_right: bool = False,
 ) -> FloatArray:
     """Evaluate a Gaussian photo-z selection probability.
 
@@ -259,6 +264,7 @@ def _bin_prob_gaussian_photoz(
         scatter_scale: Scatter scale multiplying ``1 + z``.
         mean_offset: Offset subtracted from the Gaussian mean.
         mean_scale: Multiplicative factor in the Gaussian mean.
+        inclusive_right: Whether to include the upper edge for zero scatter.
 
     Returns:
         Probability of assignment to the observed bin.
@@ -274,7 +280,8 @@ def _bin_prob_gaussian_photoz(
     mu = mean_scale * z_arr - mean_offset
 
     if scatter_scale == 0.0:
-        return ((mu >= bin_min) & (mu < bin_max)).astype(np.float64)
+        upper = mu <= bin_max if inclusive_right else mu < bin_max
+        return ((mu >= bin_min) & upper).astype(np.float64)
 
     sigma = np.maximum(scatter_scale * (1.0 + z_arr), 1e-10)
 
@@ -337,6 +344,7 @@ def photoz_assignment(
                 z_arr,
                 bin_min=float(edges_arr[i]),
                 bin_max=float(edges_arr[i + 1]),
+                inclusive_right=(i == n_bins - 1),
                 **params[i],
             )
             for i in range(n_bins)

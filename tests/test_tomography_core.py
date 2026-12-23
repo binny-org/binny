@@ -223,6 +223,7 @@ def test_specz_generic_construction_with_response():
                 edges[i],
                 edges[i + 1],
                 completeness=float(completeness[i]),
+                inclusive_right=(i == len(edges) - 2),
             )
             for i in range(n_bins)
         ]
@@ -283,6 +284,7 @@ def test_specz_population_fractions_with_completeness_and_response():
                     edges[i],
                     edges[i + 1],
                     completeness=float(completeness[i]),
+                    inclusive_right=(i == len(edges) - 2),
                 ),
                 x=z,
             )
@@ -368,6 +370,7 @@ def test_build_tomography_specz_method():
                 edges[i],
                 edges[i + 1],
                 completeness=float(completeness[i]),
+                inclusive_right=(i == len(edges) - 2),
             )
             for i in range(4)
         ]

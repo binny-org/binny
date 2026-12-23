@@ -84,6 +84,7 @@ def deterministic_assignment(
                 float(edges_arr[i]),
                 float(edges_arr[i + 1]),
                 completeness=float(completeness_arr[i]),
+                inclusive_right=(i == n_bins - 1),
             )
             for i in range(n_bins)
         ],

@@ -1043,3 +1043,19 @@ See also
 - :doc:`/theory/tomography/tomography`
 - :mod:`binny.binning`
 - :mod:`binny.axes.bin_edges`
+
+Bin boundary convention
+-----------------------
+
+For deterministic assignment, spectroscopic redshift assignment, and
+zero-scatter photometric redshift components, consecutive bins are
+left-inclusive and right-exclusive, except for the final bin, which
+includes its upper boundary.
+
+This convention assigns shared boundaries uniquely and preserves the
+population when the bins span the entire sampled redshift grid.
+Standalone single-bin selection functions remain right-exclusive by
+default and support explicit upper-boundary inclusion through
+``inclusive_right``.
+
+Continuous Gaussian selection probabilities are unaffected.
