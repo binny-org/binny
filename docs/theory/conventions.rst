@@ -756,3 +756,19 @@ zero-scatter photometric redshift components.
 
 Standalone single-bin selection functions exclude the upper
 boundary by default.
+
+
+Analysis metadata
+-----------------
+
+Survey-wide and sample-specific analysis settings are stored under
+``survey_meta.analysis`` and ``sample_properties.analysis``, respectively.
+
+Bin indices are zero-based unless explicitly stated otherwise.
+Scale cuts must specify their units, and published analysis choices
+should include their scientific references.
+
+Analysis metadata is descriptive and optional. Binny does not
+automatically apply scale cuts, exclude bins, or restrict correlation
+combinations. Correlation selections may be applied explicitly using
+the existing bin-combination filtering API.

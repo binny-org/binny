@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Optional analysis metadata
+
+- Document optional survey and sample analysis metadata, including scale cuts,
+  multipole ranges and explicit correlation selection.
+- Extend the full photo-z and spec-z configurations and regression tests.
+
 ### Survey metadata
 
 - Standardize ellipticity dispersion metadata across survey configurations.
