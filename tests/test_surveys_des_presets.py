@@ -114,7 +114,7 @@ def test_des_weighted_parent(year, role):
     assert integrate_1d(result.z, result.nz) == pytest.approx(1.0)
 
 
-@pytest.mark.parametrize("role", ["lens", "source"])
+@pytest.mark.parametrize("role", ["source"])
 def test_des_y6_parent_without_population_weights(role):
     """Tests that missing Y6 population weights are not fabricated."""
     result = load_sample("y6", role)
@@ -253,7 +253,7 @@ def test_des_custom_edges(year, role):
     np.testing.assert_allclose(result.metadata["bins"]["bin_edges"], edges)
 
 
-@pytest.mark.parametrize("role", ["lens", "source"])
+@pytest.mark.parametrize("role", ["source"])
 def test_des_y6_custom_binning_requires_parent_weights(role):
     """Tests that custom binning does not silently assume Y6 weights."""
     with pytest.raises(ValueError, match="population weights"):
@@ -523,7 +523,67 @@ def test_des_y6_lens_population_weight_definition():
     )
     parent = entry["sample_properties"]["parent_distribution"]
 
-    assert parent["population_weights_available"] is False
-    assert "population_weight_definition" not in parent
+    assert parent["population_weights_available"] is True
+    assert parent["population_weight_definition"] == "raw_galaxy_count"
     assert "bin_conditionalization" not in parent
-    assert "bin_weights" not in entry["bins"]
+    assert parent["systematic_weight_sums_available"] is False
+    assert list(entry["bins"]["bin_weights"].values()) == [
+        1852538,
+        1335294,
+        1413738,
+        1783834,
+        1391521,
+        1409280,
+    ]
+
+
+def test_des_y6_lens_weighted_parent():
+    """Tests that published Y6 lens counts determine the reconstructed parent."""
+    result = load_sample("y6", "lens")
+
+    weights = np.asarray(
+        [1852538, 1335294, 1413738, 1783834, 1391521, 1409280],
+        dtype=float,
+    )
+    weights /= weights.sum()
+
+    expected = sum(weights[i] * result.bins[i] for i in range(result.n_bins))
+
+    np.testing.assert_allclose(result.nz, expected)
+    assert integrate_1d(result.z, result.nz) == pytest.approx(1.0)
+
+
+def test_des_y6_lens_custom_binning():
+    """Tests that published Y6 lens counts enable custom tomography."""
+    original = load_sample("y6", "lens")
+
+    result = build_survey_tomography(
+        "des",
+        year="y6",
+        role="lens",
+        overrides={
+            "kind": "deterministic",
+            "normalize_bins": False,
+            "bins": {"scheme": "equal_number", "n_bins": 5},
+        },
+    )
+
+    assert result.n_bins == 5
+    np.testing.assert_allclose(result.nz, original.nz)
+    np.testing.assert_allclose(
+        sum(result.bins.values()),
+        result.nz,
+        atol=1e-14,
+    )
+
+
+@pytest.mark.parametrize("year,role,n_bins,n_z", SAMPLES)
+def test_des_observational_footprint(year, role, n_bins, n_z):
+    """Tests that DES presets provide consistent survey areas and sky fractions."""
+    result = load_sample(year, role)
+    properties = result.spec["sample_properties"]
+
+    area = properties["survey_area_deg2"]
+    assert area > 0.0
+    assert properties["f_sky"] == pytest.approx(area / (4.0 * np.pi * (180.0 / np.pi) ** 2))
+    assert properties["analysis_footprint"]["survey_area_deg2"] == area

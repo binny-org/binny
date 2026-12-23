@@ -1,6 +1,7 @@
 """Generate survey presets from released DES redshift distributions."""
 
 import argparse
+import math
 from pathlib import Path
 
 import yaml
@@ -62,6 +63,165 @@ Y6_SELECTION = {
 }
 
 
+ANALYSIS_FOOTPRINTS = {
+    "y1": {
+        "survey_area_deg2": 1321.0,
+        "reference": {"arxiv": "1708.01536"},
+    },
+    "y3": {
+        "survey_area_deg2": 4143.17,
+        "reference": {"arxiv": "2105.13546"},
+    },
+    "y6": Y6_FOOTPRINT,
+}
+
+LENS_COUNTS = {
+    "y1": {
+        "per_bin": [63719, 163446, 240727, 143524, 42275],
+        "reference": {"arxiv": "1708.01536"},
+    },
+    "y3": {
+        "per_bin": [
+            2236473,
+            1599500,
+            1627413,
+            2175184,
+            1583686,
+            1494250,
+        ],
+        "reference": {
+            "doi": "10.1093/mnras/stad2945",
+            "table": 1,
+        },
+    },
+    "y6": {
+        "per_bin": [
+            1852538,
+            1335294,
+            1413738,
+            1783834,
+            1391521,
+            1409280,
+        ],
+        "reference": {"arxiv": "2601.14484"},
+    },
+}
+
+SOURCE_COUNTS = {
+    "y3": {
+        "total": 100204026,
+        "reference": {"arxiv": "2105.13546"},
+    },
+    "y6": {
+        "total": 139662173,
+        "reference": {"arxiv": "2510.23566", "table": 1},
+    },
+}
+
+SOURCE_NOISE = {
+    "y1": {
+        "number_density": {
+            "unit": "arcmin^-2",
+            "definition": "effective",
+            "heymans2012": 5.50,
+            "chang2013": 5.14,
+        },
+        "shape_noise": {
+            "convention": "per_component",
+            "heymans2012": 0.275,
+            "chang2013": 0.266,
+        },
+        "reference": {"arxiv": "1708.01538", "table": 1},
+    },
+    "y3": {
+        "number_density": {
+            "unit": "arcmin^-2",
+            "definition": "effective",
+            "heymans2012": 5.59,
+            "chang2013": 5.32,
+        },
+        "shape_noise": {
+            "convention": "per_component",
+            "heymans2012": 0.261,
+            "chang2013": 0.255,
+        },
+        "reference": {"arxiv": "2501.05665", "table": 3},
+    },
+}
+
+SELECTION = {
+    "y1": {
+        "lens": {
+            "edges": [0.15, 0.30, 0.45, 0.60, 0.75, 0.90],
+            "coordinate": "redMaGiC estimated redshift",
+            "reference": {"arxiv": "1708.01536"},
+        },
+        "source": {
+            "edges": [0.20, 0.43, 0.63, 0.90, 1.30],
+            "coordinate": "photometric redshift",
+            "reference": {"arxiv": "1708.01538"},
+        },
+    },
+    "y3": {
+        "lens": {
+            "edges": [0.20, 0.40, 0.55, 0.70, 0.85, 0.95, 1.05],
+            "coordinate": "DNF estimated redshift",
+            "reference": {"doi": "10.1093/mnras/stad2945"},
+        },
+    },
+    "y6": Y6_SELECTION,
+}
+
+
+def _sky_fraction(area_deg2: float) -> float:
+    """Return the fraction of the full sky covered by an area."""
+    return area_deg2 / (4.0 * math.pi * (180.0 / math.pi) ** 2)
+
+
+def _observational_properties(release: str, role: str) -> dict:
+    """Return published DES sample properties and derived quantities."""
+    footprint = dict(ANALYSIS_FOOTPRINTS[release])
+    area = footprint["survey_area_deg2"]
+
+    footprint["f_sky"] = _sky_fraction(area)
+
+    properties = {
+        "survey_area_deg2": area,
+        "f_sky": footprint["f_sky"],
+        "analysis_footprint": footprint,
+    }
+
+    selection = SELECTION.get(release, {}).get(role)
+    if selection is not None:
+        properties["selection"] = selection
+
+    if role == "lens":
+        counts = LENS_COUNTS[release]["per_bin"]
+        total = sum(counts)
+
+        properties["galaxy_counts"] = LENS_COUNTS[release]
+        properties["total_galaxy_count"] = total
+        properties["angular_density_deg2"] = total / area
+        properties["angular_density_arcmin2"] = total / (area * 3600.0)
+        properties["angular_density_per_bin_arcmin2"] = [
+            count / (area * 3600.0) for count in counts
+        ]
+
+    elif release in SOURCE_COUNTS:
+        counts = SOURCE_COUNTS[release]
+        total = counts["total"]
+
+        properties["galaxy_counts"] = counts
+        properties["total_galaxy_count"] = total
+        properties["angular_density_deg2"] = total / area
+        properties["angular_density_arcmin2"] = total / (area * 3600.0)
+
+    if role == "source" and release in SOURCE_NOISE:
+        properties["published_shape_statistics"] = SOURCE_NOISE[release]
+
+    return properties
+
+
 def build_des_presets(data_dir: Path) -> dict:
     """Build DES presets from extracted redshift tables and metadata."""
     entries = []
@@ -96,6 +256,8 @@ def build_des_presets(data_dir: Path) -> dict:
                     "extension": metadata["extension"],
                 },
             }
+
+            properties.update(_observational_properties(release, role))
 
             bins = {
                 "scheme": "predefined",
@@ -150,11 +312,12 @@ def build_des_presets(data_dir: Path) -> dict:
                         ),
                     }
                 )
-                properties["analysis_footprint"] = Y6_FOOTPRINT
-                properties["selection"] = Y6_SELECTION[role]
 
                 if role == "source":
-                    properties["catalogue_properties"] = Y6_CATALOGUE
+                    properties["catalogue_properties"] = {
+                        **Y6_CATALOGUE,
+                        "f_sky": _sky_fraction(Y6_CATALOGUE["survey_area_deg2"]),
+                    }
                     properties["parent_distribution"].update(
                         {
                             "population_weight_definition": (
@@ -166,6 +329,23 @@ def build_des_presets(data_dir: Path) -> dict:
                     )
 
                 if role == "lens":
+                    counts = LENS_COUNTS[release]["per_bin"]
+                    bins["bin_weights"] = dict(enumerate(counts))
+
+                    properties["parent_distribution"] = {
+                        "definition": "count-weighted mixture",
+                        "population_weights_available": True,
+                        "population_weight_definition": "raw_galaxy_count",
+                        "systematic_weight_sums_available": False,
+                        "reference": LENS_COUNTS[release]["reference"],
+                    }
+
+                    properties["number_density"] = {
+                        "n_gal_arcmin2": properties["angular_density_arcmin2"],
+                        "definition": "raw_galaxy_count_per_area",
+                        "fraction_mode": "parent",
+                    }
+
                     properties["fiducial_analysis"] = {
                         "excluded_bins": [2],
                         "bin_numbering": "DES one-based",

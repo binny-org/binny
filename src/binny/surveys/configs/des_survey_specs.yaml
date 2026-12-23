@@ -22,6 +22,42 @@ tomography:
       source_file: 2pt_NG_mcal_1110.fits
       source_sha256: 114035179b5a8e41090751e9a6478536d185128581d37b5a510eff5722f417ca
       extension: nz_lens
+    survey_area_deg2: 1321.0
+    f_sky: 0.03202194363728485
+    analysis_footprint:
+      survey_area_deg2: 1321.0
+      reference: &id001
+        arxiv: '1708.01536'
+      f_sky: 0.03202194363728485
+    selection:
+      edges:
+      - 0.15
+      - 0.3
+      - 0.45
+      - 0.6
+      - 0.75
+      - 0.9
+      coordinate: redMaGiC estimated redshift
+      reference:
+        arxiv: '1708.01536'
+    galaxy_counts:
+      per_bin:
+      - 63719
+      - 163446
+      - 240727
+      - 143524
+      - 42275
+      reference:
+        arxiv: '1708.01536'
+    total_galaxy_count: 653691
+    angular_density_deg2: 494.8455715367146
+    angular_density_arcmin2: 0.13745710320464294
+    angular_density_per_bin_arcmin2:
+    - 0.013398729918411978
+    - 0.034369164774160986
+    - 0.05061969047018252
+    - 0.03017999831777273
+    - 0.008889519724114728
     released_number_density:
       per_bin:
       - 0.01331917675042059
@@ -72,6 +108,35 @@ tomography:
       source_file: 2pt_NG_mcal_1110.fits
       source_sha256: 114035179b5a8e41090751e9a6478536d185128581d37b5a510eff5722f417ca
       extension: nz_source
+    survey_area_deg2: 1321.0
+    f_sky: 0.03202194363728485
+    analysis_footprint:
+      survey_area_deg2: 1321.0
+      reference: *id001
+      f_sky: 0.03202194363728485
+    selection:
+      edges:
+      - 0.2
+      - 0.43
+      - 0.63
+      - 0.9
+      - 1.3
+      coordinate: photometric redshift
+      reference:
+        arxiv: '1708.01538'
+    published_shape_statistics:
+      number_density:
+        unit: arcmin^-2
+        definition: effective
+        heymans2012: 5.5
+        chang2013: 5.14
+      shape_noise:
+        convention: per_component
+        heymans2012: 0.275
+        chang2013: 0.266
+      reference:
+        arxiv: '1708.01538'
+        table: 1
     released_number_density:
       per_bin:
       - 1.509913785852485
@@ -127,6 +192,46 @@ tomography:
       source_file: 2pt_NG_final_2ptunblind_02_26_21_wnz_maglim_covupdate.fits
       source_sha256: 83efa43f6609ff07248b9c4e411b9ab386ec569cba402364fb21edff456e8b76
       extension: nz_lens
+    survey_area_deg2: 4143.17
+    f_sky: 0.1004332749581298
+    analysis_footprint:
+      survey_area_deg2: 4143.17
+      reference: &id002
+        arxiv: '2105.13546'
+      f_sky: 0.1004332749581298
+    selection:
+      edges:
+      - 0.2
+      - 0.4
+      - 0.55
+      - 0.7
+      - 0.85
+      - 0.95
+      - 1.05
+      coordinate: DNF estimated redshift
+      reference:
+        doi: 10.1093/mnras/stad2945
+    galaxy_counts:
+      per_bin:
+      - 2236473
+      - 1599500
+      - 1627413
+      - 2175184
+      - 1583686
+      - 1494250
+      reference:
+        doi: 10.1093/mnras/stad2945
+        table: 1
+    total_galaxy_count: 10716506
+    angular_density_deg2: 2586.547498654412
+    angular_density_arcmin2: 0.7184854162928922
+    angular_density_per_bin_arcmin2:
+    - 0.14994376286756275
+    - 0.10723807025913867
+    - 0.10910949023734644
+    - 0.14583465746705487
+    - 0.10617782465546376
+    - 0.1001816108063257
     released_number_density:
       per_bin:
       - 0.1499
@@ -180,6 +285,32 @@ tomography:
       source_file: 2pt_NG_final_2ptunblind_02_26_21_wnz_maglim_covupdate.fits
       source_sha256: 83efa43f6609ff07248b9c4e411b9ab386ec569cba402364fb21edff456e8b76
       extension: nz_source
+    survey_area_deg2: 4143.17
+    f_sky: 0.1004332749581298
+    analysis_footprint:
+      survey_area_deg2: 4143.17
+      reference: *id002
+      f_sky: 0.1004332749581298
+    galaxy_counts:
+      total: 100204026
+      reference:
+        arxiv: '2105.13546'
+    total_galaxy_count: 100204026
+    angular_density_deg2: 24185.35227856931
+    angular_density_arcmin2: 6.718153410713697
+    published_shape_statistics:
+      number_density:
+        unit: arcmin^-2
+        definition: effective
+        heymans2012: 5.59
+        chang2013: 5.32
+      shape_noise:
+        convention: per_component
+        heymans2012: 0.261
+        chang2013: 0.255
+      reference:
+        arxiv: '2501.05665'
+        table: 3
     released_number_density:
       per_bin:
       - 1.475584985490327
@@ -238,16 +369,16 @@ tomography:
       extension: nz_lens
       distribution_source: CosmoSIS standard library
       distribution_release: https://github.com/cosmosis-developers/cosmosis-standard-library/pull/248
-    parent_distribution:
-      definition: sum_of_released_bins
-      population_weights_available: false
-    analysis_footprint: &id001
+    survey_area_deg2: 4031.04
+    f_sky: 0.09771516705498919
+    analysis_footprint:
       survey_area_deg2: 4031.04
       definition: joint_cosmology_footprint
-      reference:
+      reference: &id004
         arxiv: '2509.07943'
         section: '3.4'
         table: 2
+      f_sky: 0.09771516705498919
     selection:
       edges:
       - 0.2
@@ -260,6 +391,36 @@ tomography:
       coordinate: DNF estimated redshift
       reference:
         arxiv: '2509.07964'
+    galaxy_counts:
+      per_bin:
+      - 1852538
+      - 1335294
+      - 1413738
+      - 1783834
+      - 1391521
+      - 1409280
+      reference: &id003
+        arxiv: '2601.14484'
+    total_galaxy_count: 9186205
+    angular_density_deg2: 2278.8672402159245
+    angular_density_arcmin2: 0.6330186778377568
+    angular_density_per_bin_arcmin2:
+    - 0.12765784732696497
+    - 0.09201471580535048
+    - 0.09742026871477336
+    - 0.12292347494553377
+    - 0.09588930179584204
+    - 0.09711306924929215
+    parent_distribution:
+      definition: count-weighted mixture
+      population_weights_available: true
+      population_weight_definition: raw_galaxy_count
+      systematic_weight_sums_available: false
+      reference: *id003
+    number_density:
+      n_gal_arcmin2: 0.6330186778377568
+      definition: raw_galaxy_count_per_area
+      fraction_mode: parent
     fiducial_analysis:
       excluded_bins:
       - 2
@@ -279,6 +440,13 @@ tomography:
     n_bins: 6
     normalize_bins: true
     norm_method: trapezoid
+    bin_weights:
+      0: 1852538
+      1: 1335294
+      2: 1413738
+      3: 1783834
+      4: 1391521
+      5: 1409280
 
 - name: DES Y6 Metadetection
   role: source
@@ -299,15 +467,13 @@ tomography:
       extension: nz_source
       distribution_source: CosmoSIS standard library
       distribution_release: https://github.com/cosmosis-developers/cosmosis-standard-library/pull/248
-    parent_distribution:
-      definition: sum_of_released_bins
-      population_weights_available: false
-      bin_conditionalization: true
-      population_weight_definition: sum_of_statistical_shear_weight_times_response
-      directly_calibrated_parent_available: false
-      calibration_reference:
-        arxiv: '2510.23566'
-    analysis_footprint: *id001
+    survey_area_deg2: 4031.04
+    f_sky: 0.09771516705498919
+    analysis_footprint:
+      survey_area_deg2: 4031.04
+      definition: joint_cosmology_footprint
+      reference: *id004
+      f_sky: 0.09771516705498919
     selection:
       edges:
       - 0.0
@@ -317,6 +483,22 @@ tomography:
       - 3.0
       coordinate: SOM cell redshift mode
       reference:
+        arxiv: '2510.23566'
+    galaxy_counts:
+      total: 139662173
+      reference:
+        arxiv: '2510.23566'
+        table: 1
+    total_galaxy_count: 139662173
+    angular_density_deg2: 34646.68497459713
+    angular_density_arcmin2: 9.624079159610313
+    parent_distribution:
+      definition: sum_of_released_bins
+      population_weights_available: false
+      bin_conditionalization: true
+      population_weight_definition: sum_of_statistical_shear_weight_times_response
+      directly_calibrated_parent_available: false
+      calibration_reference:
         arxiv: '2510.23566'
     catalogue_properties:
       survey_area_deg2: 4422.0
@@ -338,6 +520,7 @@ tomography:
         - 12
         - 13
         - 14
+      f_sky: 0.1071923048933184
   bins:
     scheme: predefined
     source:
