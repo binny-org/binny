@@ -53,7 +53,7 @@ Expected schema::
             n_gal_arcmin2: <optional float>
             n_gal_comoving_h3_mpc3: <optional float | list[float]>
             dndz_deg2: <optional list[float]>
-          shape_noise:
+          ellipticity_dispersion:
             sigma_e: <optional float>
           shot_noise:
             model: <optional str>

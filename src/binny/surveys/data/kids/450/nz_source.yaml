@@ -1,0 +1,32 @@
+calibration: DIR
+source_members:
+- KiDS-450_COSMIC_SHEAR_DATA_RELEASE/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.1t0.3.asc
+- KiDS-450_COSMIC_SHEAR_DATA_RELEASE/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.3t0.5.asc
+- KiDS-450_COSMIC_SHEAR_DATA_RELEASE/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.5t0.7.asc
+- KiDS-450_COSMIC_SHEAR_DATA_RELEASE/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.7t0.9.asc
+selection_edges:
+- 0.1
+- 0.3
+- 0.5
+- 0.7
+- 0.9
+redshift_coordinate: lower_histogram_edge
+histogram_width: 0.05
+n_bins: 4
+n_redshift_samples: 70
+release: '450'
+source_archive: KiDS-450_COSMIC_SHEAR_DATA_RELEASE.tar.gz
+source_archive_sha256: 631491d05ea5406d5a58a2553437f052e90bb6fb2c1c9552049f4eb5592aca62
+columns:
+- z_low
+- z_mid
+- z_high
+- bin1
+- bin2
+- bin3
+- bin4
+- err_bin1
+- err_bin2
+- err_bin3
+- err_bin4
+normalization: original_released_values

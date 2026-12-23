@@ -27,7 +27,7 @@ Y6_CATALOGUE = {
         "heymans2012": 8.22,
         "chang2013": 7.97,
     },
-    "shape_noise": {
+    "ellipticity_dispersion": {
         "convention": "per_component",
         "heymans2012": 0.289,
         "chang2013": 0.270,
@@ -126,7 +126,7 @@ SOURCE_TOMOGRAPHIC_STATISTICS = {
             "heymans2012": [1.52, 1.55, 1.63, 0.83],
             "chang2013": [1.47, 1.46, 1.50, 0.73],
         },
-        "shape_noise": {
+        "ellipticity_dispersion": {
             "convention": "per_component",
             "heymans2012": [0.26, 0.29, 0.27, 0.29],
             "chang2013": [0.25, 0.28, 0.26, 0.27],
@@ -146,7 +146,7 @@ SOURCE_TOMOGRAPHIC_STATISTICS = {
             "per_bin": [1.476, 1.479, 1.484, 1.461],
             "total": 5.590,
         },
-        "shape_noise": {
+        "ellipticity_dispersion": {
             "convention": "per_component",
             "per_bin": [0.243, 0.262, 0.259, 0.301],
             "total": 0.268,
@@ -166,7 +166,7 @@ SOURCE_TOMOGRAPHIC_STATISTICS = {
             "per_bin": [2.05, 2.10, 2.14, 2.32],
             "total": 8.29,
         },
-        "shape_noise": {
+        "ellipticity_dispersion": {
             "convention": "per_component",
             "per_bin": [0.265, 0.287, 0.282, 0.347],
             "total": 0.289,
@@ -191,7 +191,7 @@ SOURCE_NOISE = {
             "heymans2012": 5.50,
             "chang2013": 5.14,
         },
-        "shape_noise": {
+        "ellipticity_dispersion": {
             "convention": "per_component",
             "heymans2012": 0.275,
             "chang2013": 0.266,
@@ -205,7 +205,7 @@ SOURCE_NOISE = {
             "heymans2012": 5.59,
             "chang2013": 5.32,
         },
-        "shape_noise": {
+        "ellipticity_dispersion": {
             "convention": "per_component",
             "heymans2012": 0.261,
             "chang2013": 0.255,
@@ -361,7 +361,7 @@ def build_des_presets(data_dir: Path) -> dict:
                 }
 
             if "sigma_e_per_bin" in metadata:
-                properties["released_shape_noise"] = {
+                properties["released_ellipticity_dispersion"] = {
                     "per_bin": metadata["sigma_e_per_bin"],
                     "source": "FITS SIG_E headers",
                     "definition_status": "unverified",

@@ -1069,7 +1069,7 @@ covariance calculations and forecasts.
 The metadata distinguishes between:
 
 * ``released_number_density``: original FITS ``NGAL`` values.
-* ``released_shape_noise``: original FITS ``SIG_E`` values.
+* ``released_ellipticity_dispersion``: original FITS ``SIG_E`` values.
 * ``published_shape_statistics``: published sample-wide statistics.
 * ``published_tomographic_statistics``: published tomographic statistics.
 * ``catalogue_properties``: full shape catalogue statistics, where available.

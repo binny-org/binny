@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+### Survey metadata
+
+- Standardize ellipticity dispersion metadata across survey configurations.
+- Rename `shape_noise` to `ellipticity_dispersion` and
+  `released_shape_noise` to `released_ellipticity_dispersion`.
+- Preserve existing numerical values and statistical conventions.
+
+
+### KiDS survey support
+
+- Add five source galaxy presets covering KiDS-450, KiDS+VIKING-450,
+  KiDS-1000, KiDS-1000 vdB22 and KiDS-Legacy.
+- Include all 25 released tomographic redshift distributions.
+- Add reproducible data download, extraction and preset generation tools.
+- Include published observational properties, effective number densities,
+  ellipticity dispersions and redshift calibration metadata.
+- Support parent redshift reconstruction and custom tomographic binning.
+- Preserve the original released redshift grids and numerical values.
+- Document data provenance, SHA-256 checksums, CC BY 4.0 licensing
+  and release-specific acknowledgments.
+- Add KiDS tomography examples and regression tests.
+
 - Add published DES Y1, Y3 and Y6 tomographic effective number densities and ellipticity dispersions, preserving the original FITS metadata and distinguishing cosmology-sample statistics from full-catalogue properties.
 
 ### DES Y1, Y3 and Y6 survey support

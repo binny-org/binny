@@ -30,7 +30,7 @@ tomography:
     sample_properties:
       number_density:
         n_gal_arcmin2: 30.0
-      shape_noise:
+      ellipticity_dispersion:
         sigma_e: 0.30
 
     nz:

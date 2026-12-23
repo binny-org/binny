@@ -130,7 +130,7 @@ tomography:
         definition: effective
         heymans2012: 5.5
         chang2013: 5.14
-      shape_noise:
+      ellipticity_dispersion:
         convention: per_component
         heymans2012: 0.275
         chang2013: 0.266
@@ -151,7 +151,7 @@ tomography:
         - 1.46
         - 1.5
         - 0.73
-      shape_noise:
+      ellipticity_dispersion:
         convention: per_component
         heymans2012:
         - 0.26
@@ -177,7 +177,7 @@ tomography:
     parent_distribution:
       definition: NGAL-weighted mixture
       interpretation: Relative FITS NGAL weights, not verified galaxy counts.
-    released_shape_noise:
+    released_ellipticity_dispersion:
       per_bin:
       - 0.2576748817738437
       - 0.2905575595418384
@@ -333,7 +333,7 @@ tomography:
         definition: effective
         heymans2012: 5.59
         chang2013: 5.32
-      shape_noise:
+      ellipticity_dispersion:
         convention: per_component
         heymans2012: 0.261
         chang2013: 0.255
@@ -355,7 +355,7 @@ tomography:
         - 1.484
         - 1.461
         total: 5.59
-      shape_noise:
+      ellipticity_dispersion:
         convention: per_component
         per_bin:
         - 0.243
@@ -378,7 +378,7 @@ tomography:
       definition: NGAL-weighted mixture
       interpretation: Relative FITS NGAL weights, not verified galaxy counts.
       bin_conditionalization: true
-    released_shape_noise:
+    released_ellipticity_dispersion:
       per_bin:
       - 0.2435002682964671
       - 0.2621945854120855
@@ -562,7 +562,7 @@ tomography:
         - 2.14
         - 2.32
         total: 8.29
-      shape_noise:
+      ellipticity_dispersion:
         convention: per_component
         per_bin:
         - 0.265
@@ -597,7 +597,7 @@ tomography:
         definition: effective
         heymans2012: 8.22
         chang2013: 7.97
-      shape_noise:
+      ellipticity_dispersion:
         convention: per_component
         heymans2012: 0.289
         chang2013: 0.27

@@ -1,0 +1,606 @@
+name: kids
+survey_meta:
+  description: Released KiDS-450, KV450, KiDS-1000, KiDS-1000 vdB22 and KiDS-Legacy
+    calibrated tomographic redshift distributions.
+  collaboration: KiDS Collaboration
+  redistribution_status: permitted_with_attribution
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  license_source: https://kids.strw.leidenuniv.nl/acknowledgements.php
+tomography:
+
+- name: KiDS-450
+  role: source
+  year: '450'
+  kind: predefined
+  sample_properties:
+    release: '450'
+    sample: KiDS-450
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released calibrated tomographic distribution
+      calibration: DIR
+      native_coordinate: lower_histogram_edge
+      normalization: original_released_values
+      reference: &id001
+        arxiv: '1606.05338'
+    provenance:
+      collaboration: KiDS Collaboration
+      release_url: https://kids.strw.leidenuniv.nl/sciencedata.php
+      archive_url: https://kids.strw.leidenuniv.nl/cs2016/KiDS-450_COSMIC_SHEAR_DATA_RELEASE.tar.gz
+      redistribution_status: permitted_with_attribution
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      license_source: https://kids.strw.leidenuniv.nl/acknowledgements.php
+      source_archive: KiDS-450_COSMIC_SHEAR_DATA_RELEASE.tar.gz
+      source_archive_sha256: 631491d05ea5406d5a58a2553437f052e90bb6fb2c1c9552049f4eb5592aca62
+      source_members:
+      - KiDS-450_COSMIC_SHEAR_DATA_RELEASE/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.1t0.3.asc
+      - KiDS-450_COSMIC_SHEAR_DATA_RELEASE/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.3t0.5.asc
+      - KiDS-450_COSMIC_SHEAR_DATA_RELEASE/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.5t0.7.asc
+      - KiDS-450_COSMIC_SHEAR_DATA_RELEASE/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.7t0.9.asc
+    survey_area_deg2: 360.3
+    f_sky: 0.00873391846518829
+    analysis_footprint:
+      survey_area_deg2: 360.3
+      reference:
+        arxiv: '1606.05338'
+        url: https://kids.strw.leidenuniv.nl/DR3/lensing.php
+      f_sky: 0.00873391846518829
+    selection:
+      edges:
+      - 0.1
+      - 0.3
+      - 0.5
+      - 0.7
+      - 0.9
+      coordinate: BPZ photometric redshift z_B
+      reference: *id001
+    galaxy_counts:
+      per_bin:
+      - 3879823
+      - 2990099
+      - 2970570
+      - 2687130
+      sample: tomographic_sources
+      full_catalogue_count: 14640774
+      reference:
+        arxiv: '1606.05338'
+        table: 1
+    total_galaxy_count: 12527622
+    angular_density_deg2: 34769.97502081598
+    angular_density_arcmin2: 9.658326394671107
+    angular_density_per_bin_arcmin2:
+    - 2.991197921485182
+    - 2.3052541092299625
+    - 2.2901979831621797
+    - 2.071676380793783
+    published_shape_statistics:
+      sample: tomographic_sources
+      number_density:
+        unit: arcmin^-2
+        definition: effective
+        heymans2012:
+          per_bin:
+          - 2.35
+          - 1.86
+          - 1.83
+          - 1.49
+          full_catalogue: 8.53
+        chang2013:
+          per_bin:
+          - 1.94
+          - 1.59
+          - 1.52
+          - 1.09
+          full_catalogue: 6.85
+      ellipticity_dispersion:
+        convention: per_component
+        per_bin:
+        - 0.293
+        - 0.287
+        - 0.279
+        - 0.288
+        full_catalogue: 0.29
+        weighted: true
+      reference:
+        arxiv: '1606.05338'
+        table: 1
+    parent_distribution:
+      definition: sum_of_released_bins
+      population_weights_available: false
+  bins:
+    scheme: predefined
+    source:
+      path: kids/450/nz_source.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+    n_bins: 4
+    normalize_bins: true
+    norm_method: trapezoid
+
+- name: KiDS+VIKING-450
+  role: source
+  year: kv450
+  kind: predefined
+  sample_properties:
+    release: kv450
+    sample: KiDS+VIKING-450
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released calibrated tomographic distribution
+      calibration: DIR
+      native_coordinate: lower_histogram_edge
+      normalization: original_released_values
+      reference: &id002
+        arxiv: '1812.06076'
+    provenance:
+      collaboration: KiDS Collaboration
+      release_url: https://kids.strw.leidenuniv.nl/sciencedata.php
+      archive_url: https://kids.strw.leidenuniv.nl/cs2018/KV450_COSMIC_SHEAR_DATA_RELEASE.tar.gz
+      redistribution_status: permitted_with_attribution
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      license_source: https://kids.strw.leidenuniv.nl/acknowledgements.php
+      source_archive: KV450_COSMIC_SHEAR_DATA_RELEASE.tar.gz
+      source_archive_sha256: eb65faf860eb159571561f6a924242daf9560ef580aae05aeaf2929e83f16c10
+      source_members:
+      - KV450_COSMIC_SHEAR_DATA_RELEASE/REDSHIFT_DISTRIBUTIONS/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.1t0.3.asc
+      - KV450_COSMIC_SHEAR_DATA_RELEASE/REDSHIFT_DISTRIBUTIONS/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.3t0.5.asc
+      - KV450_COSMIC_SHEAR_DATA_RELEASE/REDSHIFT_DISTRIBUTIONS/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.5t0.7.asc
+      - KV450_COSMIC_SHEAR_DATA_RELEASE/REDSHIFT_DISTRIBUTIONS/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.7t0.9.asc
+      - KV450_COSMIC_SHEAR_DATA_RELEASE/REDSHIFT_DISTRIBUTIONS/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.9t1.2.asc
+    survey_area_deg2: 341.3
+    f_sky: 0.00827334546813423
+    analysis_footprint:
+      survey_area_deg2: 341.3
+      reference:
+        arxiv: '1812.06076'
+      f_sky: 0.00827334546813423
+    selection:
+      edges:
+      - 0.1
+      - 0.3
+      - 0.5
+      - 0.7
+      - 0.9
+      - 1.2
+      coordinate: BPZ photometric redshift z_B
+      reference: *id002
+    galaxy_counts:
+      per_bin:
+      - 1027504
+      - 1798830
+      - 3638808
+      - 2640450
+      - 2628350
+      sample: tomographic_sources
+      reference:
+        arxiv: '1812.06076'
+        table: 2
+    total_galaxy_count: 11733942
+    angular_density_deg2: 34380.14063873425
+    angular_density_arcmin2: 9.55003906631507
+    angular_density_per_bin_arcmin2:
+    - 0.8362665624898264
+    - 1.4640345736888367
+    - 2.961558745971286
+    - 2.149013575544487
+    - 2.1391656086206337
+    published_shape_statistics:
+      sample: tomographic_sources
+      number_density:
+        unit: arcmin^-2
+        definition: effective
+        per_bin:
+        - 0.8
+        - 1.33
+        - 2.35
+        - 1.55
+        - 1.44
+        total: 7.38
+        reference_definition: Heymans et al. (2012)
+      ellipticity_dispersion:
+        convention: per_component
+        per_bin:
+        - 0.276
+        - 0.269
+        - 0.29
+        - 0.281
+        - 0.294
+        total: 0.283
+      reference:
+        arxiv: '1812.06076'
+        table: 2
+    parent_distribution:
+      definition: sum_of_released_bins
+      population_weights_available: false
+  bins:
+    scheme: predefined
+    source:
+      path: kids/kv450/nz_source.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+        4: bin5
+    n_bins: 5
+    normalize_bins: true
+    norm_method: trapezoid
+
+- name: KiDS-1000
+  role: source
+  year: '1000'
+  kind: predefined
+  sample_properties:
+    release: '1000'
+    sample: KiDS-1000
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released calibrated tomographic distribution
+      calibration: SOM
+      native_coordinate: histogram_edges_and_centres
+      normalization: original_released_values
+      reference: &id003
+        arxiv: '2007.15635'
+    provenance:
+      collaboration: KiDS Collaboration
+      release_url: https://kids.strw.leidenuniv.nl/sciencedata.php
+      archive_url: https://kids.strw.leidenuniv.nl/DR4/data_files/KiDS1000_cosmic_shear_data_release.tgz
+      redistribution_status: permitted_with_attribution
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      license_source: https://kids.strw.leidenuniv.nl/acknowledgements.php
+      source_archive: KiDS1000_cosmic_shear_data_release.tgz
+      source_archive_sha256: 97729199aeb23238767921f58f36341317aa5251beab99e2575eb35fe78c7bb3
+      source_members:
+      - KiDS1000_cosmis_shear_data_release/data_fits/cosebis_KIDS1000_BlindC_with_m_bias_V1.0.0A_ugriZYJHKs_photoz_SG_mask_LF_svn_309c_2Dbins_v2_goldclasses_Flag_SOM_Fid.fits
+      source_member_sha256: a10bfb74664ff484aec4287e2e915d32cf2380a746e55e6bcf869361c80179c9
+      extension: NZ_SOURCE
+    survey_area_deg2: 777.4
+    f_sky: 0.01884470778472766
+    analysis_footprint:
+      survey_area_deg2: 777.4
+      reference:
+        arxiv: '2007.15635'
+      f_sky: 0.01884470778472766
+    selection:
+      edges:
+      - 0.1
+      - 0.3
+      - 0.5
+      - 0.7
+      - 0.9
+      - 1.2
+      coordinate: BPZ photometric redshift z_B
+      reference: *id003
+    galaxy_counts:
+      per_bin:
+      - 1792136
+      - 3681319
+      - 6148102
+      - 4544395
+      - 5096059
+      sample: gold
+      reference:
+        arxiv: '2007.15635'
+        table: 1
+    total_galaxy_count: 21262011
+    angular_density_deg2: 27350.155647028558
+    angular_density_arcmin2: 7.597265457507932
+    angular_density_per_bin_arcmin2:
+    - 0.6403596032358574
+    - 1.315395692193351
+    - 2.196817740045165
+    - 1.6237869107852385
+    - 1.8209055112483206
+    published_shape_statistics:
+      sample: gold
+      number_density:
+        unit: arcmin^-2
+        definition: effective
+        per_bin:
+        - 0.62
+        - 1.18
+        - 1.85
+        - 1.26
+        - 1.31
+        total: 6.17
+        reference_equation: Joachimi et al. (2021), C.12
+      ellipticity_dispersion:
+        convention: per_component
+        per_bin:
+        - 0.27
+        - 0.258
+        - 0.273
+        - 0.254
+        - 0.27
+        total: 0.265
+      reference:
+        arxiv: '2007.15635'
+        table: 1
+    released_number_density:
+      per_bin:
+      - 0.55272908
+      - 1.06005607
+      - 1.66264919
+      - 1.12917259
+      - 1.17551537
+      sum_per_bin: 5.5801223
+      source: FITS NGAL headers
+      definition_status: unverified
+    parent_distribution:
+      definition: NGAL-weighted mixture
+      interpretation: Relative FITS NGAL weights, not verified galaxy counts or sums
+        of shear weights.
+    released_ellipticity_dispersion:
+      per_bin:
+      - 0.2696216
+      - 0.25788498
+      - 0.27258682
+      - 0.25393726
+      - 0.27027384
+      source: FITS SIG_E headers
+      definition_status: unverified
+  bins:
+    scheme: predefined
+    source:
+      path: kids/1000/nz_source.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+        4: bin5
+    n_bins: 5
+    normalize_bins: true
+    norm_method: trapezoid
+    bin_weights:
+      0: 0.55272908
+      1: 1.06005607
+      2: 1.66264919
+      3: 1.12917259
+      4: 1.17551537
+
+- name: KiDS-1000 vdB22
+  role: source
+  year: 1000_vdb22
+  kind: predefined
+  sample_properties:
+    release: 1000_vdb22
+    sample: KiDS-1000 vdB22
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released calibrated tomographic distribution
+      calibration: SOM
+      native_coordinate: histogram_edges_and_centres
+      normalization: original_released_values
+      reference: &id004
+        arxiv: '2204.02396'
+        authors: van den Busch et al.
+        year: 2022
+    provenance:
+      collaboration: KiDS Collaboration
+      release_url: https://kids.strw.leidenuniv.nl/sciencedata.php
+      archive_url: https://kids.strw.leidenuniv.nl/sci_data/KiDS1000_vdB22_cosmic_shear_data_release.tar.gz
+      redistribution_status: permitted_with_attribution
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      license_source: https://kids.strw.leidenuniv.nl/acknowledgements.php
+      source_archive: KiDS1000_vdB22_cosmic_shear_data_release.tar.gz
+      source_archive_sha256: 675b5a8ae65d46cd9f3227c3e31c71f1aadf168a4f93b0171658ae617cc7eaf5
+      source_members:
+      - KiDS1000_vdB22_cosmic_shear_data_release/cosmosis_input/Fid_cosebis_K1000_NS_blindC_with_m_bias_nbins5_theta_0.50_300.00_cosmosis.fits
+      source_member_sha256: 631c2000db1a82f1d920933e933fc648e110f15b9c9f5a0b1d92ad658a45d5b0
+      extension: NZ_SOURCE
+    selection:
+      edges:
+      - 0.1
+      - 0.3
+      - 0.5
+      - 0.7
+      - 0.9
+      - 1.2
+      coordinate: BPZ photometric redshift z_B
+      reference: *id004
+    released_number_density:
+      per_bin:
+      - 0.6168661378069548
+      - 1.179640107280572
+      - 1.776799406358872
+      - 1.240640979003825
+      - 1.172590817647689
+      sum_per_bin: 5.986537448097913
+      source: FITS NGAL headers
+      definition_status: unverified
+    parent_distribution:
+      definition: NGAL-weighted mixture
+      interpretation: Relative FITS NGAL weights, not verified galaxy counts or sums
+        of shear weights.
+    released_ellipticity_dispersion:
+      per_bin:
+      - 0.2715392410755157
+      - 0.2613031715154648
+      - 0.2740545123815536
+      - 0.2572402954101562
+      - 0.2704111784696579
+      source: FITS SIG_E headers
+      definition_status: unverified
+  bins:
+    scheme: predefined
+    source:
+      path: kids/1000_vdb22/nz_source.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+        4: bin5
+    n_bins: 5
+    normalize_bins: true
+    norm_method: trapezoid
+    bin_weights:
+      0: 0.6168661378069548
+      1: 1.179640107280572
+      2: 1.776799406358872
+      3: 1.240640979003825
+      4: 1.172590817647689
+
+- name: KiDS-Legacy
+  role: source
+  year: legacy
+  kind: predefined
+  sample_properties:
+    release: legacy
+    sample: KiDS-Legacy
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released calibrated tomographic distribution
+      calibration: SOM
+      native_coordinate: histogram_edges_and_centres
+      normalization: original_released_values
+      reference: &id005
+        arxiv: '2503.19440'
+        journal: A&A 703, A144 (2025)
+        table: 3
+    provenance:
+      collaboration: KiDS Collaboration
+      release_url: https://kids.strw.leidenuniv.nl/sciencedata.php
+      archive_url: https://kids.strw.leidenuniv.nl/sci_data/KiDS_Legacy_cosmic_shear_data_release.tar.gz
+      redistribution_status: permitted_with_attribution
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      license_source: https://kids.strw.leidenuniv.nl/acknowledgements.php
+      source_archive: KiDS_Legacy_cosmic_shear_data_release.tar.gz
+      source_archive_sha256: 7fdf214cbb54e51d5ca385d79a4590750d3c5dc9fe6803460bab8ed841c57f77
+      source_members:
+      - KiDS_Legacy_cosmic_shear_data_release/data/KiDS_Legacy_cosebis.fits
+      source_member_sha256: 28a02a6c33199bd3073d3598232af3be20f326a2f36466e8a5a825334294bdb3
+      extension: NZ_SOURCE
+    survey_area_deg2: 967.4
+    f_sky: 0.023450437755268252
+    analysis_footprint:
+      survey_area_deg2: 967.4
+      reference:
+        arxiv: '2503.19440'
+        section: 2
+      f_sky: 0.023450437755268252
+    selection:
+      edges:
+      - 0.1
+      - 0.42
+      - 0.58
+      - 0.71
+      - 0.9
+      - 1.14
+      - 2.0
+      coordinate: BPZ photometric redshift z_B
+      reference: *id005
+    galaxy_counts:
+      per_bin:
+      - 7416371
+      - 7359911
+      - 6799681
+      - 6880432
+      - 6477538
+      - 5960461
+      sample: gold
+      reference:
+        arxiv: '2503.19441'
+        table: 1
+        sample: final gold-selected sources
+    total_galaxy_count: 40894394
+    angular_density_deg2: 42272.4767417821
+    angular_density_arcmin2: 11.742354650495027
+    angular_density_per_bin_arcmin2:
+    - 2.129525589782464
+    - 2.1133137504881354
+    - 1.952450152757678
+    - 1.9756368731766705
+    - 1.8599504973238692
+    - 1.7114777869662094
+    published_shape_statistics:
+      sample: gold
+      number_density:
+        unit: arcmin^-2
+        definition: effective
+        per_bin:
+        - 1.77
+        - 1.65
+        - 1.5
+        - 1.46
+        - 1.35
+        - 1.07
+        total: 8.79
+        reference_equation: Joachimi et al. (2021), C.12
+      ellipticity_dispersion:
+        convention: per_component
+        per_bin:
+        - 0.28
+        - 0.27
+        - 0.29
+        - 0.26
+        - 0.28
+        - 0.3
+        total: 0.28
+        reference_equation: Joachimi et al. (2021), C.9
+        multiplicative_shear_calibration: true
+      reference:
+        arxiv: '2503.19441'
+        table: 1
+        sample: final gold-selected sources
+    released_number_density:
+      per_bin:
+      - 1.688424896549292
+      - 1.57357399653322
+      - 1.4285138945979816
+      - 1.3907565949676588
+      - 1.2832402309594324
+      - 1.0190577635963738
+      sum_per_bin: 8.383567377203958
+      source: FITS NGAL headers
+      definition_status: unverified
+    parent_distribution:
+      definition: NGAL-weighted mixture
+      interpretation: Relative FITS NGAL weights, not verified galaxy counts or sums
+        of shear weights.
+    released_ellipticity_dispersion:
+      per_bin:
+      - 0.2771685883725985
+      - 0.2715552181402893
+      - 0.28991066919621655
+      - 0.26186256298927757
+      - 0.2801700179779923
+      - 0.3001764848718546
+      source: FITS SIG_E headers
+      definition_status: unverified
+  bins:
+    scheme: predefined
+    source:
+      path: kids/legacy/nz_source.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+        4: bin5
+        5: bin6
+    n_bins: 6
+    normalize_bins: true
+    norm_method: trapezoid
+    bin_weights:
+      0: 1.688424896549292
+      1: 1.57357399653322
+      2: 1.4285138945979816
+      3: 1.3907565949676588
+      4: 1.2832402309594324
+      5: 1.0190577635963738

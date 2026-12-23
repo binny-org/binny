@@ -21,7 +21,7 @@ def test_des_tomographic_shape_statistics(release):
 
     statistics = entry["sample_properties"]["published_tomographic_statistics"]
     density = statistics["number_density"]
-    shape_noise = statistics["shape_noise"]
+    shape_noise = statistics["ellipticity_dispersion"]
     n_bins = entry["bins"]["n_bins"]
 
     assert density["unit"] == "arcmin^-2"

@@ -1,0 +1,31 @@
+calibration: DIR
+source_members:
+- KV450_COSMIC_SHEAR_DATA_RELEASE/REDSHIFT_DISTRIBUTIONS/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.1t0.3.asc
+- KV450_COSMIC_SHEAR_DATA_RELEASE/REDSHIFT_DISTRIBUTIONS/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.3t0.5.asc
+- KV450_COSMIC_SHEAR_DATA_RELEASE/REDSHIFT_DISTRIBUTIONS/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.5t0.7.asc
+- KV450_COSMIC_SHEAR_DATA_RELEASE/REDSHIFT_DISTRIBUTIONS/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.7t0.9.asc
+- KV450_COSMIC_SHEAR_DATA_RELEASE/REDSHIFT_DISTRIBUTIONS/Nz_DIR/Nz_DIR_Mean/Nz_DIR_z0.9t1.2.asc
+selection_edges:
+- 0.1
+- 0.3
+- 0.5
+- 0.7
+- 0.9
+- 1.2
+redshift_coordinate: lower_histogram_edge
+histogram_width: 0.05
+n_bins: 5
+n_redshift_samples: 120
+release: kv450
+source_archive: KV450_COSMIC_SHEAR_DATA_RELEASE.tar.gz
+source_archive_sha256: eb65faf860eb159571561f6a924242daf9560ef580aae05aeaf2929e83f16c10
+columns:
+- z_low
+- z_mid
+- z_high
+- bin1
+- bin2
+- bin3
+- bin4
+- bin5
+normalization: original_released_values

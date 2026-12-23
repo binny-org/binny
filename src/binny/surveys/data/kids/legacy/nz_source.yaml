@@ -1,0 +1,36 @@
+calibration: SOM
+source_members:
+- KiDS_Legacy_cosmic_shear_data_release/data/KiDS_Legacy_cosebis.fits
+source_member_sha256: 28a02a6c33199bd3073d3598232af3be20f326a2f36466e8a5a825334294bdb3
+extension: NZ_SOURCE
+redshift_coordinate: histogram_edges_and_centres
+n_bins: 6
+n_redshift_samples: 119
+NGAL:
+- 1.688424896549292
+- 1.57357399653322
+- 1.4285138945979816
+- 1.3907565949676588
+- 1.2832402309594324
+- 1.0190577635963738
+SIG_E:
+- 0.2771685883725985
+- 0.2715552181402893
+- 0.28991066919621655
+- 0.26186256298927757
+- 0.2801700179779923
+- 0.3001764848718546
+release: legacy
+source_archive: KiDS_Legacy_cosmic_shear_data_release.tar.gz
+source_archive_sha256: 7fdf214cbb54e51d5ca385d79a4590750d3c5dc9fe6803460bab8ed841c57f77
+columns:
+- z_low
+- z_mid
+- z_high
+- bin1
+- bin2
+- bin3
+- bin4
+- bin5
+- bin6
+normalization: original_released_values

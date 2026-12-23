@@ -253,7 +253,7 @@ def _parse_sample_properties(entry: Mapping[Any, Any]) -> dict[str, Any]:
 
     for key in (
         "number_density",
-        "shape_noise",
+        "ellipticity_dispersion",
         "shot_noise",
         "volume",
         "footprint",

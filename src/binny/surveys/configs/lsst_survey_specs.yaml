@@ -119,7 +119,7 @@ tomography:
     sample_properties:
       number_density:
         n_gal_arcmin2: 10.0  # surface density [gal/arcmin^2]; optional
-      shape_noise:
+      ellipticity_dispersion:
         sigma_e: 0.26  # ellipticity dispersion
 
     nz:
@@ -156,7 +156,7 @@ tomography:
     sample_properties:
       number_density:
         n_gal_arcmin2: 27.0  # surface density [gal/arcmin^2]; optional
-      shape_noise:
+      ellipticity_dispersion:
         sigma_e: 0.26  # ellipticity dispersion
 
     nz:
@@ -213,7 +213,7 @@ tomography:
         fraction_mode: parent
         n_gal_deg2: 77280.8652
 
-      shape_noise:
+      ellipticity_dispersion:
         sigma_e: 0.26
 
     nz:

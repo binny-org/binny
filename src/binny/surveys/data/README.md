@@ -129,3 +129,21 @@ See [Yin et al.](https://arxiv.org/abs/2510.23566).
 The Y6 population weights and directly calibrated source parent
 distribution are not currently included in Binny. The interpretation
 of the Y1 and Y3 FITS NGAL headers remains unverified.
+
+
+## KiDS
+
+The KiDS source redshift distributions are extracted from the
+official KiDS-450, KiDS+VIKING-450, KiDS-1000, enhanced KiDS-1000
+(vdB22), and KiDS-Legacy cosmic shear data releases.
+
+The original archives are not distributed with Binny.
+
+The KiDS data products are licensed under CC BY 4.0:
+
+- https://creativecommons.org/licenses/by/4.0/
+- https://kids.strw.leidenuniv.nl/acknowledgements.php
+
+See [KiDS licensing](kids/LICENSING.md) and
+[KiDS acknowledgments](kids/ACKNOWLEDGMENTS.md) for attribution,
+scientific references and applicable redistribution conditions.
