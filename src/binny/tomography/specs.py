@@ -301,11 +301,14 @@ def _parse_entry(entry: Mapping[Any, Any]) -> dict[str, Any]:
     )
 
     if kind not in {
+        "deterministic",
         "photoz",
         "specz",
         "predefined",
     }:
-        raise ValueError("tomography entry kind must be 'photoz', 'specz', or 'predefined'.")
+        raise ValueError(
+            "tomography entry kind must be 'deterministic', 'photoz', 'specz', or 'predefined'."
+        )
 
     bins = _parse_bins(entry.get("bins"))
 
@@ -334,7 +337,7 @@ def _parse_entry(entry: Mapping[Any, Any]) -> dict[str, Any]:
         raw_nz_block = entry.get("nz")
 
         if raw_nz_block is None:
-            raise ValueError("Photo-z and spec-z tomography entries must contain an 'nz' mapping.")
+            raise ValueError("Non-predefined tomography entries must contain an 'nz' mapping.")
 
         nz_block = dict(
             _require_mapping(

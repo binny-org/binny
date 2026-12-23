@@ -26,7 +26,7 @@ def build_tomography_from_spec(
     """Build tomography from a survey-style specification.
 
     Args:
-        z: True-redshift grid. Required for photo-z and spec-z tomography,
+        z: True-redshift grid. Required for non-predefined tomography,
             and when predefined bins are supplied directly.
         nz: Parent redshift distribution. Optional for predefined bins.
         tomo_spec: Tomography specification defining the binning model,
@@ -70,7 +70,7 @@ def build_tomography_from_spec(
         )
     else:
         if z is None or nz is None:
-            raise ValueError("z and nz are required for photoz/specz tomography.")
+            raise ValueError("z and nz are required for non-predefined tomography.")
 
         result = build_tomography(
             z,
