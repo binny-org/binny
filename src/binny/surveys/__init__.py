@@ -1,5 +1,6 @@
 """Survey configurations, tomography presets, and sky-area utilities."""
 
+from binny.surveys.des import download_des_data
 from binny.surveys.desi import download_desi_nz
 from binny.surveys.sky import (
     arcmin2_to_deg2,
@@ -28,6 +29,7 @@ from binny.surveys.survey_presets import (
 )
 
 __all__ = [
+    "download_des_data",
     "download_desi_nz",
     "arcmin2_to_deg2",
     "arcmin2_to_sr",
