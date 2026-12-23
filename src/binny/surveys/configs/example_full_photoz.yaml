@@ -12,7 +12,7 @@ tomography:
   - role: source  # sample label (lens/source)
     year: '1'  # string is recommended for stable keys
 
-    kind: photoz  # dispatcher: photoz or specz
+    kind: photoz  # Photometric-redshift assignment
 
     sample_properties:
       number_density:

@@ -77,6 +77,10 @@ def _parse_predefined_bins(bins: Mapping[Any, Any]) -> dict[str, Any]:
     if bins.get("n_bins") is not None:
         out["n_bins"] = _parse_n_bins(bins["n_bins"], predefined=True)
 
+    if bins.get("bin_weights") is not None:
+        weights = _require_mapping(bins["bin_weights"], what="bins.bin_weights")
+        out["bin_weights"] = dict(weights)
+
     return out
 
 
@@ -297,11 +301,14 @@ def _parse_entry(entry: Mapping[Any, Any]) -> dict[str, Any]:
     )
 
     if kind not in {
+        "deterministic",
         "photoz",
         "specz",
         "predefined",
     }:
-        raise ValueError("tomography entry kind must be 'photoz', 'specz', or 'predefined'.")
+        raise ValueError(
+            "tomography entry kind must be 'deterministic', 'photoz', 'specz', or 'predefined'."
+        )
 
     bins = _parse_bins(entry.get("bins"))
 
@@ -330,7 +337,7 @@ def _parse_entry(entry: Mapping[Any, Any]) -> dict[str, Any]:
         raw_nz_block = entry.get("nz")
 
         if raw_nz_block is None:
-            raise ValueError("Photo-z and spec-z tomography entries must contain an 'nz' mapping.")
+            raise ValueError("Non-predefined tomography entries must contain an 'nz' mapping.")
 
         nz_block = dict(
             _require_mapping(

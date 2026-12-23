@@ -42,6 +42,54 @@ https://data.desi.lbl.gov/doc/acknowledgments/
 | `QSO_NGC_nz.txt` | `853fa9c56bbfdd659373d216bc1c9fc2ce4365fa9babddd3850ee4135c529505` |
 | `QSO_SGC_nz.txt` | `80608da63516ac0afbf704a1e073611c2c5bb75232785ea13f67d369a0e3b357` |
 
+## DES Y1, Y3 and Y6
+
+The DES redshift tables are extracted from publicly available
+Dark Energy Survey (DES) Collaboration cosmology data products.
+
+The extracted tables preserve the original redshift coordinates
+and tomographic distribution values without modification.
+Normalization is performed by Binny when loading the presets.
+
+Original FITS filenames, SHA-256 checksums and extension names
+are recorded in the accompanying YAML metadata.
+
+Release information:
+
+- Y1: https://desdr-server.ncsa.illinois.edu/despublic/y1a1_files/
+- Y3: https://desdr-server.ncsa.illinois.edu/despublic/y3a2_files/
+- Y6: https://des.ncsa.illinois.edu/releases/y6a2/Y6key-products
+
+Data credit: Dark Energy Survey (DES) Collaboration.
+
+Data-use, citation and acknowledgment information:
+
+- https://des.ncsa.illinois.edu/thanks
+- https://www.darkenergysurvey.org/the-des-project/data-access/
+- https://www.darkenergysurvey.org/collaboration-and-sponsors/
+
+Users publishing research based on these distributions should
+cite the corresponding DES analysis papers and include the
+official DES acknowledgment.
+
+The Y1 and Y3 FITS products are retrieved directly from the
+DES public data server. The Y6 FITS product is retrieved from
+a pinned revision of the CosmoSIS standard library.
+
+The original FITS products are not distributed with Binny.
+
+Users should consult the corresponding official release pages
+for applicable data-use, citation, acknowledgment and
+redistribution conditions.
+
+Redistribution permissions for the extracted tables have not
+yet been independently verified. The Binny software license
+does not grant additional rights over DES data.
+
+The original FITS products can be retrieved using
+`binny.surveys.download_des_data`. The extraction procedure
+is provided in `binny.surveys.scripts.extract_des_nz`.
+
 ## LSST DP2
 
 The file `lsst_dp2_nz_degraded_r24p5_masked.txt` is a derived redshift
@@ -49,3 +97,35 @@ distribution for a magnitude-selected and masked sample.
 
 Its provenance and redistribution permissions are under review.
 No additional redistribution permission is granted by Binny.
+
+
+### DES acknowledgments and redistribution
+
+The full DES archival-data acknowledgment and CosmoSIS attribution
+are provided in [des/ACKNOWLEDGMENTS.md](des/ACKNOWLEDGMENTS.md).
+
+The applicable data-use and redistribution status is documented in
+[des/LICENSING.md](des/LICENSING.md).
+
+The Y6 product was publicly released through
+[CosmoSIS standard library PR #248](https://github.com/cosmosis-developers/cosmosis-standard-library/pull/248).
+
+Binny's MIT software license does not establish licensing terms
+for third-party survey data.
+
+### DES parent distribution calibration
+
+For Y6 sources, the appropriate relative tomographic population
+weights are the sums of statistical shear weights multiplied by
+shear responses within each bin.
+
+The Y3 and Y6 source calibrations use bin conditionalization.
+A weighted reconstruction from calibrated tomographic distributions
+therefore need not reproduce a directly calibrated non-tomographic
+parent distribution.
+
+See [Yin et al.](https://arxiv.org/abs/2510.23566).
+
+The Y6 population weights and directly calibrated source parent
+distribution are not currently included in Binny. The interpretation
+of the Y1 and Y3 FITS NGAL headers remains unverified.

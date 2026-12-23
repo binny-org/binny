@@ -20,10 +20,12 @@ import yaml
 
 import binny.surveys.config_utils as cu
 from binny.analysis import population_stats
+from binny.nz.models import tabulated_distribution
 from binny.surveys.config_utils import list_configs, load_config
 from binny.tomography.builders import build_tomography_from_spec
 from binny.tomography.core import Tomography
 from binny.tomography.specs import _parse_entry
+from binny.utils.normalization import normalize_1d
 
 
 def load_survey_config(survey: str) -> dict[str, Any]:
@@ -184,7 +186,10 @@ def build_survey_tomography(
                     old_modes = modes.intersection(spec[key])
                     new_modes = modes.intersection(value)
 
-                    if new_modes and new_modes != old_modes:
+                    old_predefined = spec[key].get("scheme") == "predefined"
+                    new_predefined = value.get("scheme") == "predefined"
+
+                    if new_modes and (new_modes != old_modes or old_predefined != new_predefined):
                         spec[key] = dict(value)
                         continue
 
@@ -192,11 +197,92 @@ def build_survey_tomography(
             else:
                 spec[key] = value
 
+    original_predefined = entry.get("bins", {}).get("scheme") == "predefined"
+    custom_binning = original_predefined and spec.get("bins", {}).get("scheme") != "predefined"
+
+    if (
+        spec.get("bins", {}).get("scheme") == "predefined"
+        and overrides
+        and overrides.get("nz") is not None
+    ):
+        raise ValueError("An explicit parent nz override requires custom binning.")
+
+    parent = None
+    parent_bin_weights = spec.pop("parent_bin_weights", None)
+
+    if parent_bin_weights is not None:
+        if not custom_binning:
+            raise ValueError("parent_bin_weights requires custom binning of predefined tomography.")
+        if spec.get("nz") is not None:
+            raise ValueError(
+                "Provide either parent_bin_weights or an explicit parent nz, not both."
+            )
+
+    if custom_binning:
+        if spec.get("kind") not in {"deterministic", "specz", "photoz"}:
+            raise ValueError(
+                "Custom binning of predefined tomography requires "
+                "kind='deterministic', kind='specz', or kind='photoz'."
+            )
+
+        if spec.get("nz") is None:
+            original = _parse_entry(entry)
+
+            if parent_bin_weights is not None:
+                original["bins"]["bin_weights"] = parent_bin_weights
+
+            if original["bins"].get("bin_weights") is None:
+                raise ValueError(
+                    "Custom binning requires population weights or "
+                    "an explicitly supplied parent nz."
+                )
+
+            parent = build_tomography_from_spec(
+                tomo_spec=original,
+            )
+
+            spec["nz"] = {
+                "model": "tabulated",
+                "z_input": parent.z.tolist(),
+                "nz_input": normalize_1d(parent.z, parent.nz).tolist(),
+            }
+
+    if custom_binning:
+        properties = dict(spec.get("sample_properties") or {})
+
+        if parent is not None:
+            original_provenance = (
+                properties.get("parent_distribution", {}) if parent_bin_weights is None else {}
+            )
+            properties["parent_distribution"] = {
+                **original_provenance,
+                "definition": "weighted_released_bins",
+                "weight_source": (
+                    "user_supplied" if parent_bin_weights is not None else "survey_preset"
+                ),
+                "bin_weights": dict(original["bins"]["bin_weights"]),
+            }
+        else:
+            properties["parent_distribution"] = {
+                "definition": "user_supplied_model",
+            }
+
+        spec["sample_properties"] = properties
+
     spec = _parse_entry(spec)
 
     if spec["kind"] == "predefined":
         z_arr = None
         nz_arr = None
+    elif parent is not None:
+        z_arr = parent.z.copy() if z is None else np.asarray(z, dtype=np.float64)
+
+        nz_arr = tabulated_distribution(
+            z_arr,
+            parent.z,
+            parent.nz,
+            normalize=True,
+        )
     else:
         z_arr = cu._extract_z_grid(cfg, z)
 

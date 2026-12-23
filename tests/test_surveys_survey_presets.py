@@ -579,9 +579,9 @@ def test_survey_tail_extension_respects_model_overrides():
     params = {"mu": 5.0, "sigma": 1.0}
 
     result = build_survey_tomography(
-        "des",
+        "euclid",
         role="source",
-        year="y1",
+        year="nominal",
         tail_tolerance=1e-4,
         overrides={
             "nz": {

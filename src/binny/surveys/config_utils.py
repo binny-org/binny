@@ -31,7 +31,7 @@ Expected schema::
         sample: <optional str>
         scenario: <optional str>
         name: <optional str>
-        kind: photoz|specz|predefined
+        kind: deterministic|photoz|specz|predefined
 
         nz:
           model: <str>

@@ -413,7 +413,15 @@ def test_specz_assignment_deterministic():
     actual = specz_assignment(z, edges)
 
     expected = np.stack(
-        [specz_selection_in_bin(z, edges[i], edges[i + 1]) for i in range(len(edges) - 1)]
+        [
+            specz_selection_in_bin(
+                z,
+                edges[i],
+                edges[i + 1],
+                inclusive_right=(i == len(edges) - 2),
+            )
+            for i in range(len(edges) - 1)
+        ]
     )
 
     assert actual.shape == (4, len(z))
@@ -437,6 +445,7 @@ def test_specz_assignment_completeness(completeness):
                 edges[i],
                 edges[i + 1],
                 completeness=float(values[i]),
+                inclusive_right=(i == len(edges) - 2),
             )
             for i in range(4)
         ]
