@@ -708,3 +708,16 @@ def test_integrate_bins_respects_method(method, expected):
 
     assert result[0] == pytest.approx(expected)
     assert result[1] == pytest.approx(2.0 * expected)
+
+
+@pytest.mark.parametrize("amplitude", [1e-12, 1e-6, 1.0, 1e6, 1e12])
+@pytest.mark.parametrize("q", [0.16, 0.5, 0.84, 0.9999])
+def test_weighted_quantile_normalization_invariance(amplitude, q):
+    """Tests that quantiles are invariant under rescaling of the density."""
+    z = np.linspace(0.0, 2.0, 1001)
+    nz = np.full_like(z, amplitude)
+
+    cdf, norm = cdf_from_curve(z, nz)
+    result = weighted_quantile_from_cdf(z, cdf, norm, q)
+
+    np.testing.assert_allclose(result, 2.0 * q, rtol=1e-12)

@@ -236,7 +236,7 @@ def weighted_quantile_from_cdf(
 
     c0 = float(cdf[j - 1])
     c1 = float(cdf[j])
-    if np.isclose(c1, c0):
+    if c1 == c0:
         return float(z_arr[j])
 
     t = (target - c0) / (c1 - c0)

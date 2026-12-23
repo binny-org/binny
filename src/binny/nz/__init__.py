@@ -1,5 +1,6 @@
 """Redshift distributions and mock catalog generation."""
 
+from binny.nz.extent import nz_grid, nz_upper_bound
 from binny.nz.models import (
     gamma_distribution,
     gaussian_distribution,
@@ -30,7 +31,9 @@ __all__ = [
     "load_nz",
     "lognormal_distribution",
     "luminosity_function_distribution",
+    "nz_grid",
     "nz_model",
+    "nz_upper_bound",
     "sample_mock_catalog_from_nz",
     "sample_redshifts_from_nz",
     "schechter_like_distribution",

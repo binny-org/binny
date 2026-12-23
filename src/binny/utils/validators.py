@@ -28,6 +28,8 @@ __all__ = [
     "validate_same_shape",
     "validate_grid_spec",
     "validate_positive_integer",
+    "validate_positive_float",
+    "validate_finite_float",
     "edge_coercion",
 ]
 
@@ -568,3 +570,23 @@ def _normalize_label(x: Any | None) -> str | None:
 
     s = str(x).strip()
     return s if s else None
+
+
+def validate_positive_float(value: float, name: str) -> float:
+    """Return a validated positive finite parameter."""
+    value = float(value)
+
+    if not np.isfinite(value) or value <= 0.0:
+        raise ValueError(f"{name} must be positive and finite.")
+
+    return value
+
+
+def validate_finite_float(value: float, name: str) -> float:
+    """Return a validated finite parameter."""
+    value = float(value)
+
+    if not np.isfinite(value):
+        raise ValueError(f"{name} must be finite.")
+
+    return value

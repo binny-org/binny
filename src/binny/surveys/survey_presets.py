@@ -81,6 +81,7 @@ def build_survey_tomography(
     config_file: str | Path | None = None,
     cfg: Mapping[Any, Any] | None = None,
     z: Any | None = None,
+    tail_tolerance: float | None = None,
     role: str | None = None,
     year: Any | None = None,
     scenario: Any | None = None,
@@ -97,6 +98,11 @@ def build_survey_tomography(
         config_file: Path to a custom YAML file or shipped configuration.
         cfg: Optional in-memory survey configuration.
         z: Optional redshift grid overriding the configured grid.
+        tail_tolerance: Optional excluded upper-tail population fraction.
+            Overrides the configured tolerance when supplied. Extends
+            the configured grid without changing its original binning
+            interval. Ignored when z is explicitly supplied or when
+            using predefined tomography.
         role: Optional tomography role selector.
         year: Optional survey year selector.
         scenario: Optional scenario selector.
@@ -156,6 +162,43 @@ def build_survey_tomography(
         nz_arr = None
     else:
         z_arr = cu._extract_z_grid(cfg, z)
+
+        if z is None:
+            tolerance = tail_tolerance
+
+            if tolerance is None:
+                grid_spec = cfg.get("z_grid") or {}
+                tolerance = grid_spec.get("tail_tolerance")
+
+            if tolerance is not None:
+                entries = []
+
+                for candidate in cu._iter_tomography_entries(cfg):
+                    parsed = spec if candidate is entry else _parse_entry(candidate)
+
+                    if parsed["kind"] != "predefined":
+                        entries.append(parsed)
+
+                original_range = (float(z_arr[0]), float(z_arr[-1]))
+
+                extended = cu._extend_z_grid(
+                    z_arr,
+                    entries,
+                    tail_tolerance=tolerance,
+                )
+
+                if extended.size > z_arr.size:
+                    bins = spec["bins"]
+
+                    if (
+                        "scheme" in bins
+                        and "range" not in bins
+                        and spec["uncertainties"].get("z_ph") is None
+                    ):
+                        bins["range"] = original_range
+
+                    z_arr = extended
+
         nz_arr = cu._build_parent_nz(spec, z_arr)
 
     result = build_tomography_from_spec(

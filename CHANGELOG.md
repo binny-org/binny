@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Add `nz_upper_bound` and `nz_grid` for population-based redshift extent and grid construction.
+- Support optional redshift tail extension in survey presets while preserving existing cutoffs by default.
+
+### Fixed
+
+- Correct normalization dependence of weighted quantiles.
+
+### Documentation and testing
+
+- Document numerical redshift extents and optional survey grid extension.
+- Add analytical, numerical, and backward-compatibility regression tests.
+
 ## 2.4.0 - 2026-12-19
 
 ### Breaking changes

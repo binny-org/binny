@@ -8,10 +8,12 @@ from binny.utils.validators import (
     edge_coercion,
     resolve_binning_method,
     validate_axis_and_weights,
+    validate_finite_float,
     validate_grid_spec,
     validate_interval,
     validate_mixed_segments,
     validate_n_bins,
+    validate_positive_float,
     validate_positive_integer,
     validate_probability_vector,
     validate_response_matrix,
@@ -520,3 +522,29 @@ def test_require_mapping_rejects_non_mapping() -> None:
     """Tests that _require_mapping raises for non-mappings."""
     with pytest.raises(ValueError, match="must be a mapping"):
         _require_mapping(3, what="x")
+
+
+@pytest.mark.parametrize("value", [0.1, 1, 2.5, np.float64(3.0)])
+def test_validate_positive_float_accepts_valid_values(value):
+    """Tests that positive finite values are accepted."""
+    assert validate_positive_float(value, "x") == float(value)
+
+
+@pytest.mark.parametrize("value", [0.0, -1.0, np.nan, np.inf, -np.inf])
+def test_validate_positive_float_rejects_invalid_values(value):
+    """Tests that nonpositive and nonfinite values are rejected."""
+    with pytest.raises(ValueError, match="x must be positive and finite"):
+        validate_positive_float(value, "x")
+
+
+@pytest.mark.parametrize("value", [-2.0, 0.0, 1, 2.5, np.float64(3.0)])
+def test_validate_finite_float_accepts_valid_values(value):
+    """Tests that finite values are accepted."""
+    assert validate_finite_float(value, "x") == float(value)
+
+
+@pytest.mark.parametrize("value", [np.nan, np.inf, -np.inf])
+def test_validate_finite_float_rejects_invalid_values(value):
+    """Tests that nonfinite values are rejected."""
+    with pytest.raises(ValueError, match="x must be finite"):
+        validate_finite_float(value, "x")

@@ -276,3 +276,25 @@ References
    *Gravitational Lensing of Distant Field Galaxies by Rich Clusters*,
    MNRAS.
    https://articles.adsabs.harvard.edu/pdf/1994MNRAS.270..245S
+
+
+Numerical redshift extent
+-------------------------
+
+For distributions with extended tails, the upper numerical redshift
+bound can be chosen such that
+
+.. math::
+
+   \frac{\int_{z_{\max}}^\infty n(z)\,\mathrm{d}z}
+        {\int_0^\infty n(z)\,\mathrm{d}z}
+   \leq \epsilon,
+
+where :math:`\epsilon` is the tolerated omitted population fraction.
+Binny provides :func:`binny.nz.nz_upper_bound` and
+:func:`binny.nz.nz_grid` for this purpose.
+Compact and tabulated distributions retain their full support,
+while luminosity-function models require a finite reference domain.
+
+This criterion controls population completeness rather than the
+numerical convergence of derived cosmological observables.

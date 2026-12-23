@@ -23,6 +23,7 @@ Expected schema::
       start: <float>
       stop: <float>
       n: <int>
+      tail_tolerance: <optional float>
 
     tomography:
       - role: <optional str>
@@ -178,7 +179,15 @@ General rules
 
 - The ``z_grid`` defines the full redshift grid used for generated
   tomography and is independent of the binning interval.
-- Generated binning uses the full grid unless ``bins.range`` is given.
+- Generated binning uses the configured grid interval unless
+  ``bins.range`` is given or an independent photometric grid is supplied.
+- Optional ``z_grid.tail_tolerance`` extends the upper numerical domain
+  to cover the parent redshift distributions without shortening the
+  configured grid or reducing its resolution.
+- Tail extension preserves the original grid points and implicit
+  binning interval.
+- Explicit redshift grids override tail extension.
+- Predefined tomography retains its native redshift grid.
 - Explicit binning uses the supplied ``bins.edges``.
 - Mixed binning uses the intervals specified by ``bins.segments``.
 - The binning modes are mutually exclusive; conflicting settings
@@ -201,8 +210,13 @@ import numpy as np
 import yaml
 
 from binny.axes.grids import linear_grid
+from binny.nz.extent import nz_upper_bound
 from binny.nz.registry import nz_model
-from binny.utils.validators import _normalize_label, _require_mapping
+from binny.utils.validators import (
+    _normalize_label,
+    _require_mapping,
+    validate_n_bins,
+)
 
 __all__ = [
     "config_path",
@@ -451,23 +465,14 @@ def _require_single(
     return entries[0]
 
 
-def _build_parent_nz(entry: Mapping[Any, Any], z: np.ndarray) -> np.ndarray:
-    """Evaluate a tomography entry's parent redshift distribution.
-
-    Args:
-        entry: Tomography entry containing an ``nz`` block.
-        z: Redshift grid on which to evaluate the parent distribution.
-
-    Returns:
-        Parent redshift distribution evaluated on ``z``.
-
-    Raises:
-        ValueError: If the ``nz`` block is missing required fields.
-    """
+def _resolve_nz_model(
+    entry: Mapping[Any, Any],
+) -> tuple[str, dict[str, Any]]:
+    """Resolve a parent distribution model and its parameters."""
     nz_cfg = _require_mapping(entry.get("nz"), what="tomography entry.nz")
 
     try:
-        model = str(nz_cfg["model"])
+        model = str(nz_cfg["model"]).lower()
     except KeyError as e:
         raise ValueError("tomography entry.nz must contain a 'model' field.") from e
 
@@ -480,7 +485,57 @@ def _build_parent_nz(entry: Mapping[Any, Any], z: np.ndarray) -> np.ndarray:
     if model == "tabulated":
         model_params.update(_tabulated_params_from_config(nz_cfg))
 
-    return nz_model(model, z, **model_params)
+    return model, model_params
+
+
+def _build_parent_nz(entry: Mapping[Any, Any], z: np.ndarray) -> np.ndarray:
+    """Evaluate a tomography entry's parent redshift distribution."""
+    model, params = _resolve_nz_model(entry)
+    return nz_model(model, z, **params)
+
+
+def _extend_z_grid(
+    z: np.ndarray,
+    entries: Sequence[Mapping[Any, Any]],
+    *,
+    tail_tolerance: float,
+) -> np.ndarray:
+    """Extend a configured grid to cover the requested parent tails.
+
+    Original grid points and spacing are preserved. Predefined
+    tomography entries do not contribute to the extended extent.
+    """
+    if not 0.0 < tail_tolerance < 1.0:
+        raise ValueError("tail_tolerance must lie between zero and one.")
+
+    upper = float(z[-1])
+
+    for entry in entries:
+        model, params = _resolve_nz_model(entry)
+        upper = max(
+            upper,
+            nz_upper_bound(
+                model,
+                tail_tolerance=tail_tolerance,
+                **params,
+            ),
+        )
+
+    if upper <= z[-1]:
+        return z
+
+    step = (z[-1] - z[0]) / (z.size - 1)
+    intervals = (upper - z[-1]) / step
+
+    if not np.isfinite(intervals):
+        raise ValueError("Requested redshift grid is too large.")
+
+    n_extra = max(1, int(np.ceil(intervals)))
+    validate_n_bins(z.size + n_extra, allow_one=False)
+
+    tail = linear_grid(z[-1], upper, n_extra + 1)
+
+    return np.concatenate((z, tail[1:]))
 
 
 def _load_tabulated_source_table(source: Mapping[Any, Any]) -> np.ndarray:
