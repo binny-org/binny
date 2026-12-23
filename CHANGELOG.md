@@ -15,6 +15,7 @@
 
 - Document numerical redshift extents and optional survey grid extension.
 - Add analytical, numerical, and backward-compatibility regression tests.
+- Document the upstream provenance, catalogue version, checksums, and CC BY 4.0 licensing of the DESI DR1 BGS and LRG SGC distributions.
 
 ## 2.4.0 - 2026-12-19
 
