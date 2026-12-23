@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### DES Y1, Y3 and Y6 survey support
+
+- Add six lens and source presets using released DES tomographic redshift distributions.
+- Add reproducible data download, extraction and preset generation tools.
+- Include published survey footprints, sky fractions, galaxy population statistics,
+  selection boundaries, effective number densities and shape noise conventions.
+- Support population-weighted parent reconstruction from predefined tomography.
+- Support custom tomography using reconstructed parent distributions,
+  user-supplied population weights or explicit parent models.
+- Document data provenance, redistribution status, calibration conventions
+  and scientific references.
+- Expand DES examples with released and custom tomography comparisons.
+- Add regression tests for released distributions, population weighting,
+  normalization and custom binning.
+
 ### DESI DR1 survey support
 
 - Add all twelve official DESI DR1 v1.5 redshift distributions,
@@ -15,8 +30,6 @@
 - Reorganize survey examples into dedicated survey pages.
 - Add DESI redshift and comoving-distance tomography examples.
 
-
-
 ### Added
 
 - Add `nz_upper_bound` and `nz_grid` for population-based redshift extent and grid construction.
@@ -25,6 +38,7 @@
 ### Fixed
 
 - Correct normalization dependence of weighted quantiles.
+- Ensure consistent inclusion of the final bin boundary in deterministic, spectroscopic and zero-scatter photometric binning.
 
 ### Documentation and testing
 
