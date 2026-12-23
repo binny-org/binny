@@ -118,6 +118,71 @@ SOURCE_COUNTS = {
     },
 }
 
+SOURCE_TOMOGRAPHIC_STATISTICS = {
+    "y1": {
+        "number_density": {
+            "unit": "arcmin^-2",
+            "definition": "effective",
+            "heymans2012": [1.52, 1.55, 1.63, 0.83],
+            "chang2013": [1.47, 1.46, 1.50, 0.73],
+        },
+        "shape_noise": {
+            "convention": "per_component",
+            "heymans2012": [0.26, 0.29, 0.27, 0.29],
+            "chang2013": [0.25, 0.28, 0.26, 0.27],
+        },
+        "reference": {"arxiv": "1708.01538", "table": 1},
+    },
+    "y3": {
+        "galaxy_counts": [
+            24940465,
+            25280405,
+            24891859,
+            25091297,
+        ],
+        "number_density": {
+            "unit": "arcmin^-2",
+            "definition": "effective",
+            "per_bin": [1.476, 1.479, 1.484, 1.461],
+            "total": 5.590,
+        },
+        "shape_noise": {
+            "convention": "per_component",
+            "per_bin": [0.243, 0.262, 0.259, 0.301],
+            "total": 0.268,
+        },
+        "reference": {"arxiv": "2105.13543", "table": 1},
+    },
+    "y6": {
+        "galaxy_counts": [
+            33707071,
+            34580888,
+            34646416,
+            36727798,
+        ],
+        "number_density": {
+            "unit": "arcmin^-2",
+            "definition": "effective",
+            "per_bin": [2.05, 2.10, 2.14, 2.32],
+            "total": 8.29,
+        },
+        "shape_noise": {
+            "convention": "per_component",
+            "per_bin": [0.265, 0.287, 0.282, 0.347],
+            "total": 0.289,
+        },
+        "shear_response": {
+            "per_bin": [0.856, 0.869, 0.819, 0.692],
+            "total": 0.819,
+        },
+        "reference": {
+            "doi": "10.1103/c87p-j9nt",
+            "journal": "Phys. Rev. D 113, 103503 (2026)",
+            "table": 2,
+        },
+    },
+}
+
 SOURCE_NOISE = {
     "y1": {
         "number_density": {
@@ -218,6 +283,9 @@ def _observational_properties(release: str, role: str) -> dict:
 
     if role == "source" and release in SOURCE_NOISE:
         properties["published_shape_statistics"] = SOURCE_NOISE[release]
+
+    if role == "source":
+        properties["published_tomographic_statistics"] = SOURCE_TOMOGRAPHIC_STATISTICS[release]
 
     return properties
 

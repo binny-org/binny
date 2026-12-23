@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add published DES Y1, Y3 and Y6 tomographic effective number densities and ellipticity dispersions, preserving the original FITS metadata and distinguishing cosmology-sample statistics from full-catalogue properties.
+
 ### DES Y1, Y3 and Y6 survey support
 
 - Add six lens and source presets using released DES tomographic redshift distributions.

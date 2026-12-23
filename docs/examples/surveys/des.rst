@@ -1058,3 +1058,52 @@ The released tomographic redshift distributions and available
 FITS header quantities are extracted directly from the data
 products rather than reconstructed from published figures
 or rounded tabulated values.
+
+Source ellipticity dispersion and effective number density
+----------------------------------------------------------
+
+The Dark Energy Survey (DES) source presets include published effective
+galaxy number densities and ellipticity dispersions for weak-lensing
+covariance calculations and forecasts.
+
+The metadata distinguishes between:
+
+* ``released_number_density``: original FITS ``NGAL`` values.
+* ``released_shape_noise``: original FITS ``SIG_E`` values.
+* ``published_shape_statistics``: published sample-wide statistics.
+* ``published_tomographic_statistics``: published tomographic statistics.
+* ``catalogue_properties``: full shape catalogue statistics, where available.
+
+The original FITS values are preserved at their released numerical
+precision. Published statistics are stored separately because the
+sample selection, weighting and statistical definitions may differ.
+
+For a per-component ellipticity dispersion, the angular shear
+shape-noise power spectrum is
+
+.. math::
+
+   N_\ell^{ij} =
+   \delta_{ij}\frac{\sigma_{e,i}^{2}}{n_{\mathrm{eff},i}},
+
+where the effective number density is expressed in galaxies per
+steradian.
+
+The effective number density and ellipticity dispersion must be taken
+from compatible statistical conventions. In particular, the Heymans
+et al. (2012) and Chang et al. (2013) definitions should not be mixed.
+
+The published total effective number density is not necessarily the
+sum of the tomographic effective number densities. Similarly, the
+total ellipticity dispersion is not the arithmetic mean of the
+tomographic dispersions.
+
+Effective number densities should not be interpreted as raw galaxy
+counts or exact population weights.
+
+The DES Y6 tomographic statistics refer to the cosmology sample,
+whereas ``catalogue_properties`` describes the full Metadetection
+shape catalogue.
+
+The statistical definitions of the original FITS header quantities
+remain unverified.
