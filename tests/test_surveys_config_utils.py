@@ -426,3 +426,87 @@ def test_survey_meta_preserves_scenario_and_survey_meta(
     assert meta["scenario"] == "test_scenario"
     assert meta["sample"] == "samplename"
     assert meta["survey_meta"] == {"a": 1}
+
+
+def test_extend_z_grid_preserves_original_points():
+    """Tests that tail extension preserves all original grid points."""
+    from binny.nz.extent import nz_upper_bound
+    from binny.surveys.config_utils import _extend_z_grid
+
+    z = np.linspace(0.0, 1.0, 101)
+    params = {"z0": 0.5, "alpha": 2.0, "beta": 1.5}
+    entries = [{"nz": {"model": "smail", "params": params}}]
+
+    extended = _extend_z_grid(z, entries, tail_tolerance=1e-4)
+
+    expected = nz_upper_bound(
+        "smail",
+        tail_tolerance=1e-4,
+        **params,
+    )
+
+    np.testing.assert_array_equal(extended[: z.size], z)
+    assert extended[-1] == pytest.approx(expected)
+    assert np.all(np.diff(extended) > 0.0)
+    assert np.max(np.diff(extended)) <= 0.01 + 1e-12
+
+
+def test_extend_z_grid_never_shortens_grid():
+    """Tests that tail extension never shortens an existing grid."""
+    from binny.surveys.config_utils import _extend_z_grid
+
+    z = np.linspace(0.0, 10.0, 1001)
+    entries = [
+        {
+            "nz": {
+                "model": "gaussian",
+                "params": {"mu": 0.5, "sigma": 0.1},
+            }
+        }
+    ]
+
+    extended = _extend_z_grid(z, entries, tail_tolerance=1e-4)
+
+    np.testing.assert_array_equal(extended, z)
+
+
+def test_extend_z_grid_covers_all_samples():
+    """Tests that the extended grid covers every parent distribution."""
+    from binny.nz.extent import nz_upper_bound
+    from binny.surveys.config_utils import _extend_z_grid
+
+    z = np.linspace(0.0, 1.0, 101)
+
+    entries = [
+        {
+            "nz": {
+                "model": "gaussian",
+                "params": {"mu": mu, "sigma": 0.5},
+            }
+        }
+        for mu in [0.5, 2.0, 3.0]
+    ]
+
+    extended = _extend_z_grid(z, entries, tail_tolerance=1e-4)
+
+    expected = max(
+        nz_upper_bound(
+            "gaussian",
+            tail_tolerance=1e-4,
+            **entry["nz"]["params"],
+        )
+        for entry in entries
+    )
+
+    assert extended[-1] == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("tolerance", [-1.0, 0.0, 1.0, np.nan])
+def test_extend_z_grid_rejects_invalid_tolerance(tolerance):
+    """Tests that invalid tail tolerances are rejected."""
+    from binny.surveys.config_utils import _extend_z_grid
+
+    z = np.linspace(0.0, 1.0, 101)
+
+    with pytest.raises(ValueError, match="tail_tolerance"):
+        _extend_z_grid(z, [], tail_tolerance=tolerance)

@@ -436,3 +436,250 @@ def test_build_survey_tomography_merges_nested_overrides():
     for key, value in original_bins.items():
         if key != "n_bins":
             assert result.spec["bins"][key] == value
+
+
+def test_survey_tail_extension_preserves_grid_and_selection():
+    """Tests that tail extension preserves the original grid and binning interval."""
+    from binny.surveys.survey_presets import build_survey_tomography
+
+    kwargs = {
+        "role": "source",
+        "scenario": "wide",
+        "include_tomo_metadata": True,
+    }
+
+    original = build_survey_tomography("roman", **kwargs)
+
+    extended = build_survey_tomography(
+        "roman",
+        tail_tolerance=1e-4,
+        **kwargs,
+    )
+
+    assert extended.z[-1] > original.z[-1]
+    assert extended.n_bins == original.n_bins
+
+    np.testing.assert_array_equal(
+        extended.z[: original.z.size],
+        original.z,
+    )
+
+    original_edges = original.metadata["bins"]["bin_edges"]
+    extended_edges = extended.metadata["bins"]["bin_edges"]
+
+    np.testing.assert_allclose(
+        extended_edges,
+        original_edges,
+        rtol=1e-10,
+        atol=1e-12,
+    )
+
+    for curve in extended.bins.values():
+        assert curve.shape == extended.z.shape
+        assert np.all(np.isfinite(curve))
+        assert np.all(curve >= 0.0)
+
+
+def test_survey_tail_extension_uses_common_grid():
+    """Tests that extended lens and source samples share a redshift grid."""
+    from binny.surveys.survey_presets import build_survey_tomography
+
+    lens = build_survey_tomography(
+        "roman",
+        role="lens",
+        scenario="wide",
+        tail_tolerance=1e-4,
+    )
+
+    source = build_survey_tomography(
+        "roman",
+        role="source",
+        scenario="wide",
+        tail_tolerance=1e-4,
+    )
+
+    np.testing.assert_array_equal(lens.z, source.z)
+
+
+def test_survey_tail_extension_from_config():
+    """Tests that configured and explicit tail tolerances are equivalent."""
+    from binny.surveys.survey_presets import (
+        build_survey_tomography,
+        load_survey_config,
+    )
+
+    cfg = load_survey_config("roman")
+    cfg["z_grid"]["tail_tolerance"] = 1e-4
+
+    kwargs = {"role": "source", "scenario": "wide"}
+
+    configured = build_survey_tomography(cfg=cfg, **kwargs)
+
+    explicit = build_survey_tomography(
+        "roman",
+        tail_tolerance=1e-4,
+        **kwargs,
+    )
+
+    np.testing.assert_array_equal(configured.z, explicit.z)
+    np.testing.assert_allclose(configured.nz, explicit.nz)
+
+    for i in explicit.bins:
+        np.testing.assert_allclose(configured.bins[i], explicit.bins[i])
+
+
+def test_survey_tail_extension_explicit_grid_precedence():
+    """Tests that an explicit redshift grid overrides tail extension."""
+    from binny.surveys.survey_presets import build_survey_tomography
+
+    z = np.linspace(0.0, 4.0, 1001)
+
+    result = build_survey_tomography(
+        "roman",
+        role="source",
+        scenario="wide",
+        z=z,
+        tail_tolerance=1e-4,
+    )
+
+    np.testing.assert_array_equal(result.z, z)
+
+
+def test_survey_tail_extension_preserves_explicit_edges():
+    """Tests that tail extension leaves explicit tomographic edges unchanged."""
+    from binny.surveys.survey_presets import build_survey_tomography
+
+    kwargs = {
+        "role": "source",
+        "year": "nominal",
+        "include_tomo_metadata": True,
+    }
+
+    original = build_survey_tomography("euclid", **kwargs)
+
+    extended = build_survey_tomography(
+        "euclid",
+        tail_tolerance=1e-4,
+        **kwargs,
+    )
+
+    assert extended.z[-1] > original.z[-1]
+
+    np.testing.assert_array_equal(
+        original.metadata["bins"]["bin_edges"],
+        extended.metadata["bins"]["bin_edges"],
+    )
+
+
+def test_survey_tail_extension_respects_model_overrides():
+    """Tests that tail extension accounts for overridden parent models."""
+    from binny.nz.extent import nz_upper_bound
+    from binny.surveys.survey_presets import build_survey_tomography
+
+    params = {"mu": 5.0, "sigma": 1.0}
+
+    result = build_survey_tomography(
+        "des",
+        role="source",
+        year="y1",
+        tail_tolerance=1e-4,
+        overrides={
+            "nz": {
+                "model": "gaussian",
+                "params": params,
+            },
+        },
+    )
+
+    expected = nz_upper_bound(
+        "gaussian",
+        tail_tolerance=1e-4,
+        **params,
+    )
+
+    assert result.z[-1] == pytest.approx(expected)
+
+
+def test_survey_tail_extension_explicit_tolerance_precedence():
+    """Tests that an explicit tolerance overrides the configured tolerance."""
+    from binny.surveys.survey_presets import (
+        build_survey_tomography,
+        load_survey_config,
+    )
+
+    cfg = load_survey_config("roman")
+    cfg["z_grid"]["tail_tolerance"] = 1e-2
+
+    kwargs = {"role": "source", "scenario": "wide"}
+
+    configured = build_survey_tomography(cfg=cfg, **kwargs)
+
+    overridden = build_survey_tomography(
+        cfg=cfg,
+        tail_tolerance=1e-4,
+        **kwargs,
+    )
+
+    assert overridden.z[-1] > configured.z[-1]
+
+
+def test_survey_tail_extension_preserves_photometric_grid():
+    """Tests that independent photometric grids retain their binning domain."""
+    from binny.surveys.survey_presets import build_survey_tomography
+
+    z_ph = np.linspace(0.2, 2.5, 301)
+    nz_ph = np.exp(-(((z_ph - 1.0) / 0.4) ** 2))
+
+    kwargs = {
+        "role": "source",
+        "scenario": "wide",
+        "include_tomo_metadata": True,
+        "overrides": {
+            "uncertainties": {
+                "z_ph": z_ph,
+                "nz_ph": nz_ph,
+            }
+        },
+    }
+
+    original = build_survey_tomography("roman", **kwargs)
+
+    extended = build_survey_tomography(
+        "roman",
+        tail_tolerance=1e-4,
+        **kwargs,
+    )
+
+    assert extended.z[-1] > original.z[-1]
+
+    np.testing.assert_allclose(
+        extended.metadata["bins"]["bin_edges"],
+        original.metadata["bins"]["bin_edges"],
+        rtol=1e-10,
+        atol=1e-12,
+    )
+
+
+def test_survey_tail_extension_preserves_predefined_tomography():
+    """Tests that predefined tomography ignores optional tail extension."""
+    from binny.surveys.survey_presets import build_survey_tomography
+
+    original = build_survey_tomography(
+        config_file="mock_predefined_config.yaml",
+    )
+
+    extended = build_survey_tomography(
+        config_file="mock_predefined_config.yaml",
+        tail_tolerance=1e-4,
+    )
+
+    np.testing.assert_array_equal(extended.z, original.z)
+    np.testing.assert_array_equal(extended.nz, original.nz)
+
+    assert extended.n_bins == original.n_bins
+
+    for i in original.bins:
+        np.testing.assert_array_equal(
+            extended.bins[i],
+            original.bins[i],
+        )

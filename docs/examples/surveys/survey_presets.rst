@@ -49,6 +49,13 @@ or a built-in preset can be selected directly by survey name.
    )
 
 
+By default, survey presets retain their configured redshift cutoff.
+Setting ``tail_tolerance=1e-4`` in ``build_survey_tomography``, or
+specifying ``z_grid.tail_tolerance`` in the YAML configuration,
+optionally extends the numerical grid while preserving its original
+points, resolution, and binning interval.
+Explicit redshift grids and predefined tomography are unaffected.
+
 LSST survey preset
 ------------------
 
