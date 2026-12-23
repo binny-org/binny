@@ -1,5 +1,6 @@
 """Survey configurations, tomography presets, and sky-area utilities."""
 
+from binny.surveys.desi import download_desi_nz
 from binny.surveys.sky import (
     arcmin2_to_deg2,
     arcmin2_to_sr,
@@ -19,12 +20,15 @@ from binny.surveys.sky import (
 from binny.surveys.survey_presets import (
     build_survey_tomography,
     list_survey_configs,
+    list_survey_presets,
+    list_surveys,
     load_survey_config,
     show_survey_config,
     survey_population_stats,
 )
 
 __all__ = [
+    "download_desi_nz",
     "arcmin2_to_deg2",
     "arcmin2_to_sr",
     "area_to_arcmin2",
@@ -41,6 +45,8 @@ __all__ = [
     "sr_to_f_sky",
     "build_survey_tomography",
     "list_survey_configs",
+    "list_survey_presets",
+    "list_surveys",
     "load_survey_config",
     "show_survey_config",
     "survey_population_stats",

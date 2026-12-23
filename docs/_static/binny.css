@@ -372,3 +372,74 @@ table.binny-table code {
   padding: 0.1rem 0.25rem;
   border-radius: 4px;
 }
+
+table.desi-table {
+    width: 100% !important;
+    max-width: none;
+    font-size: 0.78rem;
+    line-height: 1.3;
+}
+
+table.desi-table th,
+table.desi-table td {
+    padding: 0.3rem 0.45rem !important;
+    vertical-align: middle;
+}
+
+table.desi-table p {
+    margin: 0 !important;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+table.desi-table code {
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+
+table.desi-table th:first-child,
+table.desi-table td:first-child,
+table.desi-table td:nth-child(3) {
+    white-space: nowrap;
+}
+
+.desi-table-note {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    margin-top: -0.6rem;
+    margin-bottom: 1.2rem;
+    color: var(--color-foreground-secondary);
+}
+
+.desi-table-note p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.desi-table-note code {
+    font-size: inherit;
+}
+
+table.desi-table,
+table.desi-table.docutils {
+    margin-bottom: 0 !important;
+}
+
+.desi-table-note {
+    margin-top: 0 !important;
+    padding-top: 0.2rem !important;
+    margin-bottom: 1rem;
+    font-size: 0.72rem;
+    line-height: 1.3;
+}
+
+.desi-table-note p {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+div:has(> table.desi-table) {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}

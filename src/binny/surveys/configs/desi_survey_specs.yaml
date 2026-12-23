@@ -1,204 +1,479 @@
 name: desi
-
 survey_meta:
-  description: DESI LRG and ELG tabulated lens redshift distributions.
-
-  footprint:
-    nominal:
-      survey_area: 5000.0
-      description: Plain DESI LRG overlap with LSST used for Delta Sigma analyses.
-
-    overlap_scenarios:
-      desi_lrg_lsst:
-        survey_area: 5000.0
-        lens_sample: lrg
-        description: Plain DESI LRG overlap with LSST.
-
-      desi_plus_20pc_lsst:
-        survey_area: 3600.0
-        lens_sample: lrg
-        description: DESI LRG overlap with LSST plus 20 percent scenario.
-
-      desi_plus_50pc_lsst:
-        survey_area: 4500.0
-        lens_sample: lrg
-        description: DESI LRG overlap with LSST plus 50 percent scenario.
-
-      desi_4most_lrg_lsst:
-        survey_area: 10500.0
-        lens_sample: lrg
-        description: DESI/4MOST-style LRG overlap with LSST.
-
-      desi150pc_4most_lrg_lsst:
-        survey_area: 12000.0
-        lens_sample: lrg
-        description: DESI/4MOST-style LRG 150 percent scenario overlap with LSST.
-
-      desi200pc_4most_lrg_lsst:
-        survey_area: 13500.0
-        lens_sample: lrg
-        description: DESI/4MOST-style LRG 200 percent scenario overlap with LSST.
-
-      desi_4most_18000deg2_lrg_lsst:
-        survey_area: 18000.0
-        lens_sample: lrg
-        description: DESI/4MOST-style LRG full 18000 deg2 overlap scenario.
-
-      desi_4most_elg_lsst:
-        survey_area: 4000.0
-        lens_sample: elg
-        description: DESI/4MOST-style ELG overlap with LSST.
-
-      desi150pc_4most_elg_lsst:
-        survey_area: 5500.0
-        lens_sample: elg
-        description: DESI/4MOST-style ELG 150 percent scenario overlap with LSST.
-
-      desi200pc_4most_elg_lsst:
-        survey_area: 7000.0
-        lens_sample: elg
-        description: DESI/4MOST-style ELG 200 percent scenario overlap with LSST.
-
-      desi_4most_18000deg2_elg_lsst:
-        survey_area: 18000.0
-        lens_sample: elg
-        description: DESI/4MOST-style ELG full 18000 deg2 overlap scenario.
-
-  notes:
-    - Delta Sigma analyses use the DESI LRG redshift window 0.4 <= z <= 1.0.
-    - Delta Sigma analyses use the DESI/4MOST-style ELG redshift window 0.6 <= z <= 1.5.
-    - The nominal footprint is the plain DESI-LSST overlap area used for Delta Sigma analyses.
-    - Additional footprint values are analysis scenarios inherited from the old Delta Sigma setup.
-
+  description: Official DESI DR1 LSS redshift distributions.
+  release: dr1
+  catalogue_version: v1.5
+  license: CC BY 4.0
 z_grid:
   start: 0.0
-  stop: 2.0
-  n: 500
-
+  stop: 3.5
+  n: 1751
 tomography:
-  # LRGs
-  - role: lens
-    sample: lrg
-    name: DESI LRG
-    kind: specz
 
-    sample_properties:
-      number_density:
-        n_gal_comoving_h3_mpc3: 5.0e-4
-      shot_noise:
-        model: poisson
+- role: lens
+  sample: bgs_any_ngc
+  name: DESI DR1 BGS_ANY NGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: BGS_ANY
+    region: NGC
+    survey_area_deg2: 5299.5428
+    effective_area_deg2: 5249.7171361501005
+    f_sky: 0.12846454265327686
+    f_sky_effective: 0.12725673447803704
+    total_weighted_count: 7088398.559659839
+    total_volume_mpc3_hminus3: 1212364581.8988042
+    mean_comoving_density_h3_mpc3: 0.0058467548998816805
+    weighted_angular_density_deg2: 1337.549073036987
+    weighted_angular_density_arcmin2: 0.3715414091769408
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/BGS_ANY_NGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.01
+    - 0.5
+  normalize_bins: true
 
-    nz:
-      model: tabulated
-      source:
-        path: desi_lrg_nz.txt
-        z_col: 0
-        nz_col: 1
-        skiprows: 1
-      params:
-        normalize: true
+- role: lens
+  sample: bgs_any_sgc
+  name: DESI DR1 BGS_ANY SGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: BGS_ANY
+    region: SGC
+    survey_area_deg2: 2173.1756
+    effective_area_deg2: 2147.7451156526713
+    f_sky: 0.05267926311667122
+    f_sky_effective: 0.052062810780229875
+    total_weighted_count: 2821862.593123555
+    total_volume_mpc3_hminus3: 495998173.16500086
+    mean_comoving_density_h3_mpc3: 0.005689260053352701
+    weighted_angular_density_deg2: 1298.4972742762045
+    weighted_angular_density_arcmin2: 0.3606936872989457
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/BGS_ANY_SGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.01
+    - 0.5
+  normalize_bins: true
 
-    bins:
-      edges: [0.4, 1.0]
+- role: lens
+  sample: bgs_bright_ngc
+  name: DESI DR1 BGS_BRIGHT NGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: BGS_BRIGHT
+    region: NGC
+    survey_area_deg2: 5299.5428
+    effective_area_deg2: 5108.0437685335755
+    f_sky: 0.12846454265327686
+    f_sky_effective: 0.12382247513456945
+    total_weighted_count: 4288173.492715597
+    total_volume_mpc3_hminus3: 1179646671.8396418
+    mean_comoving_density_h3_mpc3: 0.0036351338032669166
+    weighted_angular_density_deg2: 809.1591396743879
+    weighted_angular_density_arcmin2: 0.22476642768732996
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/BGS_BRIGHT_NGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.01
+    - 0.5
+  normalize_bins: true
 
-    normalize_bins: true
+- role: lens
+  sample: bgs_bright_sgc
+  name: DESI DR1 BGS_BRIGHT SGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: BGS_BRIGHT
+    region: SGC
+    survey_area_deg2: 2173.1756
+    effective_area_deg2: 2071.9122137829345
+    f_sky: 0.05267926311667122
+    f_sky_effective: 0.050224569364995614
+    total_weighted_count: 1688513.3128927946
+    total_volume_mpc3_hminus3: 478485396.3838696
+    mean_comoving_density_h3_mpc3: 0.003528871153965519
+    weighted_angular_density_deg2: 776.9796940904337
+    weighted_angular_density_arcmin2: 0.21582769280289824
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/BGS_BRIGHT_SGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.01
+    - 0.5
+  normalize_bins: true
 
-  # ELGs
-  - role: lens
-    sample: elg
-    name: DESI ELG
-    kind: specz
+- role: lens
+  sample: bgs_bright_21p5_ngc
+  name: DESI DR1 BGS_BRIGHT-21.5 NGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: BGS_BRIGHT-21.5
+    region: NGC
+    survey_area_deg2: 5299.5428
+    effective_area_deg2: 5108.0437685335755
+    f_sky: 0.12846454265327686
+    f_sky_effective: 0.12382247513456945
+    total_weighted_count: 330857.60558086855
+    total_volume_mpc3_hminus3: 642913244.5499144
+    mean_comoving_density_h3_mpc3: 0.0005146224757159774
+    weighted_angular_density_deg2: 62.4313489044505
+    weighted_angular_density_arcmin2: 0.01734204136234736
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/BGS_BRIGHT-21.5_NGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.1
+    - 0.4
+  normalize_bins: true
 
-    sample_properties:
-      number_density:
-        n_gal_comoving_h3_mpc3: 5.0e-4
-      shot_noise:
-        model: poisson
+- role: lens
+  sample: bgs_bright_21p5_sgc
+  name: DESI DR1 BGS_BRIGHT-21.5 SGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: BGS_BRIGHT-21.5
+    region: SGC
+    survey_area_deg2: 2173.1756
+    effective_area_deg2: 2071.9122137829345
+    f_sky: 0.05267926311667122
+    f_sky_effective: 0.050224569364995614
+    total_weighted_count: 138750.11705400827
+    total_volume_mpc3_hminus3: 260776897.0171122
+    mean_comoving_density_h3_mpc3: 0.0005320644529523007
+    weighted_angular_density_deg2: 63.84671218193701
+    weighted_angular_density_arcmin2: 0.017735197828315834
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/BGS_BRIGHT-21.5_SGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.1
+    - 0.4
+  normalize_bins: true
 
-    nz:
-      model: tabulated
-      source:
-        path: desi_elg_nz.txt
-        z_col: 0
-        nz_col: 1
-        skiprows: 1
-      params:
-        normalize: true
+- role: lens
+  sample: elg_ngc
+  name: DESI DR1 ELG_LOPnotqso NGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: ELG_LOPnotqso
+    region: NGC
+    survey_area_deg2: 3887.9288
+    effective_area_deg2: 2865.3575767653106
+    f_sky: 0.09424605367098904
+    f_sky_effective: 0.06945822772433449
+    total_weighted_count: 3290661.4774430967
+    total_volume_mpc3_hminus3: 6924523313.27773
+    mean_comoving_density_h3_mpc3: 0.00047521848487870263
+    weighted_angular_density_deg2: 846.3790482590877
+    weighted_angular_density_arcmin2: 0.2351052911830799
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/ELG_LOPnotqso_NGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.8
+    - 1.6
+  normalize_bins: true
 
-    bins:
-      edges: [0.6, 1.5]
+- role: lens
+  sample: elg_sgc
+  name: DESI DR1 ELG_LOPnotqso SGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: ELG_LOPnotqso
+    region: SGC
+    survey_area_deg2: 2036.108
+    effective_area_deg2: 1269.7678900669487
+    f_sky: 0.04935665073082875
+    f_sky_effective: 0.030780042246902294
+    total_weighted_count: 1452251.7166480934
+    total_volume_mpc3_hminus3: 3068565483.2462187
+    mean_comoving_density_h3_mpc3: 0.0004732673050573991
+    weighted_angular_density_deg2: 713.2488633452123
+    weighted_angular_density_arcmin2: 0.19812468426255897
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/ELG_LOPnotqso_SGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.8
+    - 1.6
+  normalize_bins: true
 
-    normalize_bins: true
+- role: lens
+  sample: lrg_ngc
+  name: DESI DR1 LRG NGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: LRG
+    region: NGC
+    survey_area_deg2: 3755.8352
+    effective_area_deg2: 3464.9234532477117
+    f_sky: 0.0910440144476385
+    f_sky_effective: 0.0839921147065894
+    total_weighted_count: 1874482.6880186906
+    total_volume_mpc3_hminus3: 4758171887.15302
+    mean_comoving_density_h3_mpc3: 0.0003939501834895374
+    weighted_angular_density_deg2: 499.085446565571
+    weighted_angular_density_arcmin2: 0.13863484626821415
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/LRG_NGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.4
+    - 1.1
+  normalize_bins: true
 
+- role: lens
+  sample: lrg_sgc
+  name: DESI DR1 LRG SGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: LRG
+    region: SGC
+    survey_area_deg2: 1983.8884
+    effective_area_deg2: 1770.198402421271
+    f_sky: 0.048090811905725374
+    f_sky_effective: 0.0429108201886038
+    total_weighted_count: 956042.6773259187
+    total_volume_mpc3_hminus3: 2430907460.650882
+    mean_comoving_density_h3_mpc3: 0.0003932863314632042
+    weighted_angular_density_deg2: 481.9034565280581
+    weighted_angular_density_arcmin2: 0.1338620712577939
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/LRG_SGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.4
+    - 1.1
+  normalize_bins: true
 
-  # BGS SGC
-  - role: lens
-    sample: bgs_sgc
-    name: DESI BGS SGC
-    kind: specz
+- role: lens
+  sample: qso_ngc
+  name: DESI DR1 QSO NGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: QSO
+    region: NGC
+    survey_area_deg2: 4644.2888
+    effective_area_deg2: 4540.771132814967
+    f_sky: 0.11258073746318947
+    f_sky_effective: 0.11007139839879708
+    total_weighted_count: 865035.844408794
+    total_volume_mpc3_hminus3: 44045814316.970276
+    mean_comoving_density_h3_mpc3: 1.9639456275769364e-05
+    weighted_angular_density_deg2: 186.25797870468216
+    weighted_angular_density_arcmin2: 0.051738327417967266
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/QSO_NGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.8
+    - 3.5
+  normalize_bins: true
 
-    sample_properties:
-      survey_area_deg2: 2173.1756
-      effective_area_deg2: 2147.7451156526713
-
-      number_density:
-        model: tabulated_comoving
-        z_lower_col: 1
-        z_upper_col: 2
-        n_gal_comoving_h3_mpc3_col: 3
-        volume_col: 5
-        total_count_col: 4
-
-      shot_noise:
-        model: poisson
-
-    nz:
-      model: tabulated
-      source:
-        path: desi_bgs_sgc_nz.txt
-        z_col: 0
-        nz_col: 4
-        skiprows: 1
-      params:
-        normalize: true
-
-    bins:
-      edges: [0.01, 0.5]
-
-    normalize_bins: true
-
-  # LRG SGC
-  - role: lens
-    sample: lrg_sgc
-    name: DESI LRG SGC
-    kind: specz
-
-    sample_properties:
-      survey_area_deg2: 1983.8884
-      effective_area_deg2: 1770.198402421271
-
-      number_density:
-        model: tabulated_comoving
-        z_lower_col: 1
-        z_upper_col: 2
-        n_gal_comoving_h3_mpc3_col: 3
-        volume_col: 5
-        total_count_col: 4
-
-      shot_noise:
-        model: poisson
-
-    nz:
-      model: tabulated
-      source:
-        path: desi_lrg_sgc_nz.txt
-        z_col: 0
-        nz_col: 4
-        skiprows: 1
-      params:
-        normalize: true
-
-    bins:
-      edges: [0.4, 0.75, 1.1]
-
-    normalize_bins: true
+- role: lens
+  sample: qso_sgc
+  name: DESI DR1 QSO SGC
+  kind: specz
+  sample_properties:
+    release: dr1
+    catalogue_version: v1.5
+    tracer: QSO
+    region: SGC
+    survey_area_deg2: 2604.7908
+    effective_area_deg2: 2536.136682788063
+    f_sky: 0.06314191081341265
+    f_sky_effective: 0.06147768804897041
+    total_weighted_count: 488804.2054193895
+    total_volume_mpc3_hminus3: 24600712554.14491
+    mean_comoving_density_h3_mpc3: 1.986951411848565e-05
+    weighted_angular_density_deg2: 187.65583993132554
+    weighted_angular_density_arcmin2: 0.052126622203145984
+    number_density:
+      model: tabulated_comoving
+      z_lower_col: 1
+      z_upper_col: 2
+      n_gal_comoving_h3_mpc3_col: 3
+      volume_col: 5
+      total_count_col: 4
+  nz:
+    model: tabulated
+    source:
+      path: desi/dr1/v1.5/QSO_SGC_nz.txt
+      z_col: 0
+      nz_col: 4
+    params:
+      normalize: true
+  bins:
+    edges:
+    - 0.8
+    - 3.5
+  normalize_bins: true

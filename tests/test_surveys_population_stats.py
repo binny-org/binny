@@ -8,12 +8,19 @@ from binny.surveys import (
 )
 
 
-@pytest.mark.parametrize("sample", ["lrg", "elg"])
-def test_desi_constant_comoving_density(sample: str) -> None:
-    """Tests that DESI constant comoving densities are preserved."""
+@pytest.mark.parametrize("sample", ["lrg_sgc", "elg_sgc"])
+def test_constant_comoving_density(sample: str) -> None:
+    """Tests that explicitly supplied constant comoving densities are preserved."""
     tomo = build_survey_tomography(
         "desi",
         sample=sample,
+        overrides={
+            "sample_properties": {
+                "number_density": {
+                    "n_gal_comoving_h3_mpc3": 5e-4,
+                },
+            },
+        },
         include_tomo_metadata=True,
     )
 
@@ -22,12 +29,19 @@ def test_desi_constant_comoving_density(sample: str) -> None:
     assert stats["comoving_density_per_bin"] == {i: 5e-4 for i in tomo.bins}
 
 
-def test_desi_constant_density_with_overridden_bins() -> None:
+def test_constant_density_with_overridden_bins() -> None:
     """Tests that constant comoving density supports alternative binning."""
     tomo = build_survey_tomography(
         "desi",
-        sample="lrg",
-        overrides={"bins": {"edges": [0.4, 0.6, 0.8, 1.0]}},
+        sample="lrg_sgc",
+        overrides={
+            "bins": {"edges": [0.4, 0.6, 0.8, 1.0]},
+            "sample_properties": {
+                "number_density": {
+                    "n_gal_comoving_h3_mpc3": 5e-4,
+                },
+            },
+        },
         include_tomo_metadata=True,
     )
 
@@ -106,7 +120,7 @@ def test_survey_population_stats_counts() -> None:
 
 def test_survey_population_stats_requires_metadata() -> None:
     """Tests that population statistics require tomography metadata."""
-    tomo = build_survey_tomography("desi", sample="lrg")
+    tomo = build_survey_tomography("desi", sample="lrg_sgc")
 
     with pytest.raises(ValueError):
         survey_population_stats(tomo)
@@ -165,7 +179,7 @@ def test_euclid_density_preserves_absolute_fractions() -> None:
 @pytest.mark.parametrize(
     "sample, expected_count, expected_volume",
     [
-        ("bgs_sgc", 2821862.593123555, 495998173.16500086),
+        ("bgs_any_sgc", 2821862.593123555, 495998173.16500086),
         ("lrg_sgc", 956042.6773259187, 2430907460.650882),
     ],
 )
@@ -237,6 +251,7 @@ def test_desi_tabulated_population_merging() -> None:
     original = build_survey_tomography(
         "desi",
         sample="lrg_sgc",
+        overrides={"bins": {"edges": [0.4, 0.75, 1.1]}},
         include_tomo_metadata=True,
     )
 
