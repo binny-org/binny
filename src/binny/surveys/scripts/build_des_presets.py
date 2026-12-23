@@ -100,7 +100,7 @@ def build_des_presets(data_dir: Path) -> dict:
             bins = {
                 "scheme": "predefined",
                 "source": {
-                    "path": str(path.resolve()),
+                    "path": f"des/{release}/{path.name}",
                     "z_col": "z_mid",
                     "bin_cols": {i: f"bin{i + 1}" for i in range(n_bins)},
                 },
@@ -137,12 +137,33 @@ def build_des_presets(data_dir: Path) -> dict:
                     "definition_status": "unverified",
                 }
 
+            if role == "source" and release in {"y3", "y6"}:
+                properties["parent_distribution"]["bin_conditionalization"] = True
+
             if release == "y6":
+                properties["provenance"].update(
+                    {
+                        "distribution_source": "CosmoSIS standard library",
+                        "distribution_release": (
+                            "https://github.com/cosmosis-developers/"
+                            "cosmosis-standard-library/pull/248"
+                        ),
+                    }
+                )
                 properties["analysis_footprint"] = Y6_FOOTPRINT
                 properties["selection"] = Y6_SELECTION[role]
 
                 if role == "source":
                     properties["catalogue_properties"] = Y6_CATALOGUE
+                    properties["parent_distribution"].update(
+                        {
+                            "population_weight_definition": (
+                                "sum_of_statistical_shear_weight_times_response"
+                            ),
+                            "directly_calibrated_parent_available": False,
+                            "calibration_reference": {"arxiv": "2510.23566"},
+                        }
+                    )
 
                 if role == "lens":
                     properties["fiducial_analysis"] = {

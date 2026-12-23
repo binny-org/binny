@@ -1,59 +1,353 @@
 name: des
-
 survey_meta:
-  footprint:
-    nominal:
-      survey_area: 5000.0
-
-z_grid: {start: 0.0, stop: 2.0, n: 500}
-
+  description: Released DES Y1, Y3 and Y6 calibrated tomographic redshift distributions.
+  collaboration: DES Collaboration
+  redistribution_status: unverified
 tomography:
 
-  # DES redMaGiC lens sample
-  - role: lens
-    year: 'y1'
-
-    kind: photoz
-
-    sample_properties:
-      number_density:
-        n_gal_arcmin2: 0.6
-      shot_noise:
-        model: poisson
-
-    nz:
-      model: smail
-      params: {z0: 0.25, alpha: 2.0, beta: 1.5}
-
-    bins:
-      edges: [0.15, 0.30, 0.45, 0.60, 0.75, 0.90]
-
-    uncertainties:
-      scatter_scale: 0.015
-      mean_offset: 0.0
-
-
-  # DES source sample
-  - role: source
-    year: 'y1'
-
-    kind: photoz
-
-    sample_properties:
-      number_density:
-        n_gal_arcmin2: 8.0
-      # shape_noise:
-      #   sigma_e: TODO
-
-    nz:
-      model: smail
-      params: {z0: 0.35, alpha: 2.0, beta: 1.5}
-
-    bins:
-      edges: [0.20, 0.43, 0.63, 0.90, 1.30]
-
-    uncertainties:
-      scatter_scale: 0.05
-      mean_offset: 0.0
-
+- name: DES Y1 redMaGiC
+  role: lens
+  year: y1
+  kind: predefined
+  sample_properties:
+    release: y1
+    sample: redMaGiC
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released calibrated tomographic distribution
+    provenance:
+      collaboration: DES Collaboration
+      release_url: https://desdr-server.ncsa.illinois.edu/despublic/y1a1_files/
+      redistribution_status: unverified
+      source_file: 2pt_NG_mcal_1110.fits
+      source_sha256: 114035179b5a8e41090751e9a6478536d185128581d37b5a510eff5722f417ca
+      extension: nz_lens
+    released_number_density:
+      per_bin:
+      - 0.01331917675042059
+      - 0.03431510002596478
+      - 0.05050485819282848
+      - 0.0301117200684367
+      - 0.008841864025490344
+      source: FITS NGAL headers
+      definition_status: unverified
+    parent_distribution:
+      definition: NGAL-weighted mixture
+      interpretation: Relative FITS NGAL weights, not verified galaxy counts.
+  bins:
+    scheme: predefined
+    source:
+      path: des/y1/2pt_NG_mcal_1110_nz_lens.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+        4: bin5
+    n_bins: 5
     normalize_bins: true
+    norm_method: trapezoid
+    bin_weights:
+      0: 0.01331917675042059
+      1: 0.03431510002596478
+      2: 0.05050485819282848
+      3: 0.0301117200684367
+      4: 0.008841864025490344
+
+- name: DES Y1 Metacalibration
+  role: source
+  year: y1
+  kind: predefined
+  sample_properties:
+    release: y1
+    sample: Metacalibration
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released calibrated tomographic distribution
+    provenance:
+      collaboration: DES Collaboration
+      release_url: https://desdr-server.ncsa.illinois.edu/despublic/y1a1_files/
+      redistribution_status: unverified
+      source_file: 2pt_NG_mcal_1110.fits
+      source_sha256: 114035179b5a8e41090751e9a6478536d185128581d37b5a510eff5722f417ca
+      extension: nz_source
+    released_number_density:
+      per_bin:
+      - 1.509913785852485
+      - 1.541319917570885
+      - 1.61964610143834
+      - 0.8268988140297545
+      source: FITS NGAL headers
+      definition_status: unverified
+    parent_distribution:
+      definition: NGAL-weighted mixture
+      interpretation: Relative FITS NGAL weights, not verified galaxy counts.
+    released_shape_noise:
+      per_bin:
+      - 0.2576748817738437
+      - 0.2905575595418384
+      - 0.2699379627364838
+      - 0.2892051214952592
+      source: FITS SIG_E headers
+      definition_status: unverified
+  bins:
+    scheme: predefined
+    source:
+      path: des/y1/2pt_NG_mcal_1110_nz_source.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+    n_bins: 4
+    normalize_bins: true
+    norm_method: trapezoid
+    bin_weights:
+      0: 1.509913785852485
+      1: 1.541319917570885
+      2: 1.61964610143834
+      3: 0.8268988140297545
+
+- name: DES Y3 MagLim
+  role: lens
+  year: y3
+  kind: predefined
+  sample_properties:
+    release: y3
+    sample: MagLim
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released calibrated tomographic distribution
+    provenance:
+      collaboration: DES Collaboration
+      release_url: https://desdr-server.ncsa.illinois.edu/despublic/y3a2_files/
+      redistribution_status: unverified
+      source_file: 2pt_NG_final_2ptunblind_02_26_21_wnz_maglim_covupdate.fits
+      source_sha256: 83efa43f6609ff07248b9c4e411b9ab386ec569cba402364fb21edff456e8b76
+      extension: nz_lens
+    released_number_density:
+      per_bin:
+      - 0.1499
+      - 0.1072
+      - 0.1091
+      - 0.1458
+      - 0.1062
+      - 0.1002
+      source: FITS NGAL headers
+      definition_status: unverified
+    parent_distribution:
+      definition: NGAL-weighted mixture
+      interpretation: Relative FITS NGAL weights, not verified galaxy counts.
+  bins:
+    scheme: predefined
+    source:
+      path: des/y3/2pt_NG_final_2ptunblind_02_26_21_wnz_maglim_covupdate_nz_lens.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+        4: bin5
+        5: bin6
+    n_bins: 6
+    normalize_bins: true
+    norm_method: trapezoid
+    bin_weights:
+      0: 0.1499
+      1: 0.1072
+      2: 0.1091
+      3: 0.1458
+      4: 0.1062
+      5: 0.1002
+
+- name: DES Y3 Metacalibration
+  role: source
+  year: y3
+  kind: predefined
+  sample_properties:
+    release: y3
+    sample: Metacalibration
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released calibrated tomographic distribution
+    provenance:
+      collaboration: DES Collaboration
+      release_url: https://desdr-server.ncsa.illinois.edu/despublic/y3a2_files/
+      redistribution_status: unverified
+      source_file: 2pt_NG_final_2ptunblind_02_26_21_wnz_maglim_covupdate.fits
+      source_sha256: 83efa43f6609ff07248b9c4e411b9ab386ec569cba402364fb21edff456e8b76
+      extension: nz_source
+    released_number_density:
+      per_bin:
+      - 1.475584985490327
+      - 1.479383426887689
+      - 1.483671693529899
+      - 1.461247850098986
+      source: FITS NGAL headers
+      definition_status: unverified
+    parent_distribution:
+      definition: NGAL-weighted mixture
+      interpretation: Relative FITS NGAL weights, not verified galaxy counts.
+      bin_conditionalization: true
+    released_shape_noise:
+      per_bin:
+      - 0.2435002682964671
+      - 0.2621945854120855
+      - 0.2588927276307921
+      - 0.3096827008528927
+      source: FITS SIG_E headers
+      definition_status: unverified
+  bins:
+    scheme: predefined
+    source:
+      path: des/y3/2pt_NG_final_2ptunblind_02_26_21_wnz_maglim_covupdate_nz_source.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+    n_bins: 4
+    normalize_bins: true
+    norm_method: trapezoid
+    bin_weights:
+      0: 1.475584985490327
+      1: 1.479383426887689
+      2: 1.483671693529899
+      3: 1.461247850098986
+
+- name: DES Y6 MagLim++
+  role: lens
+  year: y6
+  kind: predefined
+  sample_properties:
+    release: y6
+    sample: MagLim++
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released calibrated tomographic distribution
+    provenance:
+      collaboration: DES Collaboration
+      release_url: https://des.ncsa.illinois.edu/releases/y6a2/Y6key-products
+      redistribution_status: unverified
+      source_file: 3x2pt_2025-07-28-20h_UNBLINDED_wmask_nob2.fits
+      source_sha256: af563b28b5dc8a490e4ee0d9ebdebbe36fef06387f29ae27692205da6f6610e3
+      extension: nz_lens
+      distribution_source: CosmoSIS standard library
+      distribution_release: https://github.com/cosmosis-developers/cosmosis-standard-library/pull/248
+    parent_distribution:
+      definition: sum_of_released_bins
+      population_weights_available: false
+    analysis_footprint: &id001
+      survey_area_deg2: 4031.04
+      definition: joint_cosmology_footprint
+      reference:
+        arxiv: '2509.07943'
+        section: '3.4'
+        table: 2
+    selection:
+      edges:
+      - 0.2
+      - 0.4
+      - 0.55
+      - 0.7
+      - 0.85
+      - 0.95
+      - 1.05
+      coordinate: DNF estimated redshift
+      reference:
+        arxiv: '2509.07964'
+    fiducial_analysis:
+      excluded_bins:
+      - 2
+      bin_numbering: DES one-based
+  bins:
+    scheme: predefined
+    source:
+      path: des/y6/3x2pt_2025-07-28-20h_UNBLINDED_wmask_nob2_nz_lens.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+        4: bin5
+        5: bin6
+    n_bins: 6
+    normalize_bins: true
+    norm_method: trapezoid
+
+- name: DES Y6 Metadetection
+  role: source
+  year: y6
+  kind: predefined
+  sample_properties:
+    release: y6
+    sample: Metadetection
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released calibrated tomographic distribution
+    provenance:
+      collaboration: DES Collaboration
+      release_url: https://des.ncsa.illinois.edu/releases/y6a2/Y6key-products
+      redistribution_status: unverified
+      source_file: 3x2pt_2025-07-28-20h_UNBLINDED_wmask_nob2.fits
+      source_sha256: af563b28b5dc8a490e4ee0d9ebdebbe36fef06387f29ae27692205da6f6610e3
+      extension: nz_source
+      distribution_source: CosmoSIS standard library
+      distribution_release: https://github.com/cosmosis-developers/cosmosis-standard-library/pull/248
+    parent_distribution:
+      definition: sum_of_released_bins
+      population_weights_available: false
+      bin_conditionalization: true
+      population_weight_definition: sum_of_statistical_shear_weight_times_response
+      directly_calibrated_parent_available: false
+      calibration_reference:
+        arxiv: '2510.23566'
+    analysis_footprint: *id001
+    selection:
+      edges:
+      - 0.0
+      - 0.4
+      - 0.68
+      - 0.96
+      - 3.0
+      coordinate: SOM cell redshift mode
+      reference:
+        arxiv: '2510.23566'
+    catalogue_properties:
+      survey_area_deg2: 4422.0
+      total_galaxy_count: 151922791
+      number_density:
+        unit: arcmin^-2
+        definition: effective
+        heymans2012: 8.22
+        chang2013: 7.97
+      shape_noise:
+        convention: per_component
+        heymans2012: 0.289
+        chang2013: 0.27
+      reference:
+        arxiv: '2501.05665'
+        table: 3
+        equations:
+        - 11
+        - 12
+        - 13
+        - 14
+  bins:
+    scheme: predefined
+    source:
+      path: des/y6/3x2pt_2025-07-28-20h_UNBLINDED_wmask_nob2_nz_source.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+    n_bins: 4
+    normalize_bins: true
+    norm_method: trapezoid

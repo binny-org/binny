@@ -1,0 +1,5 @@
+source_file: 3x2pt_2025-07-28-20h_UNBLINDED_wmask_nob2.fits
+source_sha256: af563b28b5dc8a490e4ee0d9ebdebbe36fef06387f29ae27692205da6f6610e3
+extension: nz_source
+n_bins: 4
+n_redshift_samples: 300

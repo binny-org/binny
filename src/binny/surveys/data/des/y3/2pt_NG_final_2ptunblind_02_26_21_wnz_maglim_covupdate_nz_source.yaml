@@ -1,0 +1,15 @@
+source_file: 2pt_NG_final_2ptunblind_02_26_21_wnz_maglim_covupdate.fits
+source_sha256: 83efa43f6609ff07248b9c4e411b9ab386ec569cba402364fb21edff456e8b76
+extension: nz_source
+n_bins: 4
+n_redshift_samples: 300
+number_density_per_bin:
+- 1.475584985490327
+- 1.479383426887689
+- 1.483671693529899
+- 1.461247850098986
+sigma_e_per_bin:
+- 0.2435002682964671
+- 0.2621945854120855
+- 0.2588927276307921
+- 0.3096827008528927
