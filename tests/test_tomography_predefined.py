@@ -721,3 +721,177 @@ def test_predefined_canonical_metadata(synthetic_bins, normalize):
     assert "parent_norm" not in metadata
     assert "bins_norms" not in metadata
     assert "frac_per_bin" not in metadata
+
+
+@pytest.mark.parametrize("normalize", [False, True])
+@pytest.mark.parametrize("method", ["trapezoid", "simpson"])
+def test_predefined_weighted_parent(synthetic_bins, normalize, method):
+    """Tests that weighted parents and population fractions are consistent."""
+    from binny.utils.normalization import integrate_1d
+
+    z, bins = synthetic_bins
+    weights = {0: 2.0, 1: 3.0, 2: 5.0}
+    fractions = {0: 0.2, 1: 0.3, 2: 0.5}
+
+    result = build_predefined_tomography(
+        z,
+        bins,
+        bin_weights=weights,
+        normalize_bins=normalize,
+        norm_method=method,
+        include_metadata=True,
+    )
+
+    norms = {key: integrate_1d(z, curve, method=method) for key, curve in bins.items()}
+
+    expected = sum(fractions[key] * curve / norms[key] for key, curve in bins.items())
+
+    np.testing.assert_allclose(result.nz, expected)
+    assert integrate_1d(z, result.nz, method=method) == pytest.approx(1.0)
+
+    for key, curve in bins.items():
+        expected_bin = curve / norms[key] if normalize else curve
+        np.testing.assert_allclose(result.bins[key], expected_bin)
+
+    metadata = result.metadata
+    assert metadata["inputs"]["parent_source"] == "weighted_bins"
+    assert metadata["inputs"]["bin_weights"] == weights
+    assert metadata["inputs"]["raw_bin_norms"] == pytest.approx(norms)
+    assert metadata["bins"]["frac_per_bin"] == pytest.approx(fractions)
+
+    population = population_stats(result.bins, metadata)
+    assert population["fractions"] == pytest.approx(fractions)
+
+
+def test_predefined_weighted_parent_scale_invariance(synthetic_bins):
+    """Tests that weighted parents are independent of input curve amplitudes."""
+    z, bins = synthetic_bins
+    weights = {0: 2.0, 1: 3.0, 2: 5.0}
+
+    first = build_predefined_tomography(z, bins, bin_weights=weights)
+
+    scaled = {
+        key: curve * factor
+        for (key, curve), factor in zip(bins.items(), [0.01, 100.0, 5.0], strict=True)
+    }
+
+    second = build_predefined_tomography(z, scaled, bin_weights=weights)
+
+    np.testing.assert_allclose(first.nz, second.nz)
+
+
+def test_predefined_weighted_parent_signed_samples():
+    """Tests that signed numerical artifacts are preserved during normalization."""
+    z = np.linspace(0.0, 1.0, 5)
+    bins = {
+        0: np.array([0.0, 1.0, 2.0, -0.001, 0.0]),
+        1: np.ones_like(z),
+    }
+    original = bins[0].copy()
+
+    result = build_predefined_tomography(
+        z,
+        bins,
+        bin_weights={0: 1.0, 1: 2.0},
+        normalize_bins=True,
+    )
+
+    assert result.bins[0][3] < 0.0
+    assert np.trapezoid(result.bins[0], x=z) == pytest.approx(1.0)
+    assert np.trapezoid(result.nz, x=z) == pytest.approx(1.0)
+    np.testing.assert_array_equal(bins[0], original)
+
+
+@pytest.mark.parametrize(
+    "weights",
+    [
+        {},
+        {0: 1.0},
+        {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0},
+        {0: -1.0, 1: 1.0, 2: 1.0},
+        {0: np.nan, 1: 1.0, 2: 1.0},
+        {0: np.inf, 1: 1.0, 2: 1.0},
+        {0: 0.0, 1: 0.0, 2: 0.0},
+        [1.0, 2.0, 3.0],
+    ],
+)
+def test_predefined_invalid_bin_weights(synthetic_bins, weights):
+    """Tests that invalid predefined population weights are rejected."""
+    z, bins = synthetic_bins
+
+    with pytest.raises(ValueError, match="bin_weights"):
+        build_predefined_tomography(z, bins, bin_weights=weights)
+
+
+def test_predefined_weights_conflict_with_parent(synthetic_bins):
+    """Tests that explicit parents and bin weights cannot be combined."""
+    z, bins = synthetic_bins
+
+    with pytest.raises(ValueError, match="mutually exclusive"):
+        build_predefined_tomography(
+            z,
+            bins,
+            nz=np.ones_like(z),
+            bin_weights={0: 1.0, 1: 1.0, 2: 1.0},
+        )
+
+
+def test_predefined_weights_nonconsecutive_indices(synthetic_bins):
+    """Tests that weights support arbitrary bin indices and zero contributions."""
+    z, bins = synthetic_bins
+
+    result = build_predefined_tomography(
+        z,
+        {9: bins[1], 2: bins[0]},
+        bin_weights={2: 1.0, 9: 0.0},
+        include_metadata=True,
+    )
+
+    np.testing.assert_allclose(
+        result.nz,
+        bins[0] / np.trapezoid(bins[0], x=z),
+    )
+
+    assert result.metadata["bins"]["frac_per_bin"] == pytest.approx({2: 1.0, 9: 0.0})
+
+
+def test_predefined_survey_config_bin_weights(tmp_path, synthetic_bins):
+    """Tests that survey specifications propagate predefined population weights."""
+    z, bins = synthetic_bins
+    path = tmp_path / "weighted_bins.txt"
+    _write_named_table(path, z, bins)
+
+    weights = {0: 2.0, 1: 3.0, 2: 5.0}
+
+    cfg = {
+        "name": "weighted_sample",
+        "tomography": [
+            {
+                "role": "source",
+                "kind": "predefined",
+                "bins": {
+                    "scheme": "predefined",
+                    "source": {"path": str(path)},
+                    "normalize_bins": True,
+                    "bin_weights": weights,
+                },
+            }
+        ],
+    }
+
+    result = build_survey_tomography(
+        cfg=cfg,
+        role="source",
+        include_tomo_metadata=True,
+    )
+
+    expected = build_predefined_tomography(
+        z,
+        bins,
+        bin_weights=weights,
+        normalize_bins=True,
+    )
+
+    np.testing.assert_allclose(result.nz, expected.nz)
+    assert result.spec["bins"]["bin_weights"] == weights
+    assert result.metadata["bins"]["frac_per_bin"] == pytest.approx({0: 0.2, 1: 0.3, 2: 0.5})

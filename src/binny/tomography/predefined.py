@@ -118,14 +118,35 @@ def build_predefined_tomography(
     bins: Mapping[int, Any],
     *,
     nz: Any | None = None,
+    bin_weights: Mapping[int, float] | None = None,
     normalize_bins: bool = False,
     norm_method: Literal["trapezoid", "simpson"] = "trapezoid",
     include_metadata: bool = False,
 ) -> Tomography:
     """Build tomography directly from supplied bin distributions.
 
-    The parent n(z) is the sum of the raw bins unless explicitly provided.
-    Optional normalization affects the returned bins, not the parent.
+    By default, the parent n(z) is the sum of the raw bins.
+    An explicit parent can be supplied through ``nz``. Alternatively,
+    ``bin_weights`` constructs a unit-integral weighted mixture of the
+    individually normalized input curves.
+
+    Args:
+        z: Shared redshift grid.
+        bins: Mapping of bin indices to redshift distributions.
+        nz: Explicit parent distribution.
+        bin_weights: Relative population weights keyed by bin index.
+            Must be finite, nonnegative, and have a positive sum.
+            Mutually exclusive with ``nz``.
+        normalize_bins: Whether to normalize the returned bin curves.
+        norm_method: Numerical integration rule.
+        include_metadata: Whether to include tomography metadata.
+
+    Returns:
+        Tomography containing the parent and individual bin distributions.
+
+    Notes:
+        Weights affect the parent and population fractions, not the
+        returned bin curves. Signed input samples are preserved.
     """
     if not isinstance(bins, Mapping) or not bins:
         raise ValueError("bins must be a non-empty mapping.")
@@ -160,7 +181,54 @@ def build_predefined_tomography(
     raw_bins = dict(sorted(raw_bins.items()))
     bin_norms = dict(sorted(bin_norms.items()))
 
-    if nz is None:
+    population_norms = bin_norms
+
+    if bin_weights is not None:
+        if nz is not None:
+            raise ValueError("nz and bin_weights are mutually exclusive.")
+
+        if not isinstance(bin_weights, Mapping):
+            raise ValueError("bin_weights must be a mapping.")
+
+        for key in bin_weights:
+            if isinstance(key, bool) or not isinstance(key, int | np.integer):
+                raise TypeError("bin_weights keys must be integers.")
+
+        if set(bin_weights) != set(raw_bins):
+            raise ValueError("bin_weights must match the predefined bin indices.")
+
+        weights = np.asarray(
+            [bin_weights[index] for index in raw_bins],
+            dtype=np.float64,
+        )
+
+        if weights.ndim != 1:
+            raise ValueError("bin_weights must contain scalar values.")
+
+        if not np.all(np.isfinite(weights)) or np.any(weights < 0.0):
+            raise ValueError("bin_weights must be finite and nonnegative.")
+
+        total = float(weights.sum())
+        if not np.isfinite(total) or total <= 0.0:
+            raise ValueError("bin_weights must have a positive finite sum.")
+
+        fractions = weights / total
+        population_norms = {
+            index: float(fraction) for index, fraction in zip(raw_bins, fractions, strict=True)
+        }
+
+        parent = np.sum(
+            np.stack(
+                [
+                    population_norms[index] * curve / bin_norms[index]
+                    for index, curve in raw_bins.items()
+                ]
+            ),
+            axis=0,
+        )
+        parent_source = "weighted_bins"
+
+    elif nz is None:
         parent = np.sum(np.stack(list(raw_bins.values())), axis=0)
         parent_source = "sum_of_bins"
     else:
@@ -188,9 +256,17 @@ def build_predefined_tomography(
                 "normalize_bins": normalize_bins,
                 "norm_method": norm_method,
                 "parent_source": parent_source,
+                **(
+                    {
+                        "bin_weights": dict(bin_weights),
+                        "raw_bin_norms": bin_norms,
+                    }
+                    if bin_weights is not None
+                    else {}
+                ),
             },
             parent_norm=parent_norm,
-            bins_norms=bin_norms,
+            bins_norms=population_norms,
             include_metadata=True,
             save_metadata_path=None,
         )

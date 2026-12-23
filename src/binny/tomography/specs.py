@@ -77,6 +77,10 @@ def _parse_predefined_bins(bins: Mapping[Any, Any]) -> dict[str, Any]:
     if bins.get("n_bins") is not None:
         out["n_bins"] = _parse_n_bins(bins["n_bins"], predefined=True)
 
+    if bins.get("bin_weights") is not None:
+        weights = _require_mapping(bins["bin_weights"], what="bins.bin_weights")
+        out["bin_weights"] = dict(weights)
+
     return out
 
 

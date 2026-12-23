@@ -63,6 +63,7 @@ def build_tomography_from_spec(
             z_arr,
             predefined_bins,
             nz=nz,
+            bin_weights=spec["bins"].get("bin_weights"),
             normalize_bins=spec["bins"].get("normalize_bins", False),
             norm_method=spec["bins"].get("norm_method", "trapezoid"),
             include_metadata=include_tomo_metadata,
