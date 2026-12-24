@@ -89,7 +89,7 @@ Bright galaxy distributions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The magnitude-dependent BG distributions follow the analytical
-fits reported in Table 2 of Bandi et al.
+fits reported in Table 2 of :cite:t:`bandi2026`.
 
 The distributions are described by the Smail-like form
 
@@ -138,7 +138,7 @@ distributions:
 
 The relative population weights are obtained from proxy galaxy
 counts from the Dark Energy Spectroscopic Instrument (DESI)
-Data Release 1 (DR1), reported in Table 3 of Bandi et al.
+Data Release 1 (DR1), reported in Table 3 of Bandi et al. (2026).
 
 The combined distribution covers the magnitude intervals for
 which analytical fits are available.
@@ -169,7 +169,7 @@ redshift uncertainty,
 
 where the effective scatter is obtained by averaging the
 redshift-equivalent velocity-smearing values reported by
-Bandi et al.
+Bandi et al. (2026).
 
 The original bin-dependent values are retained in the
 configuration metadata. The effective Gaussian model is
@@ -178,7 +178,7 @@ not an independently calibrated conditional photo-z distribution.
 Tomographic sample selection
 ----------------------------
 
-The spectroscopic forecast boundaries follow Verdier et al.
+The spectroscopic forecast boundaries follow :cite:t:`verdier2025`.
 
 .. math::
 
@@ -189,7 +189,7 @@ The spectroscopic forecast boundaries follow Verdier et al.
    z_{\mathrm{LRG}} = \{0.4, 0.6, 0.8, 1.0\}.
 
 The photometric LRG selection follows the six redshift
-intervals considered by Bandi et al.
+intervals considered by Bandi et al. (2026).
 
 .. math::
 
@@ -1285,7 +1285,7 @@ Spectroscopic completeness
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The five-year spectroscopic completeness assumptions
-follow the survey simulations reported by Verdier et al.
+follow the survey simulations reported by Verdier et al. (2025).
 
 .. list-table:: CRS forecast properties.
    :header-rows: 1
@@ -1383,8 +1383,6 @@ impose cosmological analysis cuts or correlation selections.
 References
 ----------
 
-* `Bandi et al. <https://arxiv.org/abs/2510.02449>`_.
-* `Verdier et al. <https://arxiv.org/abs/2508.07311>`_.
 * `4MOST official website <https://www.4most.eu/>`_.
 * `CRS clustering analysis repository
   <https://github.com/BehnoodBandi/crs_clustering>`_.

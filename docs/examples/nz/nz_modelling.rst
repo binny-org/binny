@@ -41,7 +41,7 @@ gives a quick overview of the built-in options available through
 Basic Smail model
 -----------------
 
-We begin with a standard Smail distribution, which is a common choice for
+We begin with a standard Smail distribution :cite:p:`smail1994`, which is a common choice for
 survey-like galaxy redshift distributions. It provides a smooth,
 single-peaked shape and is often used as a simple baseline model in
 forecasting studies.
@@ -261,6 +261,8 @@ shapes, even when they are all normalized on the same redshift grid. In
 this example we compare six built-in models. To keep the figure readable,
 they are grouped into two panels: one showing survey-like shapes and one
 showing simpler toy or mixture-based examples.
+The mathematical forms and parameter conventions are described
+in :doc:`../../theory/nz/parent_nz`.
 
 
 .. plot::

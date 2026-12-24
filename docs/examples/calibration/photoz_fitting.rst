@@ -5,6 +5,8 @@
 |logo| Photometric-redshift error fitting
 =========================================
 
+For the theoretical background, see :doc:`/theory/calibration/photoz_fitting`.
+
 This page shows how to estimate **photometric-redshift uncertainty
 parameters** from a catalogue containing true and observed redshifts
 using :func:`binny.calibration.fit_photoz_errors`.

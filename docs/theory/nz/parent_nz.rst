@@ -28,7 +28,6 @@ distribution from which the tomographic bin curves are derived. The bin
 curves therefore inherit many of their qualitative properties from the
 choice of parent model.
 
-
 What is implemented in Binny
 ----------------------------
 
@@ -62,11 +61,10 @@ well suited to survey-like baseline populations, while others are useful
 as controlled toy models for testing, pedagogy, or stress tests of a
 binning workflow.
 
-
 Survey-like baseline models
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Among the implemented models, the **Smail distribution** [Smail1994]_ is the most
+Among the implemented models, the **Smail distribution** :cite:p:`smail1994` is the most
 natural default for many survey-like applications. It is widely used in
 forecasting because it provides a smooth, unimodal distribution with a
 rising low-redshift part and a decaying high-redshift tail. This makes
@@ -81,6 +79,12 @@ redshift scale :math:`z_0` and two shape parameters, usually written as
 
    n(z) \propto \left(\frac{z}{z_0}\right)^{\alpha}
    \exp\!\left[-\left(\frac{z}{z_0}\right)^{\beta}\right].
+
+Mathematically, this is a `generalized gamma shape <https://en.wikipedia.org/wiki/Generalized_gamma_distribution>`_.
+For an integrable probability density on the full positive redshift domain,
+the parameters must satisfy :math:`z_0>0`, :math:`\alpha>-1` and :math:`\beta>0`.
+The `gamma <https://en.wikipedia.org/wiki/Gamma_distribution>`_ and `Weibull distributions <https://en.wikipedia.org/wiki/Weibull_distribution>`_
+are special cases of this family.
 
 The role of these parameters is intuitive:
 
@@ -128,8 +132,8 @@ survey-like decline, while larger values lead to a steeper cutoff.
 
 The parameter :math:`z_0` sets the characteristic redshift scale at
 which the distribution transitions from the low-redshift power-law rise
-to the high-redshift exponential suppression. The actual peak of the
-distribution occurs at
+to the high-redshift exponential suppression. For positive
+:math:`\alpha` and :math:`\beta`, the peak occurs at
 
 .. math::
 
@@ -142,7 +146,6 @@ the peak location itself.
    :alt: Animated Smail parameter sweep
    :width: 100%
    :align: center
-
 
 In practice these parameters are rarely interpreted as physical
 constants. Instead, they serve as convenient phenomenological controls
@@ -159,7 +162,6 @@ populations can contain asymmetries, shoulders, broader tails, or
 multi-component structure that are not always captured by a single Smail
 profile.
 
-
 Other useful parent models
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -173,44 +175,55 @@ important purposes.
    nonzero redshift, or when one wants a survey-like shape with a
    delayed onset.
 
-**Gaussian**
+`Gaussian <https://en.wikipedia.org/wiki/Normal_distribution>`_
    A simple single-peaked toy model. It is not usually intended as a
    realistic description of a magnitude-limited galaxy sample, but it is
    extremely useful for controlled tests because its width and center are
    easy to interpret.
 
-**Gaussian mixture**
+`Gaussian mixture <https://en.wikipedia.org/wiki/Mixture_distribution>`_
    A flexible extension that allows more than one component. This is
    useful for studying multimodality, secondary structure, or
    population mixtures that a single-peaked model cannot represent.
+   In Binny, the Gaussian mixture weights multiply unnormalized
+   Gaussian components and therefore represent relative amplitudes,
+   not integrated population fractions. Use the population-weighted
+   ``mixture`` model when the weights should represent fractions.
 
 **Gamma**
    A positive-support distribution with a survey-like asymmetry. It can
    resemble a smooth galaxy population while offering a slightly
-   different parameterization from Smail.
+   different parameterization from Smail. It is equivalent to
+   a Smail shape with :math:`\beta=1`, :math:`\alpha=k-1`
+   and :math:`z_0=\theta`, up to an overall amplitude.
 
 **Schechter-like**
    A phenomenological form inspired by shapes that combine a low-redshift
    rise with an exponential suppression. It can be useful when one wants
    a smooth asymmetric profile with behavior different from the standard
-   Smail parameterization.
+   Smail parameterization. The implemented shape is exactly the
+   Smail model with :math:`\beta=1`. Its name reflects the
+   functional form of the Schechter luminosity function
+   :cite:p:`schechter1976`, rather than a direct luminosity-function
+   calculation.
 
-**Lognormal**
+`Lognormal <https://en.wikipedia.org/wiki/Log-normal_distribution>`_
    Useful for positively supported, skewed distributions. It can provide
    broader asymmetric shapes and is sometimes a convenient alternative
    when one wants stronger skewness.
 
-**Skew-normal**
+`Skew-normal <https://en.wikipedia.org/wiki/Skew_normal_distribution>`_
    A generalization of the Gaussian that introduces asymmetry in a more
    direct way. It is useful when a single peak is still appropriate but
    symmetric Gaussian behavior is too restrictive.
 
-**Student-t**
+`Student-t <https://en.wikipedia.org/wiki/Student%27s_t-distribution>`_
    Useful when one wants heavier tails than a Gaussian. This can be
    helpful for stress tests in which broad wings or outlying structure
-   are intentionally emphasized.
+   are intentionally emphasized. Its scale parameter is not
+   generally equal to the standard deviation.
 
-**Top-hat**
+`Top-hat <https://en.wikipedia.org/wiki/Continuous_uniform_distribution>`_
    A compact-support toy model that is nonzero only over a finite
    interval. This is not intended as a realistic survey population, but
    it is very useful for debugging, pedagogy, and clean demonstrations
@@ -222,12 +235,12 @@ Taken together, these models allow Binny to cover three broad use cases:
 - flexible alternatives with skewness or multiple components,
 - and deliberately simple toy models for controlled tests.
 
-
 Population-weighted mixtures
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The ``mixture`` model combines registered redshift distributions
-using relative population weights:
+using relative population weights, following the usual
+probability-mixture construction:
 
 .. math::
 
@@ -237,24 +250,23 @@ using relative population weights:
 Each component is normalized independently. The resulting mixture
 is always normalized to unit integral on the supplied grid.
 
-
 Tabulated distributions
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-The ``tabulated`` model supports linear, cubic and log-cubic
-interpolation. Log-cubic interpolation requires strictly positive
-input values.
+The ``tabulated`` model supports `linear <https://en.wikipedia.org/wiki/Linear_interpolation>`_,
+`cubic spline <https://en.wikipedia.org/wiki/Spline_interpolation>`_ and log-cubic interpolation.
+Log-cubic interpolation requires strictly positive input values.
 
 Outside the native support, the distribution is zero by default.
 Linear extrapolation requires an explicit finite ``z_range`` and
 uses endpoint slopes in the interpolation space.
 
-
 Cosmology-dependent distributions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 A comoving number density is converted to an angular redshift
-distribution through
+distribution through the cosmological comoving volume element
+:cite:p:`hogg1999`,
 
 .. math::
 
@@ -272,7 +284,6 @@ cubic and log-cubic interpolation.
 
 Both models accept a cosmology object, cosmological parameters
 or a custom volume-weight function.
-
 
 Choosing a model in practice
 ----------------------------
@@ -298,7 +309,6 @@ effect of each modeling choice easier to isolate and interpret.
 In other words, the “best” model is not universal: it depends on whether
 one is prioritizing realism, flexibility, or controlled simplicity.
 
-
 Normalization and interpretation
 --------------------------------
 
@@ -323,15 +333,6 @@ effective number density :math:`n_{\rm gal}`.
 This separation is deliberate and useful. It allows Binny to treat the
 redshift structure of the sample independently from the survey surface
 density, which is especially convenient in forecasting workflows.
-
-
-References
-----------
-.. [Smail1994] Smail, I., Ellis, R. S., & Fitchett, M. J. (1994),
-   *Gravitational Lensing of Distant Field Galaxies by Rich Clusters*,
-   MNRAS.
-   https://articles.adsabs.harvard.edu/pdf/1994MNRAS.270..245S
-
 
 Numerical redshift extent
 -------------------------

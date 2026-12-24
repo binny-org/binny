@@ -14,9 +14,8 @@ of the input distribution. It supports arbitrary nonnegative tabulated
 distributions, nonuniform redshift grids, reproducible random sampling,
 and optional observational transformations.
 
-The implementation uses inverse cumulative distribution function (CDF)
-sampling with exact inversion of the piecewise-linear density between
-grid nodes.
+The implementation uses `inverse cumulative distribution function (CDF) sampling <https://en.wikipedia.org/wiki/Inverse_transform_sampling>`_ with exact inversion of the
+piecewise-linear density between grid nodes.
 
 This provides a direct connection between theoretical redshift
 distributions and object-level mock catalogs.

@@ -43,6 +43,8 @@ to different observed bins.
 Core Gaussian assignment
 ------------------------
 
+Gaussian conditional models are commonly used in cosmological
+forecasts :cite:p:`euclid2020_forecasts`.
 The core photo-z model assumes a Gaussian conditional distribution,
 
 .. math::

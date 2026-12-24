@@ -3,8 +3,8 @@ DESI survey
 
 Binny provides spectroscopic redshift distributions from the
 Dark Energy Spectroscopic Instrument (DESI), using the official
-Data Release 1 (DR1) large-scale structure (LSS) catalogues,
-version v1.5.
+Data Release 1 (DR1) :cite:p:`desi_dr1` large-scale structure
+(LSS) catalogues :cite:p:`ross2025`, version v1.5.
 
 The distributions cover six tracer selections in both the North
 Galactic Cap (NGC) and South Galactic Cap (SGC).
@@ -322,7 +322,7 @@ Here we use the DESI DR1 LRG sample in the SGC.
 
 Comoving distances are calculated using the fiducial flat
 :math:`\Lambda\mathrm{CDM}` cosmology provided by the Python
-Core Cosmology Library (PyCCL).
+Core Cosmology Library (PyCCL) :cite:p:`chisari2019`.
 
 Equal-width binning depends on the chosen coordinate.
 Equipopulated binning preserves galaxy population fractions

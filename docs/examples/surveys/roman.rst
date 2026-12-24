@@ -2,11 +2,18 @@ Roman survey
 ============
 
 Binny provides analytical Roman forecast configurations based on
-the Wenzl22 High Latitude Survey (HLS) and wide survey scenarios.
+the High Latitude Survey (HLS) and wide survey scenarios
+of :cite:t:`wenzl2022`.
 
 These configurations describe photometric lens and source
 populations for forecasting rather than calibrated observational
 redshift distributions.
+
+The source ellipticity dispersion follows the two-component
+convention of the original forecast configuration, with
+:math:`\sigma_e = 0.37`. This differs from the per-component
+convention used in some newer Roman forecasts
+:cite:p:`eifler2024`, with :math:`\sigma_e = 0.26`.
 
 Available presets
 -----------------

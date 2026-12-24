@@ -37,8 +37,9 @@ dev = [
 ]
 docs = [
   "cmasher",
-  "sphinx[doctest]<9",
+  "sphinx<9",
   "sphinx-copybutton",
+  "sphinxcontrib-bibtex",
   "sphinx-design",
   "sphinx-multiversion",
   "sphinxawesome-theme",

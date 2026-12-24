@@ -5,6 +5,8 @@
 |logo| Spectroscopic bins
 =========================
 
+For the theoretical background, see :doc:`/theory/binning/uncertainties/specz`.
+
 This page shows simple, executable examples of how to build
 **spectroscopic tomographic redshift bins** from a parent distribution
 using :class:`binny.tomography.Tomography`.

@@ -760,5 +760,5 @@ Notes
   separate built-in photo-z prescription.
 - The catalog helper does not currently generate outlier flags or
   tomographic bin assignments automatically.
-- For mathematical details of the inverse-CDF algorithm, see the
-  corresponding theory page on mock redshift catalog sampling.
+- For mathematical details of the inverse-CDF algorithm, see
+  :doc:`../../theory/nz/nz_sampling`.

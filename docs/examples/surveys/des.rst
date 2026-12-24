@@ -366,7 +366,7 @@ calibrated tomographic distributions need not reproduce the
 distribution obtained by directly calibrating the entire
 non-tomographic sample.
 
-See `Yin et al. <https://arxiv.org/abs/2510.23566>`_
+See :cite:t:`yin2026`
 for the Y6 source redshift calibration.
 
 Neither the directly calibrated Y6 source parent distribution
@@ -898,7 +898,7 @@ Effective number density and ellipticity dispersion depend
 on the adopted convention.
 
 The Y6 source catalogue properties follow
-`Yamamoto et al. <https://arxiv.org/abs/2501.05665>`_,
+:cite:t:`yamamoto2025`,
 Table 3 and equations (11)--(14).
 
 .. list-table:: Effective source catalogue properties
@@ -910,11 +910,11 @@ Table 3 and equations (11)--(14).
      - Effective density (arcmin\ :sup:`-2`)
      - Per-component ellipticity dispersion
    * - Y3
-     - Chang et al. (2013)
+     - :cite:t:`chang2013`
      - 5.32
      - 0.255
    * - Y3
-     - Heymans et al. (2012)
+     - :cite:t:`heymans2012`
      - 5.59
      - 0.261
    * - Y6
@@ -926,7 +926,7 @@ Table 3 and equations (11)--(14).
      - 8.22
      - 0.289
 
-The effective number density in the Heymans et al. convention
+The effective number density in the Heymans et al. (2012) convention
 is calculated from galaxy weights:
 
 .. math::
@@ -955,7 +955,7 @@ Survey footprint
 The Y6 source shape catalogue covers 4422 square degrees.
 The joint cosmology footprint covers 4031.04 square degrees,
 as reported in
-`Rodriguez-Monroy and Weaverdyck et al. <https://arxiv.org/abs/2509.07943>`_,
+:cite:t:`rodriguezmonroy2026`,
 Section 3.4 and Table 2.
 
 These areas describe different selections and must not
@@ -986,36 +986,40 @@ configuration alongside the corresponding quantities.
 DES Year 1
 ~~~~~~~~~~
 
-* `Elvin-Poole et al. (2018) <https://arxiv.org/abs/1708.01536>`_:
+* :cite:t:`elvinpoole2018`:
   redMaGiC sample selection, survey footprint, tomographic
   boundaries and galaxy population statistics.
-* `Troxel et al. (2018) <https://arxiv.org/abs/1708.01538>`_:
+* :cite:t:`troxel2018`:
   source sample selection, effective number density and
   per-component shape noise.
 
 DES Year 3
 ~~~~~~~~~~
 
-* `Porredon et al. (2022) <https://arxiv.org/abs/2105.13546>`_:
+* :cite:t:`amon2022`:
+  tomographic source population statistics and shape noise.
+* :cite:t:`porredon2022`:
   MagLim cosmology analysis, survey footprint and galaxy
   sample properties.
-* `Giannini et al. (2024) <https://doi.org/10.1093/mnras/stad2945>`_:
+* :cite:t:`giannini2023`:
   MagLim tomographic selection and per-bin population statistics.
 
 DES Year 6
 ~~~~~~~~~~
 
-* `Giannini et al. <https://arxiv.org/abs/2509.07964>`_:
+* :cite:t:`giannini2026_ggl`:
+  shear-response-weighted source population statistics.
+* :cite:t:`giannini2026_redshifts`:
   MagLim++ lens sample selection and redshift calibration.
-* `Weaverdyck and Rodríguez-Monroy et al. <https://arxiv.org/abs/2601.14484>`_:
+* :cite:t:`weaverdyck2026`:
   lens galaxy population statistics used for the count-weighted
   parent reconstruction.
-* `Rodríguez-Monroy and Weaverdyck et al. <https://arxiv.org/abs/2509.07943>`_:
+* Rodríguez-Monroy et al. (2026):
   joint cosmology analysis footprint.
-* `Yamamoto et al. <https://arxiv.org/abs/2501.05665>`_:
+* Yamamoto et al. (2025):
   source shape catalogue properties, effective number density
   and shape noise conventions, including the comparison with Y3.
-* `Yin et al. <https://arxiv.org/abs/2510.23566>`_:
+* Yin et al. (2026):
   source sample selection, population statistics, redshift
   calibration and shear-response weighting.
 
@@ -1063,8 +1067,8 @@ where the effective number density is expressed in galaxies per
 steradian.
 
 The effective number density and ellipticity dispersion must be taken
-from compatible statistical conventions. In particular, the Heymans
-et al. (2012) and Chang et al. (2013) definitions should not be mixed.
+from compatible statistical conventions. In particular, the definitions
+of Heymans et al. (2012) and Chang et al. (2013) should not be mixed.
 
 The published total effective number density is not necessarily the
 sum of the tomographic effective number densities. Similarly, the
@@ -1086,7 +1090,8 @@ Data provenance and licensing
 
 The DES distributions originate from the public Y1, Y3 and Y6
 cosmology data products of the Dark Energy Survey Collaboration.
-The Y6 product is obtained through the CosmoSIS Standard Library.
+The Y6 product is obtained through the CosmoSIS Standard Library
+:cite:p:`zuntz2015`.
 Explicit redistribution permission has not been independently
 verified.
 

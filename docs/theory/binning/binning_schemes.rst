@@ -620,7 +620,7 @@ Chebyshev binning
 ~~~~~~~~~~~~~~~~~
 
 Chebyshev binning constructs boundaries using mapped
-Chebyshev--Lobatto nodes.
+`Chebyshev--Lobatto nodes <https://en.wikipedia.org/wiki/Chebyshev_nodes>`_.
 
 The boundaries are given by
 
@@ -741,9 +741,7 @@ Comoving-distance binning
 Tomographic bins can be constructed using comoving radial distance
 rather than redshift.
 
-This approach is discussed by Moskowitz et al. (2023),
-`Improved Tomographic Binning of 3x2pt Lens Samples
-<https://arxiv.org/abs/2212.06754>`_, who compare equal-width
+This approach is discussed by :cite:t:`moskowitz2023`, who compare equal-width
 redshift bins, equal-width comoving-distance bins, and
 equipopulated bins.
 
@@ -753,7 +751,7 @@ binning prescriptions, although further optimization of the
 bin boundaries can improve the constraints.
 
 For a specified cosmological model, the comoving radial distance
-is
+:cite:p:`hogg1999` is
 
 .. math::
 

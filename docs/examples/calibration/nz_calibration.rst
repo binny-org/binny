@@ -5,6 +5,8 @@
 |logo| Parent n(z) from mocks
 =============================
 
+For the theoretical background, see :doc:`/theory/calibration/nz_from_mocks`.
+
 In realistic forecasting or survey-design workflows, the parameters of analytic
 redshift distributions are not chosen arbitrarily. Instead, they are
 usually inferred from simulations or mock catalogs that reflect the

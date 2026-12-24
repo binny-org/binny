@@ -28,31 +28,31 @@ Normalization and custom tomographic binning are performed by Binny.
      - DIR
      - 4
      - 360.3
-     - `Hildebrandt et al. <https://arxiv.org/abs/1606.05338>`__
+     - :cite:t:`hildebrandt2017`
    * - KiDS+VIKING-450
      - ``kv450``
      - DIR
      - 5
      - 341.3
-     - `Hildebrandt et al. <https://arxiv.org/abs/1812.06076>`__
+     - :cite:t:`hildebrandt2020`
    * - KiDS-1000
      - ``1000``
      - SOM
      - 5
      - 777.4
-     - `Hildebrandt et al. <https://arxiv.org/abs/2007.15635>`__
+     - :cite:t:`hildebrandt2021`
    * - KiDS-1000 vdB22
      - ``1000_vdb22``
      - SOM
      - 5
      - —
-     - `van den Busch et al. <https://arxiv.org/abs/2204.02396>`_
+     - :cite:t:`vandenbusch2022`
    * - KiDS-Legacy
      - ``legacy``
      - SOM
      - 6
      - 967.4
-     - `KiDS-Legacy <https://arxiv.org/abs/2503.19441>`_
+     - KiDS-Legacy :cite:p:`wright2025_cosmology`
 
 These presets describe the source samples of the released cosmic
 shear analyses.
@@ -100,7 +100,8 @@ Redshift calibration
 The Kilo-Degree Survey (KiDS) combines optical photometry with
 near-infrared observations from the VISTA Kilo-Degree Infrared
 Galaxy Survey (VIKING), where VISTA stands for Visible and
-Infrared Survey Telescope for Astronomy.
+Infrared Survey Telescope for Astronomy. The original survey
+archive products are documented in :cite:p:`eso_kids,eso_viking`.
 
 The released redshift distributions included in Binny use
 two principal calibration approaches.
@@ -124,17 +125,14 @@ two principal calibration approaches.
        unsupervised learning. Reference redshifts are used
        to calibrate the corresponding galaxy populations.
 
-The DIR methodology is described in
-`Hildebrandt et al. <https://arxiv.org/abs/1606.05338>`__.
+The DIR methodology is described in Hildebrandt et al. (2017).
 
 The SOM calibration methodology is described in
-`Wright et al. <https://arxiv.org/abs/1909.09632>`_
-and its application to KiDS-1000 in
-`Hildebrandt et al. <https://arxiv.org/abs/2007.15635>`__.
+:cite:t:`wright2020`
+and its application to KiDS-1000 in Hildebrandt et al. (2021).
 
 The ``1000_vdb22`` preset represents the enhanced KiDS-1000
-redshift calibration of
-`van den Busch et al. (2022) <https://arxiv.org/abs/2204.02396>`_,
+redshift calibration of van den Busch et al. (2022),
 which extends the reference sample and improves its coverage
 of the source photometric population.
 
@@ -1164,20 +1162,16 @@ describe compatible statistical conventions and galaxy samples.
 
 The original FITS ``NGAL`` and ``SIG_E`` quantities are retained at
 their released precision. Their interpretation should follow the
-corresponding data product conventions.
+corresponding data product conventions. The KiDS-1000 and
+KiDS-Legacy metadata use the effective number density convention
+of :cite:t:`joachimi2021` (equation C.12), with the KiDS-Legacy
+ellipticity dispersion following equation C.9.
 
 References
 ----------
 
 
-* `KiDS-450 <https://arxiv.org/abs/1606.05338>`_.
-* `KiDS+VIKING-450 <https://arxiv.org/abs/1812.06076>`_.
-* `KiDS-1000 <https://arxiv.org/abs/2007.15635>`_.
-* `KiDS-1000 vdB22 <https://arxiv.org/abs/2204.02396>`_.
-* `KiDS-Legacy redshift calibration
-  <https://arxiv.org/abs/2503.19440>`_.
-* `KiDS-Legacy cosmic shear
-  <https://arxiv.org/abs/2503.19441>`_.
+* KiDS-Legacy redshift calibration :cite:p:`wright2025_redshifts`.
 * `Official KiDS science data releases
   <https://kids.strw.leidenuniv.nl/sciencedata.php>`_.
 

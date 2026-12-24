@@ -563,7 +563,7 @@ def skew_normal_distribution(
 
         n(z) = exp[-0.5 * ((z - xi) / omega)^2] * Phi(alpha * (z - xi) / omega)
 
-    where ``Phi`` is the standard normal CDF approximated via ``tanh``.
+    where ``Phi`` is the standard normal CDF evaluated using ``erf``.
     Parameters are ``xi`` (location), ``omega > 0`` (scale), and ``alpha``
     (shape/skewness).
 

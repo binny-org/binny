@@ -79,8 +79,62 @@ extensions = [
     "sphinx_design",
     "sphinx_multiversion",
     "sphinx_copybutton",
+    "sphinxcontrib.bibtex",
     "matplotlib.sphinxext.plot_directive",
 ]
+
+# Bibliography settings.
+bibtex_bibfiles = ["references.bib"]
+from pybtex.plugin import register_plugin
+from pybtex.style.formatting.plain import Style
+from pybtex.style.template import join, node, sentence
+
+
+@node
+def abbreviated_names(children, context, role):
+    """Format abbreviated author lists using et al."""
+    authors = context["entry"].persons[role]
+    style = context["style"]
+
+    return join(sep="")[
+        style.format_name(authors[0], style.abbreviate_names),
+        " et al.",
+    ].format_data(context)
+
+
+class BinnyBibliographyStyle(Style):
+    """Bibliography style with concise author lists."""
+
+    def format_names(self, role, as_sentence=True):
+        from pybtex.style.template import names
+
+        @node
+        def formatted_names(children, context):
+            authors = context["entry"].persons[role]
+
+            if len(authors) > 2 or (
+                len(authors) == 2
+                and str(authors[-1]) == "others"
+            ):
+                return abbreviated_names(role).format_data(context)
+
+            return names(
+                role, sep=", ", sep2=" and ", last_sep=", and "
+            ).format_data(context)
+
+        result = formatted_names()
+
+        return sentence[result] if as_sentence else result
+
+
+register_plugin(
+    "pybtex.style.formatting",
+    "binny",
+    BinnyBibliographyStyle,
+)
+
+bibtex_default_style = "binny"
+bibtex_reference_style = "author_year"
 
 # Plot output settings.
 plot_formats = [("png", 300)]
