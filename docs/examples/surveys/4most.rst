@@ -82,122 +82,33 @@ independently by default.
 The cosmology-dependent LRG distributions require the Python
 Core Cosmology Library (PyCCL).
 
-Redshift calibration
---------------------
+Redshift models and forecast assumptions
+----------------------------------------
 
-Bright galaxy distributions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The BG magnitude-dependent Smail distributions use the published
+fits from Table 2 of :cite:t:`bandi2026`.
+Binny constructs the combined BG parent using relative DESI DR1
+proxy counts from Table 3, covering the five fitted magnitude intervals.
 
-The magnitude-dependent BG distributions follow the analytical
-fits reported in Table 2 of :cite:t:`bandi2026`.
+For LRGs, Binny adopts a volume-limited parent over
+``0.4 <= z <= 1.0``. This is an approximation rather than a
+published redshift-distribution fit.
 
-The distributions are described by the Smail-like form
+The photometric LRG configuration uses an effective Gaussian scatter
+derived by averaging the published redshift-equivalent velocity-smearing
+values. The original bin-dependent values are retained in the metadata.
+This is not an independently calibrated conditional photo-z model.
 
-.. math::
+Spectroscopic forecast boundaries follow :cite:t:`verdier2025`:
 
-   n(z) \propto
-   z^\alpha \exp\left[-\left(\frac{z}{z_0}\right)^\beta\right].
+* BG: ``[0.1, 0.2, 0.3, 0.4]``.
+* LRG: ``[0.4, 0.6, 0.8, 1.0]``.
 
-.. list-table:: Magnitude-dependent BG redshift distributions.
-   :header-rows: 1
-   :class: binny-table compact-table
+The photometric LRG configuration uses six estimated-redshift bins
+between 0.4 and 1.0, following Bandi et al. (2026).
 
-   * - Magnitude interval
-     - Alpha
-     - Beta
-     - z0
-   * - 16.25–17.25
-     - 13.511
-     - 1.633
-     - 0.045
-   * - 17.25–17.75
-     - 12.893
-     - 1.269
-     - 0.030
-   * - 17.75–18.25
-     - 11.976
-     - 1.126
-     - 0.025
-   * - 18.25–18.75
-     - 11.269
-     - 1.041
-     - 0.024
-   * - 18.75–19.25
-     - 8.367
-     - 1.259
-     - 0.061
-
-The combined BG distribution is constructed as a
-population-weighted mixture of the normalized magnitude-dependent
-distributions:
-
-.. math::
-
-   n(z) =
-   \frac{\sum_i N_i n_i(z)}{\sum_i N_i}.
-
-The relative population weights are obtained from proxy galaxy
-counts from the Dark Energy Spectroscopic Instrument (DESI)
-Data Release 1 (DR1), reported in Table 3 of Bandi et al. (2026).
-
-The combined distribution covers the magnitude intervals for
-which analytical fits are available.
-
-Luminous red galaxy distributions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The LRG parent distribution is approximated by a population
-with constant comoving number density over the adopted
-redshift interval:
-
-.. math::
-
-   n(z) \propto
-   \frac{\mathrm{d}V_{\mathrm{c}}}
-        {\mathrm{d}z\,\mathrm{d}\Omega},
-   \qquad 0.4 \leq z \leq 1.0.
-
-This is an analytical approximation adopted by Binny, rather
-than a published fit to the true-redshift distribution.
-
-The photometric configuration uses an effective Gaussian
-redshift uncertainty,
-
-.. math::
-
-   \sigma_z(z) = \sigma_0(1+z),
-
-where the effective scatter is obtained by averaging the
-redshift-equivalent velocity-smearing values reported by
-Bandi et al. (2026).
-
-The original bin-dependent values are retained in the
-configuration metadata. The effective Gaussian model is
-not an independently calibrated conditional photo-z distribution.
-
-Tomographic sample selection
-----------------------------
-
-The spectroscopic forecast boundaries follow :cite:t:`verdier2025`.
-
-.. math::
-
-   z_{\mathrm{BG}} = \{0.1, 0.2, 0.3, 0.4\},
-
-.. math::
-
-   z_{\mathrm{LRG}} = \{0.4, 0.6, 0.8, 1.0\}.
-
-The photometric LRG selection follows the six redshift
-intervals considered by Bandi et al. (2026).
-
-.. math::
-
-   z_{\mathrm{phot}} =
-   \{0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0\}.
-
-The photometric boundaries describe selection in estimated
-redshift rather than sharp boundaries in true redshift.
+See :doc:`/theory/nz/parent_nz` and
+:doc:`/theory/binning/uncertainties/photoz` for the underlying models.
 
 .. dropdown:: Show 4MOST YAML preset
    :icon: code
@@ -223,147 +134,17 @@ The following figure compares the BG spectroscopic forecast,
 the LRG spectroscopic forecast and the LRG photometric
 configuration.
 
-.. plot::
+.. plot:: scripts/survey_examples/4most/tomographic_distributions.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-
-   from binny.surveys import build_survey_tomography
-   from binny.style import get_colors
-
-   samples = [
-       ("forecast", "crs_bg", "BG spectroscopy", (0.05, 0.45)),
-       ("forecast", "crs_lrg", "LRG spectroscopy", (0.35, 1.05)),
-       ("photometric", "crs_lrg", "LRG photometry", (0.35, 1.05)),
-   ]
-
-   fig, axes = plt.subplots(1, len(samples), figsize=(14, 4))
-
-   for ax, (scenario, sample, title, limits) in zip(
-       axes, samples, strict=True
-   ):
-       result = build_survey_tomography(
-           "4most",
-           role="lens",
-           scenario=scenario,
-           sample=sample,
-       )
-
-       colors = get_colors(result.n_bins)
-
-       for (i, curve), color in zip(
-           result.bins.items(), colors, strict=True
-       ):
-           ax.fill_between(
-               result.z,
-               0.0,
-               curve,
-               color=color,
-               alpha=0.65,
-               linewidth=0.0,
-               label=f"Bin {i + 1}",
-               zorder=10,
-           )
-
-           ax.plot(
-               result.z,
-               curve,
-               color="k",
-               linewidth=1.8,
-               zorder=20,
-           )
-
-       ax.axhline(0.0, color="k", linewidth=2.0)
-       ax.set_xlim(*limits)
-       ax.set_ylim(bottom=0.0)
-       ax.set_xlabel(r"$z$")
-       ax.set_ylabel(r"$n_i(z)$")
-       ax.set_title(title)
-
-       legend = ax.legend(
-           loc="upper right",
-           frameon=True,
-           framealpha=1.0,
-           facecolor="white",
-           fontsize=9,
-       )
-       legend.set_zorder(10000)
-
-   fig.tight_layout()
-   plt.show()
 
 .. dropdown:: Show tomography code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/4most/tomographic_distributions.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-
-      from binny.surveys import build_survey_tomography
-      from binny.style import get_colors
-
-      samples = [
-          ("forecast", "crs_bg", "BG spectroscopy", (0.05, 0.45)),
-          ("forecast", "crs_lrg", "LRG spectroscopy", (0.35, 1.05)),
-          ("photometric", "crs_lrg", "LRG photometry", (0.35, 1.05)),
-      ]
-
-      fig, axes = plt.subplots(1, len(samples), figsize=(14, 4))
-
-      for ax, (scenario, sample, title, limits) in zip(
-          axes, samples, strict=True
-      ):
-          result = build_survey_tomography(
-              "4most",
-              role="lens",
-              scenario=scenario,
-              sample=sample,
-          )
-
-          colors = get_colors(result.n_bins)
-
-          for (i, curve), color in zip(
-              result.bins.items(), colors, strict=True
-          ):
-              ax.fill_between(
-                  result.z,
-                  0.0,
-                  curve,
-                  color=color,
-                  alpha=0.65,
-                  linewidth=0.0,
-                  label=f"Bin {i + 1}",
-                  zorder=10,
-              )
-
-              ax.plot(
-                  result.z,
-                  curve,
-                  color="k",
-                  linewidth=1.8,
-                  zorder=20,
-              )
-
-          ax.axhline(0.0, color="k", linewidth=2.0)
-          ax.set_xlim(*limits)
-          ax.set_ylim(bottom=0.0)
-          ax.set_xlabel(r"$z$")
-          ax.set_ylabel(r"$n_i(z)$")
-          ax.set_title(title)
-
-          legend = ax.legend(
-              loc="upper right",
-              frameon=True,
-              framealpha=1.0,
-              facecolor="white",
-              fontsize=9,
-          )
-          legend.set_zorder(10000)
-
-      fig.tight_layout()
-      plt.show()
 
 Parent redshift distributions
 -----------------------------
@@ -378,284 +159,57 @@ as a dashed black curve.
 
 All curves are normalized to unit integral.
 
-.. plot::
+.. plot:: scripts/survey_examples/4most/magnitude_distributions.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-
-   from binny.surveys import (
-       build_survey_tomography,
-       load_survey_config,
-   )
-   from binny.style import get_colors
-
-   entries = load_survey_config("4most")["tomography"]
-
-   samples = [
-       entry for entry in entries
-       if entry["scenario"] == "target"
-       and entry["sample"].startswith("crs_bg_r")
-   ]
-
-   fig, ax = plt.subplots(figsize=(9, 5))
-
-   colors = get_colors(len(samples))
-
-   for entry, color in zip(samples, colors, strict=True):
-       result = build_survey_tomography(
-           "4most",
-           role="lens",
-           scenario="target",
-           sample=entry["sample"],
-       )
-
-       selection = entry["sample_properties"]["selection"]
-       lower, upper = selection["magnitude_range"]
-
-       ax.plot(
-           result.z,
-           result.nz,
-           color=color,
-           linewidth=2.0,
-           label=rf"${lower:g} < r < {upper:g}$",
-       )
-
-   parent = build_survey_tomography(
-       "4most",
-       role="lens",
-       scenario="target",
-       sample="crs_bg",
-   )
-
-   ax.plot(
-       parent.z,
-       parent.nz,
-       color="k",
-       linestyle="--",
-       linewidth=1.8,
-       label="Combined BG",
-       zorder=30,
-   )
-
-   ax.axhline(0.0, color="k", linewidth=2.0)
-   ax.set_xlim(0.0, 0.65)
-   ax.set_ylim(bottom=0.0)
-   ax.set_xlabel(r"$z$")
-   ax.set_ylabel(r"$n(z)$")
-
-   legend = ax.legend(
-       loc="upper right",
-       frameon=True,
-       framealpha=1.0,
-       facecolor="white",
-   )
-   legend.set_zorder(10000)
-
-   fig.tight_layout()
-   plt.show()
 
 .. dropdown:: Show magnitude-dependent distribution code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/4most/magnitude_distributions.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-
-      from binny.surveys import (
-          build_survey_tomography,
-          load_survey_config,
-      )
-      from binny.style import get_colors
-
-      entries = load_survey_config("4most")["tomography"]
-
-      samples = [
-          entry for entry in entries
-          if entry["scenario"] == "target"
-          and entry["sample"].startswith("crs_bg_r")
-      ]
-
-      fig, ax = plt.subplots(figsize=(9, 5))
-
-      colors = get_colors(len(samples))
-
-      for entry, color in zip(samples, colors, strict=True):
-          result = build_survey_tomography(
-              "4most",
-              role="lens",
-              scenario="target",
-              sample=entry["sample"],
-          )
-
-          selection = entry["sample_properties"]["selection"]
-          lower, upper = selection["magnitude_range"]
-
-          ax.plot(
-              result.z,
-              result.nz,
-              color=color,
-              linewidth=2.0,
-              label=rf"${lower:g} < r < {upper:g}$",
-          )
-
-      parent = build_survey_tomography(
-          "4most",
-          role="lens",
-          scenario="target",
-          sample="crs_bg",
-      )
-
-      ax.plot(
-          parent.z,
-          parent.nz,
-          color="k",
-          linestyle="--",
-          linewidth=1.8,
-          label="Combined BG",
-          zorder=30,
-      )
-
-      ax.axhline(0.0, color="k", linewidth=2.0)
-      ax.set_xlim(0.0, 0.65)
-      ax.set_ylim(bottom=0.0)
-      ax.set_xlabel(r"$z$")
-      ax.set_ylabel(r"$n(z)$")
-
-      legend = ax.legend(
-          loc="upper right",
-          frameon=True,
-          framealpha=1.0,
-          facecolor="white",
-      )
-      legend.set_zorder(10000)
-
-      fig.tight_layout()
-      plt.show()
 
 Combined BG and LRG populations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The two analytical parent distributions are compared below.
 
-.. plot::
+.. plot:: scripts/survey_examples/4most/parent_distributions.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-
-   from binny.surveys import build_survey_tomography
-   from binny.style import get_colors
-
-   samples = {
-       "crs_bg": "Bright galaxies",
-       "crs_lrg": "Luminous red galaxies",
-   }
-
-   fig, ax = plt.subplots(figsize=(9, 5))
-
-   colors = get_colors(len(samples))
-
-   for (sample, label), color in zip(
-       samples.items(), colors, strict=True
-   ):
-       result = build_survey_tomography(
-           "4most",
-           role="lens",
-           scenario="target",
-           sample=sample,
-       )
-
-       ax.plot(
-           result.z,
-           result.nz,
-           color=color,
-           linewidth=2.0,
-           label=label,
-       )
-
-   ax.axhline(0.0, color="k", linewidth=2.0)
-   ax.set_xlim(0.0, 1.1)
-   ax.set_ylim(bottom=0.0)
-   ax.set_xlabel(r"$z$")
-   ax.set_ylabel(r"$n(z)$")
-
-   legend = ax.legend(
-       loc="upper right",
-       frameon=True,
-       framealpha=1.0,
-       facecolor="white",
-   )
-   legend.set_zorder(10000)
-
-   fig.tight_layout()
-   plt.show()
 
 .. dropdown:: Show parent distribution code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/4most/parent_distributions.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-
-      from binny.surveys import build_survey_tomography
-      from binny.style import get_colors
-
-      samples = {
-          "crs_bg": "Bright galaxies",
-          "crs_lrg": "Luminous red galaxies",
-      }
-
-      fig, ax = plt.subplots(figsize=(9, 5))
-
-      colors = get_colors(len(samples))
-
-      for (sample, label), color in zip(
-          samples.items(), colors, strict=True
-      ):
-          result = build_survey_tomography(
-              "4most",
-              role="lens",
-              scenario="target",
-              sample=sample,
-          )
-
-          ax.plot(
-              result.z,
-              result.nz,
-              color=color,
-              linewidth=2.0,
-              label=label,
-          )
-
-      ax.axhline(0.0, color="k", linewidth=2.0)
-      ax.set_xlim(0.0, 1.1)
-      ax.set_ylim(bottom=0.0)
-      ax.set_xlabel(r"$z$")
-      ax.set_ylabel(r"$n(z)$")
-
-      legend = ax.legend(
-          loc="upper right",
-          frameon=True,
-          framealpha=1.0,
-          facecolor="white",
-      )
-      legend.set_zorder(10000)
-
-      fig.tight_layout()
-      plt.show()
 
 Custom tomographic binning
 --------------------------
 
-The analytical parent distributions can be divided into
-alternative tomographic configurations.
+Use ``overrides`` to construct alternative tomographic selections.
 
-The following examples use deterministic selections in
-true redshift, without spectroscopic incompleteness or
-photometric redshift uncertainties.
+.. code-block:: python
+
+   custom = build_survey_tomography(
+       "4most",
+       role="lens",
+       scenario="target",
+       sample="crs_lrg",
+       overrides={
+           "kind": "deterministic",
+           "bins": {
+               "scheme": "equipopulated",
+               "n_bins": 5,
+               "range": [0.4, 1.0],
+           },
+           "normalize_bins": False,
+       },
+   )
 
 Equidistant and equipopulated bins
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -663,598 +217,37 @@ Equidistant and equipopulated bins
 With ``normalize_bins=False``, the individual distributions
 retain their relative population contributions.
 
-.. plot::
+.. plot:: scripts/survey_examples/4most/custom_tomography.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-
-   from binny.surveys import build_survey_tomography
-   from binny.style import get_colors
-
-   samples = [
-       ("crs_bg", "BG", (0.1, 0.4)),
-       ("crs_lrg", "LRG", (0.4, 1.0)),
-   ]
-
-   schemes = {
-       "equidistant": "Equidistant",
-       "equal_number": "Equipopulated",
-   }
-
-   fig, axes = plt.subplots(
-       len(samples),
-       len(schemes),
-       figsize=(11.5, 8.5),
-       squeeze=False,
-   )
-
-   for row, (sample, name, limits) in enumerate(samples):
-       for col, (scheme, label) in enumerate(schemes.items()):
-           ax = axes[row, col]
-
-           result = build_survey_tomography(
-               "4most",
-               role="lens",
-               scenario="target",
-               sample=sample,
-               overrides={
-                   "kind": "deterministic",
-                   "bins": {
-                       "scheme": scheme,
-                       "range": list(limits),
-                       "n_bins": 5,
-                   },
-                   "normalize_bins": False,
-               },
-           )
-
-           colors = get_colors(result.n_bins)
-
-           for (i, curve), color in zip(
-               result.bins.items(), colors, strict=True
-           ):
-               ax.fill_between(
-                   result.z,
-                   0.0,
-                   curve,
-                   color=color,
-                   alpha=0.65,
-                   linewidth=0.0,
-                   label=f"Bin {i + 1}",
-                   zorder=10,
-               )
-
-               ax.plot(
-                   result.z,
-                   curve,
-                   color="k",
-                   linewidth=1.8,
-                   zorder=20,
-               )
-
-           ax.plot(
-               result.z,
-               result.nz,
-               color="k",
-               linestyle="--",
-               linewidth=1.5,
-               label=r"$n(z)$",
-               zorder=30,
-           )
-
-           ax.axhline(0.0, color="k", linewidth=2.0)
-
-           z_min, z_max = limits
-           padding = 0.05 * (z_max - z_min)
-
-           ax.set_xlim(z_min - padding, z_max + padding)
-           ax.set_ylim(bottom=0.0)
-           ax.set_xlabel(r"$z$")
-           ax.set_ylabel(r"$n_i(z)$")
-           ax.set_title(f"{name}: {label}")
-
-           legend = ax.legend(
-               loc="upper right",
-               frameon=True,
-               framealpha=1.0,
-               facecolor="white",
-               fontsize=9,
-           )
-           legend.set_zorder(10000)
-
-   fig.tight_layout()
-   plt.show()
 
 .. dropdown:: Show custom tomography code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/4most/custom_tomography.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-
-      from binny.surveys import build_survey_tomography
-      from binny.style import get_colors
-
-      samples = [
-          ("crs_bg", "BG", (0.1, 0.4)),
-          ("crs_lrg", "LRG", (0.4, 1.0)),
-      ]
-
-      schemes = {
-          "equidistant": "Equidistant",
-          "equal_number": "Equipopulated",
-      }
-
-      fig, axes = plt.subplots(
-          len(samples),
-          len(schemes),
-          figsize=(11.5, 8.5),
-          squeeze=False,
-      )
-
-      for row, (sample, name, limits) in enumerate(samples):
-          for col, (scheme, label) in enumerate(schemes.items()):
-              ax = axes[row, col]
-
-              result = build_survey_tomography(
-                  "4most",
-                  role="lens",
-                  scenario="target",
-                  sample=sample,
-                  overrides={
-                      "kind": "deterministic",
-                      "bins": {
-                          "scheme": scheme,
-                          "range": list(limits),
-                          "n_bins": 5,
-                      },
-                      "normalize_bins": False,
-                  },
-              )
-
-              colors = get_colors(result.n_bins)
-
-              for (i, curve), color in zip(
-                  result.bins.items(), colors, strict=True
-              ):
-                  ax.fill_between(
-                      result.z,
-                      0.0,
-                      curve,
-                      color=color,
-                      alpha=0.65,
-                      linewidth=0.0,
-                      label=f"Bin {i + 1}",
-                      zorder=10,
-                  )
-
-                  ax.plot(
-                      result.z,
-                      curve,
-                      color="k",
-                      linewidth=1.8,
-                      zorder=20,
-                  )
-
-              ax.plot(
-                  result.z,
-                  result.nz,
-                  color="k",
-                  linestyle="--",
-                  linewidth=1.5,
-                  label=r"$n(z)$",
-                  zorder=30,
-              )
-
-              ax.axhline(0.0, color="k", linewidth=2.0)
-
-              z_min, z_max = limits
-              padding = 0.05 * (z_max - z_min)
-
-              ax.set_xlim(z_min - padding, z_max + padding)
-              ax.set_ylim(bottom=0.0)
-              ax.set_xlabel(r"$z$")
-              ax.set_ylabel(r"$n_i(z)$")
-              ax.set_title(f"{name}: {label}")
-
-              legend = ax.legend(
-                  loc="upper right",
-                  frameon=True,
-                  framealpha=1.0,
-                  facecolor="white",
-                  fontsize=9,
-              )
-              legend.set_zorder(10000)
-
-      fig.tight_layout()
-      plt.show()
 
 Binning in redshift and comoving distance
 -----------------------------------------
 
-Tomographic boundaries can be defined in redshift :math:`z`
-or comoving radial distance :math:`\chi`.
+The following example compares redshift and comoving-distance
+binning using the cosmology stored in the LRG configuration.
 
-The transformation preserves galaxy population fractions:
+See :doc:`/theory/binning/binning_schemes` for the binning methods.
 
-.. math::
-
-   n_\chi(\chi)\,\mathrm{d}\chi = n_z(z)\,\mathrm{d}z.
-
-Equidistant binning depends on the chosen coordinate,
-whereas equipopulated binning is invariant under a
-monotonic coordinate transformation up to numerical
-integration and interpolation accuracy.
-
-The cosmology is obtained from the LRG redshift model
-configuration.
-
-All panels display the resulting distributions in redshift
-space without independently normalizing the individual bins.
-
-.. plot::
+.. plot:: scripts/survey_examples/4most/distance_binning.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-   import pyccl as ccl
-
-   from binny.axes import (
-       equidistant_chi_edges,
-       equal_number_edges,
-   )
-   from binny.style import get_colors
-   from binny.surveys import (
-       build_survey_tomography,
-       load_survey_config,
-   )
-
-   entries = load_survey_config("4most")["tomography"]
-
-   lrg = next(
-       entry for entry in entries
-       if entry["scenario"] == "target"
-       and entry["sample"] == "crs_lrg"
-   )
-
-   cosmo = ccl.Cosmology(**lrg["nz"]["params"]["cosmology"])
-
-   samples = [
-       ("crs_bg", "4MOST BG", (0.1, 0.4)),
-       ("crs_lrg", "4MOST LRG", (0.4, 1.0)),
-   ]
-
-   n_bins = 5
-
-   for sample, name, limits in samples:
-       parent = build_survey_tomography(
-           "4most",
-           role="lens",
-           scenario="target",
-           sample=sample,
-       )
-
-       z_min, z_max = limits
-
-       z_fine = np.linspace(z_min, z_max, 10000)
-       nz_fine = np.interp(z_fine, parent.z, parent.nz)
-
-       a = 1.0 / (1.0 + z_fine)
-       chi = ccl.comoving_radial_distance(cosmo, a)
-
-       nz_chi = nz_fine * np.gradient(z_fine, chi)
-
-       equal_chi_edges = equidistant_chi_edges(
-           z_fine,
-           chi,
-           n_bins=n_bins,
-       )
-
-       population_chi_edges = equal_number_edges(
-           chi,
-           nz_chi,
-           n_bins=n_bins,
-       )
-
-       population_z_edges = np.interp(
-           population_chi_edges,
-           chi,
-           z_fine,
-       )
-
-       examples = [
-           (
-               r"Equidistant in $z$",
-               {
-                   "scheme": "equidistant",
-                   "n_bins": n_bins,
-                   "range": list(limits),
-               },
-           ),
-           (
-               r"Equipopulated in $z$",
-               {
-                   "scheme": "equal_number",
-                   "n_bins": n_bins,
-                   "range": list(limits),
-               },
-           ),
-           (
-               r"Equidistant in $\chi$",
-               {"edges": equal_chi_edges.tolist()},
-           ),
-           (
-               r"Equipopulated in $\chi$",
-               {"edges": population_z_edges.tolist()},
-           ),
-       ]
-
-       fig, axes = plt.subplots(
-           2, 2,
-           figsize=(11.5, 8.5),
-           sharex=True,
-           sharey=True,
-       )
-
-       for ax, (title, bins) in zip(
-           axes.flat, examples, strict=True
-       ):
-           result = build_survey_tomography(
-               "4most",
-               role="lens",
-               scenario="target",
-               sample=sample,
-               overrides={
-                   "kind": "deterministic",
-                   "bins": bins,
-                   "normalize_bins": False,
-               },
-           )
-
-           colors = get_colors(result.n_bins)
-
-           for (i, curve), color in zip(
-               result.bins.items(), colors, strict=True
-           ):
-               ax.fill_between(
-                   result.z,
-                   0.0,
-                   curve,
-                   color=color,
-                   alpha=0.65,
-                   linewidth=0.0,
-                   label=f"Bin {i + 1}",
-                   zorder=10,
-               )
-
-               ax.plot(
-                   result.z,
-                   curve,
-                   color="k",
-                   linewidth=1.8,
-                   zorder=20,
-               )
-
-           ax.plot(
-               result.z,
-               result.nz,
-               color="k",
-               linestyle="--",
-               linewidth=1.5,
-               label=r"$n(z)$",
-               zorder=30,
-           )
-
-           ax.axhline(0.0, color="k", linewidth=2.0)
-
-           padding = 0.05 * (z_max - z_min)
-           ax.set_xlim(z_min - padding, z_max + padding)
-           ax.set_ylim(bottom=0.0)
-           ax.set_title(f"{title}: {result.n_bins} bins")
-
-           legend = ax.legend(
-               loc="upper right",
-               frameon=True,
-               framealpha=1.0,
-               facecolor="white",
-               fontsize=9,
-           )
-           legend.set_zorder(10000)
-
-       for ax in axes[-1]:
-           ax.set_xlabel(r"$z$")
-
-       for ax in axes[:, 0]:
-           ax.set_ylabel(r"$n_i(z)$")
-
-       fig.suptitle(name, fontsize=16)
-       fig.tight_layout()
-       plt.show()
 
 .. dropdown:: Show redshift and comoving-distance binning code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/4most/distance_binning.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-      import pyccl as ccl
-
-      from binny.axes import (
-          equidistant_chi_edges,
-          equal_number_edges,
-      )
-      from binny.style import get_colors
-      from binny.surveys import (
-          build_survey_tomography,
-          load_survey_config,
-      )
-
-      entries = load_survey_config("4most")["tomography"]
-
-      lrg = next(
-          entry for entry in entries
-          if entry["scenario"] == "target"
-          and entry["sample"] == "crs_lrg"
-      )
-
-      cosmo = ccl.Cosmology(**lrg["nz"]["params"]["cosmology"])
-
-      samples = [
-          ("crs_bg", "4MOST BG", (0.1, 0.4)),
-          ("crs_lrg", "4MOST LRG", (0.4, 1.0)),
-      ]
-
-      n_bins = 5
-
-      for sample, name, limits in samples:
-          parent = build_survey_tomography(
-              "4most",
-              role="lens",
-              scenario="target",
-              sample=sample,
-          )
-
-          z_min, z_max = limits
-
-          z_fine = np.linspace(z_min, z_max, 10000)
-          nz_fine = np.interp(z_fine, parent.z, parent.nz)
-
-          a = 1.0 / (1.0 + z_fine)
-          chi = ccl.comoving_radial_distance(cosmo, a)
-
-          nz_chi = nz_fine * np.gradient(z_fine, chi)
-
-          equal_chi_edges = equidistant_chi_edges(
-              z_fine,
-              chi,
-              n_bins=n_bins,
-          )
-
-          population_chi_edges = equal_number_edges(
-              chi,
-              nz_chi,
-              n_bins=n_bins,
-          )
-
-          population_z_edges = np.interp(
-              population_chi_edges,
-              chi,
-              z_fine,
-          )
-
-          examples = [
-              (
-                  r"Equidistant in $z$",
-                  {
-                      "scheme": "equidistant",
-                      "n_bins": n_bins,
-                      "range": list(limits),
-                  },
-              ),
-              (
-                  r"Equipopulated in $z$",
-                  {
-                      "scheme": "equal_number",
-                      "n_bins": n_bins,
-                      "range": list(limits),
-                  },
-              ),
-              (
-                  r"Equidistant in $\chi$",
-                  {"edges": equal_chi_edges.tolist()},
-              ),
-              (
-                  r"Equipopulated in $\chi$",
-                  {"edges": population_z_edges.tolist()},
-              ),
-          ]
-
-          fig, axes = plt.subplots(
-              2, 2,
-              figsize=(11.5, 8.5),
-              sharex=True,
-              sharey=True,
-          )
-
-          for ax, (title, bins) in zip(
-              axes.flat, examples, strict=True
-          ):
-              result = build_survey_tomography(
-                  "4most",
-                  role="lens",
-                  scenario="target",
-                  sample=sample,
-                  overrides={
-                      "kind": "deterministic",
-                      "bins": bins,
-                      "normalize_bins": False,
-                  },
-              )
-
-              colors = get_colors(result.n_bins)
-
-              for (i, curve), color in zip(
-                  result.bins.items(), colors, strict=True
-              ):
-                  ax.fill_between(
-                      result.z,
-                      0.0,
-                      curve,
-                      color=color,
-                      alpha=0.65,
-                      linewidth=0.0,
-                      label=f"Bin {i + 1}",
-                      zorder=10,
-                  )
-
-                  ax.plot(
-                      result.z,
-                      curve,
-                      color="k",
-                      linewidth=1.8,
-                      zorder=20,
-                  )
-
-              ax.plot(
-                  result.z,
-                  result.nz,
-                  color="k",
-                  linestyle="--",
-                  linewidth=1.5,
-                  label=r"$n(z)$",
-                  zorder=30,
-              )
-
-              ax.axhline(0.0, color="k", linewidth=2.0)
-
-              padding = 0.05 * (z_max - z_min)
-              ax.set_xlim(z_min - padding, z_max + padding)
-              ax.set_ylim(bottom=0.0)
-              ax.set_title(f"{title}: {result.n_bins} bins")
-
-              legend = ax.legend(
-                  loc="upper right",
-                  frameon=True,
-                  framealpha=1.0,
-                  facecolor="white",
-                  fontsize=9,
-              )
-              legend.set_zorder(10000)
-
-          for ax in axes[-1]:
-              ax.set_xlabel(r"$z$")
-
-          for ax in axes[:, 0]:
-              ax.set_ylabel(r"$n_i(z)$")
-
-          fig.suptitle(name, fontsize=16)
-          fig.tight_layout()
-          plt.show()
 
 The custom bin counts are illustrative and do not represent
 official 4MOST analysis configurations.
@@ -1262,21 +255,9 @@ official 4MOST analysis configurations.
 Survey properties
 -----------------
 
-The survey configuration retains the available target
-selection, calibration and forecast properties.
+Inspect the metadata of the forecast tomography constructed above:
 
 .. code-block:: python
-
-   from pprint import pprint
-   from binny.surveys import build_survey_tomography
-
-   result = build_survey_tomography(
-       "4most",
-       role="lens",
-       scenario="forecast",
-       sample="crs_lrg",
-       include_survey_metadata=True,
-   )
 
    pprint(result.spec["sample_properties"])
    pprint(result.survey_metadata)
@@ -1351,35 +332,6 @@ Absolute BG angular densities are not assigned to the
 magnitude-restricted proxy distributions because the
 published total target density refers to a broader selection.
 
-Analysis metadata
------------------
-
-The survey configuration retains the reference cosmology,
-galaxy bias assumptions and calibration provenance.
-
-.. code-block:: python
-
-   from pprint import pprint
-   from binny.surveys import load_survey_config
-
-   cfg = load_survey_config("4most")
-
-   pprint(cfg["survey_meta"].get("analysis", {}))
-
-   lrg = next(
-       entry for entry in cfg["tomography"]
-       if entry["scenario"] == "target"
-       and entry["sample"] == "crs_lrg"
-   )
-
-   pprint(lrg["nz"]["params"]["cosmology"])
-
-The cosmology supplied to the volume-limited redshift model
-determines its comoving volume weighting.
-
-Descriptive analysis metadata does not automatically
-impose cosmological analysis cuts or correlation selections.
-
 References
 ----------
 
@@ -1390,13 +342,9 @@ References
 Data provenance and licensing
 -----------------------------
 
-The 4MOST configurations use published analytical parameters,
-relative population counts and forecast assumptions.
-
-The magnitude-dependent BG distributions reproduce the
-published analytical parametrizations. The volume-limited
-LRG parent and effective Gaussian photometric redshift
-model are approximations implemented by Binny.
+The presets use published analytical parameters, proxy population
+counts and forecast assumptions. Binny-specific approximations are
+described above.
 
 No original survey catalogues, digitized distributions or
 external clustering data products are redistributed.

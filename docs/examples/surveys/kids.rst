@@ -97,49 +97,16 @@ Each tomographic curve is normalized independently by default.
 Redshift calibration
 --------------------
 
-The Kilo-Degree Survey (KiDS) combines optical photometry with
-near-infrared observations from the VISTA Kilo-Degree Infrared
-Galaxy Survey (VIKING), where VISTA stands for Visible and
-Infrared Survey Telescope for Astronomy. The original survey
-archive products are documented in :cite:p:`eso_kids,eso_viking`.
+The presets use the released weighted direct calibration (DIR)
+and self-organising map (SOM) distributions without rerunning
+the original calibration pipelines.
 
-The released redshift distributions included in Binny use
-two principal calibration approaches.
+The SOM methodology is described in :cite:t:`wright2020`.
+The ``1000_vdb22`` preset uses the enhanced KiDS-1000 calibration
+of van den Busch et al. (2022).
 
-.. list-table:: Redshift calibration methods.
-   :header-rows: 1
-   :widths: 15 30 55
-   :class: binny-table compact-table
-
-   * - Method
-     - Definition
-     - Description
-   * - DIR
-     - Weighted direct calibration
-     - Spectroscopic reference galaxies are reweighted in
-       photometric magnitude space to represent the target
-       source galaxy sample.
-   * - SOM
-     - Self-organising map
-     - Galaxies are grouped in photometric space using
-       unsupervised learning. Reference redshifts are used
-       to calibrate the corresponding galaxy populations.
-
-The DIR methodology is described in Hildebrandt et al. (2017).
-
-The SOM calibration methodology is described in
-:cite:t:`wright2020`
-and its application to KiDS-1000 in Hildebrandt et al. (2021).
-
-The ``1000_vdb22`` preset represents the enhanced KiDS-1000
-redshift calibration of van den Busch et al. (2022),
-which extends the reference sample and improves its coverage
-of the source photometric population.
-
-These calibration methods describe how the released redshift
-distributions were obtained. Binny uses the calibrated
-distributions directly and does not rerun the original
-redshift calibration pipelines.
+The original survey archives are documented in
+:cite:p:`eso_kids,eso_viking`.
 
 .. dropdown:: Show KiDS YAML preset
    :icon: code
@@ -185,219 +152,17 @@ metadata.
 Tomographic redshift distributions
 ----------------------------------
 
-.. plot::
+.. plot:: scripts/survey_examples/kids/tomographic_distributions.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-
-   from binny.surveys import build_survey_tomography
-   from binny.utils.normalization import normalize_1d
-   from binny.style import get_colors
-
-   releases = {
-       "450": "KiDS-450",
-       "kv450": "KiDS+VIKING-450",
-       "1000": "KiDS-1000",
-       "1000_vdb22": "KiDS-1000 vdB22",
-       "legacy": "KiDS-Legacy",
-   }
-
-
-   def load_sample(year, **kwargs):
-       return build_survey_tomography(
-           "kids",
-           year=year,
-           role="source",
-           include_tomo_metadata=True,
-           **kwargs,
-       )
-
-
-   def plot_bins(ax, result, title, show_parent=False):
-       colors = get_colors(result.n_bins)
-
-       for (i, curve), color in zip(
-           result.bins.items(), colors, strict=True
-       ):
-           ax.fill_between(
-               result.z,
-               0.0,
-               curve,
-               color=color,
-               alpha=0.65,
-               linewidth=0.0,
-               label=f"Bin {i + 1}",
-               zorder=10,
-           )
-
-           ax.plot(
-               result.z,
-               curve,
-               color="k",
-               linewidth=1.8,
-               zorder=20,
-           )
-
-       if show_parent:
-           ax.plot(
-               result.z,
-               result.nz,
-               color="k",
-               linestyle="--",
-               linewidth=1.5,
-               label=r"$n(z)$",
-               zorder=30,
-           )
-
-       ax.plot(
-           result.z,
-           np.zeros_like(result.z),
-           color="k",
-           linewidth=2.0,
-           zorder=1000,
-       )
-
-
-       ax.set_xlim(0.0, 3.5)
-       ax.set_ylim(bottom=0.0)
-       ax.set_xlabel(r"$z$")
-       ax.set_ylabel(r"$n_i(z)$")
-       ax.set_title(title)
-
-       legend = ax.legend(
-           loc="upper right",
-           fontsize=9,
-           frameon=True,
-           framealpha=1.0,
-           facecolor="white",
-       )
-       legend.set_zorder(10000)
-
-
-   fig, axes = plt.subplots(
-       3, 2, figsize=(11.5, 10.5),
-   )
-
-   for ax, (year, label) in zip(
-       axes.flat, releases.items()
-   ):
-       result = load_sample(year)
-       plot_bins(ax, result, label)
-
-   axes.flat[-1].set_visible(False)
-
-   fig.tight_layout()
-   plt.show()
 
 .. dropdown:: Python code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/kids/tomographic_distributions.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-
-      from binny.surveys import build_survey_tomography
-      from binny.utils.normalization import normalize_1d
-      from binny.style import get_colors
-
-      releases = {
-          "450": "KiDS-450",
-          "kv450": "KiDS+VIKING-450",
-          "1000": "KiDS-1000",
-          "1000_vdb22": "KiDS-1000 vdB22",
-          "legacy": "KiDS-Legacy",
-      }
-
-
-      def load_sample(year, **kwargs):
-          return build_survey_tomography(
-              "kids",
-              year=year,
-              role="source",
-              include_tomo_metadata=True,
-              **kwargs,
-          )
-
-
-      def plot_bins(ax, result, title, show_parent=False):
-          colors = get_colors(result.n_bins)
-
-          for (i, curve), color in zip(
-              result.bins.items(), colors, strict=True
-          ):
-              ax.fill_between(
-                  result.z,
-                  0.0,
-                  curve,
-                  color=color,
-                  alpha=0.65,
-                  linewidth=0.0,
-                  label=f"Bin {i + 1}",
-                  zorder=10,
-              )
-
-              ax.plot(
-                  result.z,
-                  curve,
-                  color="k",
-                  linewidth=1.8,
-                  zorder=20,
-              )
-
-          if show_parent:
-              ax.plot(
-                  result.z,
-                  result.nz,
-                  color="k",
-                  linestyle="--",
-                  linewidth=1.5,
-                  label=r"$n(z)$",
-                  zorder=30,
-              )
-
-          ax.plot(
-              result.z,
-              np.zeros_like(result.z),
-              color="k",
-              linewidth=2.0,
-              zorder=1000,
-          )
-
-
-          ax.set_xlim(0.0, 3.5)
-          ax.set_ylim(bottom=0.0)
-          ax.set_xlabel(r"$z$")
-          ax.set_ylabel(r"$n_i(z)$")
-          ax.set_title(title)
-
-          legend = ax.legend(
-              loc="upper right",
-              fontsize=9,
-              frameon=True,
-              framealpha=1.0,
-              facecolor="white",
-          )
-          legend.set_zorder(10000)
-
-
-      fig, axes = plt.subplots(
-          3, 2, figsize=(11.5, 10.5),
-      )
-
-      for ax, (year, label) in zip(
-          axes.flat, releases.items()
-      ):
-          result = load_sample(year)
-          plot_bins(ax, result, label)
-
-      axes.flat[-1].set_visible(False)
-
-      fig.tight_layout()
-      plt.show()
 
 The released KiDS redshift distributions extend beyond the
 photometric selection boundaries, with some releases tabulated
@@ -411,317 +176,42 @@ Parent redshift distributions
 -----------------------------
 
 
-A reconstructed parent distribution can be formed from the
-individual released tomographic distributions:
+Access the reconstructed parent through ``result.nz``.
 
-.. math::
+Binny uses two reconstruction approaches:
 
-   n(z) =
-   \frac{\sum_i w_i n_i(z)}{\sum_i w_i},
+* KiDS-450 and KV450: sum of the released distributions.
+* KiDS-1000, vdB22 and Legacy: NGAL-weighted parent proxies.
 
-where the individual :math:`n_i(z)` distributions are normalized
-and :math:`w_i` denotes the relative population weight of bin
-:math:`i`.
+The released NGAL quantities are not necessarily physical
+population weights. Neither reconstruction should be interpreted
+as an independently calibrated parent distribution.
 
-The appropriate weights depend on the population being described.
+The figure compares unit-normalized parent distributions.
 
-For weak-lensing source samples, raw galaxy counts, statistical
-weight sums and effective number densities are not generally
-interchangeable.
-
-The default parent distributions returned by Binny should therefore
-be interpreted according to their recorded metadata. A sum of
-released tomographic distributions is not necessarily equivalent
-to a separately calibrated non-tomographic source distribution.
-
-The following figure normalizes each reconstructed curve to unit
-integral to compare its redshift dependence.
-
-.. plot::
+.. plot:: scripts/survey_examples/kids/parent_distributions.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-
-   from binny.surveys import build_survey_tomography
-   from binny.utils.normalization import normalize_1d
-   from binny.style import get_colors
-
-   releases = {
-       "450": "KiDS-450",
-       "kv450": "KiDS+VIKING-450",
-       "1000": "KiDS-1000",
-       "1000_vdb22": "KiDS-1000 vdB22",
-       "legacy": "KiDS-Legacy",
-   }
-
-
-   def load_sample(year, **kwargs):
-       return build_survey_tomography(
-           "kids",
-           year=year,
-           role="source",
-           include_tomo_metadata=True,
-           **kwargs,
-       )
-
-
-   def plot_bins(ax, result, title, show_parent=False):
-       colors = get_colors(result.n_bins)
-
-       for (i, curve), color in zip(
-           result.bins.items(), colors, strict=True
-       ):
-           ax.fill_between(
-               result.z,
-               0.0,
-               curve,
-               color=color,
-               alpha=0.65,
-               linewidth=0.0,
-               label=f"Bin {i + 1}",
-               zorder=10,
-           )
-
-           ax.plot(
-               result.z,
-               curve,
-               color="k",
-               linewidth=1.8,
-               zorder=20,
-           )
-
-       if show_parent:
-           ax.plot(
-               result.z,
-               result.nz,
-               color="k",
-               linestyle="--",
-               linewidth=1.5,
-               label=r"$n(z)$",
-               zorder=30,
-           )
-
-       ax.plot(
-           result.z,
-           np.zeros_like(result.z),
-           color="k",
-           linewidth=2.0,
-           zorder=1000,
-       )
-
-
-       ax.set_xlim(0.0, 3.5)
-       ax.set_ylim(bottom=0.0)
-       ax.set_xlabel(r"$z$")
-       ax.set_ylabel(r"$n_i(z)$")
-       ax.set_title(title)
-
-       legend = ax.legend(
-           loc="upper right",
-           fontsize=9,
-           frameon=True,
-           framealpha=1.0,
-           facecolor="white",
-       )
-       legend.set_zorder(10000)
-
-
-   fig, ax = plt.subplots(figsize=(9, 5))
-
-   colors = get_colors(len(releases))
-
-   for (year, label), color in zip(
-       releases.items(), colors, strict=True
-   ):
-       result = load_sample(year)
-       parent = normalize_1d(result.z, result.nz)
-
-       definition = (
-           "sum proxy"
-           if year in {"450", "kv450"}
-           else "NGAL-weighted proxy"
-       )
-
-       ax.plot(
-           result.z,
-           parent,
-           color=color,
-           linewidth=2.0,
-           label=f"{label} ({definition})",
-       )
-
-   ax.axhline(0.0, color="k", linewidth=2.0)
-   ax.set_xlim(0.0, 3.5)
-   ax.set_xlabel(r"$z$")
-   ax.set_ylabel(r"$n(z)$")
-   ax.set_ylim(bottom=0.0)
-
-   legend = ax.legend(
-       loc="upper right",
-       frameon=True,
-       framealpha=1.0,
-       facecolor="white",
-       fontsize=9,
-   )
-   legend.set_zorder(10000)
-
-   fig.tight_layout()
-   plt.show()
 
 .. dropdown:: Python code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/kids/parent_distributions.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-
-      from binny.surveys import build_survey_tomography
-      from binny.utils.normalization import normalize_1d
-      from binny.style import get_colors
-
-      releases = {
-          "450": "KiDS-450",
-          "kv450": "KiDS+VIKING-450",
-          "1000": "KiDS-1000",
-          "1000_vdb22": "KiDS-1000 vdB22",
-          "legacy": "KiDS-Legacy",
-      }
-
-
-      def load_sample(year, **kwargs):
-          return build_survey_tomography(
-              "kids",
-              year=year,
-              role="source",
-              include_tomo_metadata=True,
-              **kwargs,
-          )
-
-
-      def plot_bins(ax, result, title, show_parent=False):
-          colors = get_colors(result.n_bins)
-
-          for (i, curve), color in zip(
-              result.bins.items(), colors, strict=True
-          ):
-              ax.fill_between(
-                  result.z,
-                  0.0,
-                  curve,
-                  color=color,
-                  alpha=0.65,
-                  linewidth=0.0,
-                  label=f"Bin {i + 1}",
-                  zorder=10,
-              )
-
-              ax.plot(
-                  result.z,
-                  curve,
-                  color="k",
-                  linewidth=1.8,
-                  zorder=20,
-              )
-
-          if show_parent:
-              ax.plot(
-                  result.z,
-                  result.nz,
-                  color="k",
-                  linestyle="--",
-                  linewidth=1.5,
-                  label=r"$n(z)$",
-                  zorder=30,
-              )
-
-          ax.plot(
-              result.z,
-              np.zeros_like(result.z),
-              color="k",
-              linewidth=2.0,
-              zorder=1000,
-          )
-
-
-          ax.set_xlim(0.0, 3.5)
-          ax.set_ylim(bottom=0.0)
-          ax.set_xlabel(r"$z$")
-          ax.set_ylabel(r"$n_i(z)$")
-          ax.set_title(title)
-
-          legend = ax.legend(
-              loc="upper right",
-              fontsize=9,
-              frameon=True,
-              framealpha=1.0,
-              facecolor="white",
-          )
-          legend.set_zorder(10000)
-
-
-      fig, ax = plt.subplots(figsize=(9, 5))
-
-      colors = get_colors(len(releases))
-
-      for (year, label), color in zip(
-          releases.items(), colors, strict=True
-      ):
-          result = load_sample(year)
-          parent = normalize_1d(result.z, result.nz)
-
-          definition = (
-              "sum proxy"
-              if year in {"450", "kv450"}
-              else "NGAL-weighted proxy"
-          )
-
-          ax.plot(
-              result.z,
-              parent,
-              color=color,
-              linewidth=2.0,
-              label=f"{label} ({definition})",
-          )
-
-      ax.axhline(0.0, color="k", linewidth=2.0)
-      ax.set_xlim(0.0, 3.5)
-      ax.set_xlabel(r"$z$")
-      ax.set_ylabel(r"$n(z)$")
-      ax.set_ylim(bottom=0.0)
-
-      legend = ax.legend(
-          loc="upper right",
-          frameon=True,
-          framealpha=1.0,
-          facecolor="white",
-          fontsize=9,
-      )
-      legend.set_zorder(10000)
-
-      fig.tight_layout()
-      plt.show()
 
 Custom tomographic binning
 --------------------------
 
 
-The released distributions can also be used as inputs to Binny's
-tomographic binning algorithms.
+Use ``overrides`` to construct eight equipopulated bins from
+the KiDS-Legacy reconstructed parent.
 
-Users may change the number of bins, construct equidistant or
-equipopulated boundaries, supply explicit boundaries, or provide
-their own redshift assignment model.
+Deterministic binning operates in true redshift and does not
+reproduce the original photometric selection.
 
-For deterministic assignment, the boundaries operate directly in
-true-redshift space. They do not reproduce the original KiDS
-photometric sample selection.
-
-The following example uses the KiDS-Legacy reconstructed parent
-distribution to create eight equipopulated bins.
+See :doc:`/theory/binning/binning_schemes` for available schemes.
 
 .. code-block:: python
 
@@ -740,277 +230,27 @@ distribution to create eight equipopulated bins.
        },
    )
 
-With ``normalize_bins=False``, the tomographic curves retain
-their relative population contributions.
-
 Equidistant and equipopulated tomography
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. plot::
+.. plot:: scripts/survey_examples/kids/custom_tomography.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-
-   from binny.surveys import build_survey_tomography
-   from binny.utils.normalization import normalize_1d
-   from binny.style import get_colors
-
-   releases = {
-       "450": "KiDS-450",
-       "kv450": "KiDS+VIKING-450",
-       "1000": "KiDS-1000",
-       "1000_vdb22": "KiDS-1000 vdB22",
-       "legacy": "KiDS-Legacy",
-   }
-
-
-   def load_sample(year, **kwargs):
-       return build_survey_tomography(
-           "kids",
-           year=year,
-           role="source",
-           include_tomo_metadata=True,
-           **kwargs,
-       )
-
-
-   def plot_bins(ax, result, title, show_parent=False):
-       colors = get_colors(result.n_bins)
-
-       for (i, curve), color in zip(
-           result.bins.items(), colors, strict=True
-       ):
-           ax.fill_between(
-               result.z,
-               0.0,
-               curve,
-               color=color,
-               alpha=0.65,
-               linewidth=0.0,
-               label=f"Bin {i + 1}",
-               zorder=10,
-           )
-
-           ax.plot(
-               result.z,
-               curve,
-               color="k",
-               linewidth=1.8,
-               zorder=20,
-           )
-
-       if show_parent:
-           ax.plot(
-               result.z,
-               result.nz,
-               color="k",
-               linestyle="--",
-               linewidth=1.5,
-               label=r"$n(z)$",
-               zorder=30,
-           )
-
-       ax.plot(
-           result.z,
-           np.zeros_like(result.z),
-           color="k",
-           linewidth=2.0,
-           zorder=1000,
-       )
-
-
-       ax.set_xlim(0.0, 3.5)
-       ax.set_ylim(bottom=0.0)
-       ax.set_xlabel(r"$z$")
-       ax.set_ylabel(r"$n_i(z)$")
-       ax.set_title(title)
-
-       legend = ax.legend(
-           loc="upper right",
-           fontsize=9,
-           frameon=True,
-           framealpha=1.0,
-           facecolor="white",
-       )
-       legend.set_zorder(10000)
-
-
-   schemes = {
-       "equidistant": "Equidistant",
-       "equal_number": "Equipopulated",
-   }
-
-   fig, axes = plt.subplots(
-       3, 2, figsize=(11.5, 10.5),
-   )
-
-   years = ("1000", "1000_vdb22", "legacy")
-
-   for row, year in enumerate(years):
-       for col, (scheme, label) in enumerate(schemes.items()):
-           result = load_sample(
-               year,
-               overrides={
-                   "kind": "deterministic",
-                   "bins": {
-                       "scheme": scheme,
-                       "range": [0.025, 3.5],
-                       "n_bins": 5,
-                   },
-                   "normalize_bins": False,
-               },
-           )
-
-           plot_bins(
-               axes[row, col],
-               result,
-               f"{releases[year]}: {label}",
-               show_parent=True,
-           )
-
-   fig.tight_layout()
-   plt.show()
 
 .. dropdown:: Python code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/kids/custom_tomography.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-
-      from binny.surveys import build_survey_tomography
-      from binny.utils.normalization import normalize_1d
-      from binny.style import get_colors
-
-      releases = {
-          "450": "KiDS-450",
-          "kv450": "KiDS+VIKING-450",
-          "1000": "KiDS-1000",
-          "1000_vdb22": "KiDS-1000 vdB22",
-          "legacy": "KiDS-Legacy",
-      }
-
-
-      def load_sample(year, **kwargs):
-          return build_survey_tomography(
-              "kids",
-              year=year,
-              role="source",
-              include_tomo_metadata=True,
-              **kwargs,
-          )
-
-
-      def plot_bins(ax, result, title, show_parent=False):
-          colors = get_colors(result.n_bins)
-
-          for (i, curve), color in zip(
-              result.bins.items(), colors, strict=True
-          ):
-              ax.fill_between(
-                  result.z,
-                  0.0,
-                  curve,
-                  color=color,
-                  alpha=0.65,
-                  linewidth=0.0,
-                  label=f"Bin {i + 1}",
-                  zorder=10,
-              )
-
-              ax.plot(
-                  result.z,
-                  curve,
-                  color="k",
-                  linewidth=1.8,
-                  zorder=20,
-              )
-
-          if show_parent:
-              ax.plot(
-                  result.z,
-                  result.nz,
-                  color="k",
-                  linestyle="--",
-                  linewidth=1.5,
-                  label=r"$n(z)$",
-                  zorder=30,
-              )
-
-          ax.plot(
-              result.z,
-              np.zeros_like(result.z),
-              color="k",
-              linewidth=2.0,
-              zorder=1000,
-          )
-
-
-          ax.set_xlim(0.0, 3.5)
-          ax.set_ylim(bottom=0.0)
-          ax.set_xlabel(r"$z$")
-          ax.set_ylabel(r"$n_i(z)$")
-          ax.set_title(title)
-
-          legend = ax.legend(
-              loc="upper right",
-              fontsize=9,
-              frameon=True,
-              framealpha=1.0,
-              facecolor="white",
-          )
-          legend.set_zorder(10000)
-
-
-      schemes = {
-          "equidistant": "Equidistant",
-          "equal_number": "Equipopulated",
-      }
-
-      fig, axes = plt.subplots(
-          3, 2, figsize=(11.5, 10.5),
-      )
-
-      years = ("1000", "1000_vdb22", "legacy")
-
-      for row, year in enumerate(years):
-          for col, (scheme, label) in enumerate(schemes.items()):
-              result = load_sample(
-                  year,
-                  overrides={
-                      "kind": "deterministic",
-                      "bins": {
-                          "scheme": scheme,
-                          "range": [0.025, 3.5],
-                          "n_bins": 5,
-                      },
-                      "normalize_bins": False,
-                  },
-              )
-
-              plot_bins(
-                  axes[row, col],
-                  result,
-                  f"{releases[year]}: {label}",
-                  show_parent=True,
-              )
-
-      fig.tight_layout()
-      plt.show()
 
 Supplying population weights
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-A user-supplied set of population weights can replace the default
-weights when reconstructing the parent distribution.
-
-This also enables custom binning of releases for which suitable
-population weights are not supplied by default.
+Supply population weights to replace the default reconstruction
+or enable custom binning of releases without default weights.
 
 .. code-block:: python
 
@@ -1058,20 +298,6 @@ or corresponding publications.
 
    pprint(result.spec["sample_properties"])
 
-The metadata includes the available survey footprint, sky fraction,
-galaxy population information, selection boundaries, redshift
-calibration method, number densities, ellipticity dispersions
-and scientific references.
-
-The effective survey sky fraction is defined as
-
-.. math::
-
-   f_{\mathrm{sky}} =
-   \frac{A_{\mathrm{survey}}}{4\pi(180/\pi)^2},
-
-where the survey area is expressed in square degrees.
-
 Effective number density and ellipticity dispersion
 ---------------------------------------------------
 
@@ -1111,11 +337,8 @@ The values in each row follow the original tomographic bin
 ordering. Numerical values are rounded for presentation only;
 the original precision is retained in the survey configuration.
 
-FITS stands for Flexible Image Transport System. The ``SIG_E``
-header quantities contain the released ellipticity dispersions,
-while ``NGAL`` contains the released galaxy-density quantities.
-Their precise statistical definitions depend on the original
-data product.
+The original FITS ``SIG_E`` and ``NGAL`` quantities retain
+their released precision and data-product-specific conventions.
 
 The quantities can be accessed directly from the preset metadata.
 
@@ -1135,37 +358,12 @@ The quantities can be accessed directly from the preset metadata.
    print(sigma_e_published)
    print(sigma_e_released)
 
-For a per-component ellipticity dispersion, the angular
-shape-noise power spectrum is
+Use ellipticity dispersions and effective number densities
+from compatible statistical conventions and galaxy samples.
 
-.. math::
-
-   N_\ell^{ij} =
-   \delta_{ij}
-   \frac{\sigma_{e,i}^2}{n_{\mathrm{eff},i}},
-
-where :math:`n_{\mathrm{eff},i}` is the effective galaxy number density
-expressed in galaxies per steradian.
-
-Published angular number densities expressed in galaxies per square
-arcminute can be converted using
-
-.. math::
-
-   n_{\mathrm{eff},i}^{\mathrm{sr}^{-1}}
-   =
-   n_{\mathrm{eff},i}^{\mathrm{arcmin}^{-2}}
-   \left(\frac{180 \times 60}{\pi}\right)^2.
-
-The ellipticity dispersion and effective number density must
-describe compatible statistical conventions and galaxy samples.
-
-The original FITS ``NGAL`` and ``SIG_E`` quantities are retained at
-their released precision. Their interpretation should follow the
-corresponding data product conventions. The KiDS-1000 and
-KiDS-Legacy metadata use the effective number density convention
-of :cite:t:`joachimi2021` (equation C.12), with the KiDS-Legacy
-ellipticity dispersion following equation C.9.
+The KiDS-1000 and KiDS-Legacy metadata use the effective number
+density convention of :cite:t:`joachimi2021` (equation C.12),
+with the KiDS-Legacy ellipticity dispersion following equation C.9.
 
 References
 ----------

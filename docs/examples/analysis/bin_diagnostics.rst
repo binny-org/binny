@@ -759,21 +759,21 @@ four-bin photo-z example.
    plt.tight_layout()
 
 
-Completeness and contamination per bin
+Purity and contamination per bin
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The leakage matrix can be summarized into per-bin **completeness** and
+The leakage matrix can be summarized into per-bin **purity** and
 **contamination** measures.
 
 For a given input bin, the diagonal leakage entry gives the fraction of
 its weight that remains inside its own nominal redshift interval. This
-is the **completeness** of that bin. Its complement measures the fraction
+is the **purity** of that bin. Its complement measures the fraction
 that falls outside the intended interval and therefore quantifies
-**contamination** by leakage into other nominal bins.
+**contamination** from outside the intended redshift interval.
 
-Large completeness indicates that a bin remains well confined to its
+Large purity indicates that a bin remains well confined to its
 target redshift range, while large contamination indicates stronger
-mixing with neighboring bins.
+contributions from outside that interval.
 
 
 .. plot::
@@ -847,26 +847,26 @@ mixing with neighboring bins.
 
    keys = sorted(leakage.keys())
 
-   completeness = [leakage[key][key] for key in keys]
+   purity = [leakage[key][key] for key in keys]
    contamination = [100.0 - leakage[key][key] for key in keys]
 
    x = np.arange(len(keys))
    width = 0.38
 
 
-   fill_comp = to_rgba(palette[1], 0.6)
+   fill_purity = to_rgba(palette[1], 0.6)
    fill_cont = to_rgba(palette[3], 0.6)
 
    fig, ax = plt.subplots(figsize=(7.8, 4.8))
 
    ax.bar(
        x - width / 2,
-       completeness,
+       purity,
        width=width,
-       color=fill_comp,
+       color=fill_purity,
        edgecolor="k",
        linewidth=2.5,
-       label="Completeness",
+       label="Purity",
    )
 
    ax.bar(
@@ -884,7 +884,7 @@ mixing with neighboring bins.
 
    ax.set_ylabel("[%]")
    ax.set_xlabel("Tomographic bin")
-   ax.set_title("Leakage-based completeness and contamination")
+   ax.set_title("Leakage-based purity and contamination")
 
    ax.legend(frameon=False)
 

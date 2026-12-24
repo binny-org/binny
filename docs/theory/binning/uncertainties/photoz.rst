@@ -184,6 +184,9 @@ The assignment probability becomes
       0, & \text{otherwise}.
    \end{cases}
 
+When constructing multiple bins, the upper edge of the final bin
+is also included.
+
 For positive mean scaling, the corresponding true-redshift interval is
 
 .. math::

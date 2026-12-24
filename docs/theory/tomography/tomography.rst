@@ -78,6 +78,7 @@ redshift cut,
 
 where :math:`e_i` and :math:`e_{i+1}` denote the lower and upper redshift
 boundaries of bin :math:`i`.
+The upper edge of the final bin is also included.
 
 This corresponds to a deterministic assignment in which a galaxy
 either belongs to the selected interval or does not.
@@ -650,7 +651,7 @@ Practical usage examples are provided throughout the documentation:
   are provided in :doc:`/examples/analysis/selections`.
 - Survey-specific tomographic configurations used in forecasting
   studies can also be constructed using the utilities described
-  in :doc:`/examples/surveys/survey_presets`.
+  in :doc:`/examples/surveys/index`.
 
 For the scientific applications of tomography, see
 :doc:`/theory/tomography/applications`.
