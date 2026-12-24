@@ -1,0 +1,58 @@
+source_file: nz_example.fits
+source_file_sha256: a37dc3e63d4fd66ff33c3cdb1925462b048dbb0c2e240bb40753f662bc8c6591
+archive_file: time_profiling_data_v1.tar.gz
+archive_file_sha256: 6d28e66f3827093e2a511d061b6b18295ed193b88b5ee0d25576968dfa916f4c
+archive_member: nz/nz_example.fits
+doi: 10.5281/zenodo.23480065
+extension: BIN_INFO
+redshift_coordinate: histogram_edges_and_centres
+redshift_step: 0.002
+redshift_grid_convention: Uniform histogram over z=0 to z=6, with centres validated
+  against the stored MEAN_REDSHIFT values.
+native_normalization: non_unit_normalized_histogram
+released_bin_ids:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+released_mean_redshifts:
+- 0.4370959997177124
+- 0.7260129451751709
+- 0.9423599243164062
+- 1.1639752388000488
+- 1.4369889497756958
+- 1.96345853805542
+histogram_mean_redshifts:
+- 0.4370960133212801
+- 0.7260129712673049
+- 0.9423599259552797
+- 1.1639752132642553
+- 1.4369889775561377
+- 1.963473911697457
+stored_bin_sums:
+- 1.6869230178467163
+- 1.6621738885852317
+- 1.657761796033181
+- 1.6564341503808222
+- 1.6584503221546925
+- 1.6722969536923937
+release: dr1_like
+data_kind: simulation_benchmark
+role: source
+license: CC-BY-4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+n_bins: 6
+n_redshift_samples: 3000
+columns:
+- z_low
+- z_mid
+- z_high
+- bin1
+- bin2
+- bin3
+- bin4
+- bin5
+- bin6
+normalization: original_released_values

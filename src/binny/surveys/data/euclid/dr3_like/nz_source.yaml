@@ -1,0 +1,131 @@
+source_file: nzTabSPV3.dat
+source_file_sha256: 89c8ce6386f0f03af3c0f9f9778b8c951e8b4dc33d4201c6b72e5aa164324674
+doi: 10.5281/zenodo.10212464
+redshift_coordinate: released_redshift_grid
+native_normalization: approximately_unit_integral
+nuisance_source_file: nuiTabSPV3.dat
+nuisance_source_file_sha256: 5c178472a3349205dd6e3d95f62cd8961d96e9c6b5e13feabbd6fde1ab61860c
+published_nuisance_parameters:
+  columns:
+  - bin_centre
+  - number_density_arcmin2
+  - galaxy_bias
+  - luminosity_function_logarithmic_slope
+  - bin_centre_shift
+  - redshift_relation_variance
+  values:
+  - - 0.27575
+    - 1.86742
+    - 1.06533
+    - 0.21837
+    - -0.025749
+    - 0.052817
+  - - 0.37635
+    - 1.86744
+    - 1.20449
+    - 0.21142
+    - 0.022716
+    - 0.052841
+  - - 0.44634
+    - 1.8674
+    - 1.20498
+    - 0.20019
+    - -0.026032
+    - 0.051746
+  - - 0.54284
+    - 1.86743
+    - 1.31719
+    - 0.23707
+    - 0.012594
+    - 0.035142
+  - - 0.62145
+    - 1.86741
+    - 1.26084
+    - 0.27096
+    - 0.019285
+    - 0.035219
+  - - 0.70957
+    - 1.86742
+    - 1.32578
+    - 0.24535
+    - 0.008326
+    - 0.034382
+  - - 0.7986
+    - 1.86742
+    - 1.50557
+    - 0.28634
+    - 0.038207
+    - 0.050872
+  - - 0.86687
+    - 1.86742
+    - 1.475
+    - 0.35732
+    - 0.002732
+    - 0.051007
+  - - 0.97753
+    - 1.86744
+    - 1.45391
+    - 0.39696
+    - 0.034066
+    - 0.043126
+  - - 1.09136
+    - 1.8674
+    - 1.52119
+    - 0.39192
+    - 0.049479
+    - 0.049102
+  - - 1.24264
+    - 1.86742
+    - 1.63291
+    - 0.52798
+    - 0.06649
+    - 0.051173
+  - - 1.47918
+    - 1.86742
+    - 2.01904
+    - 0.58293
+    - 0.000815
+    - 0.076604
+  - - 1.89264
+    - 1.86742
+    - 2.61045
+    - 0.73707
+    - 0.04907
+    - 0.099354
+number_density_arcmin2:
+- 1.86742
+- 1.86744
+- 1.8674
+- 1.86743
+- 1.86741
+- 1.86742
+- 1.86742
+- 1.86742
+- 1.86744
+- 1.8674
+- 1.86742
+- 1.86742
+- 1.86742
+release: dr3_like
+data_kind: simulation_benchmark
+role: source
+license: CC-BY-4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+n_bins: 13
+n_redshift_samples: 1000
+columns:
+- z_mid
+- bin1
+- bin2
+- bin3
+- bin4
+- bin5
+- bin6
+- bin7
+- bin8
+- bin9
+- bin10
+- bin11
+- bin12
+- bin13
+normalization: original_released_values
