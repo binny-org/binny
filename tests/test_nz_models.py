@@ -578,3 +578,73 @@ def test_tabulated_cubic_rejects_negative_interpolation():
             [1.0, 0.0, 0.0, 1.0],
             interpolation="cubic",
         )
+
+
+@pytest.mark.parametrize("interpolation", ["linear", "cubic"])
+def test_tabulated_linear_extrapolation(interpolation):
+    z = np.linspace(0.0, 4.0, 101)
+    nodes = np.array([1.0, 2.0, 3.0])
+
+    result = tabulated_distribution(
+        z,
+        nodes,
+        1.0 + nodes,
+        interpolation=interpolation,
+        extrapolation="linear",
+        z_range=(0.0, 4.0),
+    )
+
+    np.testing.assert_allclose(result, 1.0 + z)
+
+
+def test_tabulated_log_cubic_extrapolation():
+    z = np.linspace(0.0, 4.0, 101)
+    nodes = np.array([1.0, 2.0, 3.0])
+
+    result = tabulated_distribution(
+        z,
+        nodes,
+        np.exp(-nodes),
+        interpolation="log_cubic",
+        extrapolation="linear",
+        z_range=(0.0, 4.0),
+    )
+
+    np.testing.assert_allclose(result, np.exp(-z))
+
+
+def test_tabulated_extrapolation_respects_support():
+    result = tabulated_distribution(
+        [0.0, 1.0, 2.0, 3.0, 4.0],
+        [1.5, 2.5],
+        [2.0, 2.0],
+        extrapolation="linear",
+        z_range=(1.0, 3.0),
+    )
+
+    np.testing.assert_allclose(result, [0.0, 2.0, 2.0, 2.0, 0.0])
+
+
+def test_tabulated_extrapolation_requires_range():
+    with pytest.raises(ValueError, match="requires z_range"):
+        tabulated_distribution(
+            [0.5],
+            [1.0, 2.0],
+            [1.0, 1.0],
+            extrapolation="linear",
+        )
+
+
+@pytest.mark.parametrize(
+    "z_range",
+    [(2.0, 1.0), (1.0, 1.0), (0.0, np.inf), (np.nan, 2.0)],
+)
+def test_tabulated_invalid_extrapolation_range(z_range):
+    with pytest.raises(ValueError):
+        tabulated_distribution(
+            [0.5],
+            [1.0, 2.0],
+            [1.0, 1.0],
+            extrapolation="linear",
+            z_range=z_range,
+        )

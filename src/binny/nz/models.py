@@ -32,6 +32,7 @@ __all__ = [
     "lognormal_distribution",
     "tophat_distribution",
     "volume_limited_distribution",
+    "comoving_density_distribution",
     "shifted_smail_distribution",
     "skew_normal_distribution",
     "student_t_distribution",
@@ -331,6 +332,37 @@ def tophat_distribution(
     return _maybe_normalize(z_arr, nz, normalize)
 
 
+def _resolve_volume_backend(cosmo, cosmology, volume_weight_fn):
+    """Resolve a cosmology or a custom comoving-volume backend."""
+    if sum(backend is not None for backend in (cosmo, cosmology, volume_weight_fn)) != 1:
+        raise ValueError("Supply cosmo, cosmology or volume_weight_fn, but only one.")
+
+    if cosmology is not None:
+        import pyccl as ccl
+
+        cosmo = ccl.Cosmology(**cosmology)
+
+    return cosmo, volume_weight_fn
+
+
+def _evaluate_volume_weights(z, cosmo, volume_weight_fn):
+    """Evaluate and validate comoving volume weights."""
+    if volume_weight_fn is None:
+        weights = comoving_volume_weight(cosmo, z)
+    else:
+        weights = volume_weight_fn(z)
+
+    weights = np.asarray(weights, dtype=np.float64)
+
+    if weights.shape != z.shape:
+        raise ValueError("Invalid volume-weight shape.")
+
+    if not np.all(np.isfinite(weights)) or np.any(weights < 0.0):
+        raise ValueError("Volume weights must be finite and non-negative.")
+
+    return weights
+
+
 def volume_limited_distribution(
     z: float | FloatArray,
     zmin: float,
@@ -368,16 +400,7 @@ def volume_limited_distribution(
     if zmin < 0.0 or zmax <= zmin:
         raise ValueError("Require 0 <= zmin < zmax.")
 
-    if cosmology is not None:
-        if cosmo is not None or volume_weight_fn is not None:
-            raise ValueError("Supply only one cosmology or volume-weight backend.")
-
-        import pyccl as ccl
-
-        cosmo = ccl.Cosmology(**cosmology)
-
-    if cosmo is None and volume_weight_fn is None:
-        raise ValueError("Supply cosmo, cosmology or volume_weight_fn.")
+    cosmo, volume_weight_fn = _resolve_volume_backend(cosmo, cosmology, volume_weight_fn)
 
     z_arr = np.asarray(z, dtype=np.float64)
     nz = np.zeros_like(z_arr)
@@ -386,20 +409,100 @@ def volume_limited_distribution(
     if np.any(mask):
         z_selected = z_arr[mask]
 
-        if volume_weight_fn is None:
-            weights = comoving_volume_weight(cosmo, z_selected)
-        else:
-            weights = volume_weight_fn(z_selected)
-
-        weights = np.asarray(weights, dtype=np.float64)
-
-        if weights.shape != z_selected.shape:
-            raise ValueError("Invalid volume-weight shape.")
-
-        if not np.all(np.isfinite(weights)) or np.any(weights < 0.0):
-            raise ValueError("Volume weights must be finite and non-negative.")
-
+        weights = _evaluate_volume_weights(z_selected, cosmo, volume_weight_fn)
         nz[mask] = weights
+
+    return _maybe_normalize(z_arr, nz, normalize)
+
+
+def comoving_density_distribution(
+    z: float | FloatArray,
+    z_input: FloatArray,
+    density_input: FloatArray,
+    *,
+    cosmo=None,
+    cosmology=None,
+    volume_weight_fn=None,
+    interpolation: str = "linear",
+    extrapolation: str = "zero",
+    z_range: tuple[float, float] | None = None,
+    normalize: bool = False,
+) -> FloatArray:
+    """Return a redshift distribution from comoving number densities.
+
+    The distribution is the comoving number density multiplied by the
+    comoving volume element per unit redshift and steradian.
+
+    Args:
+        z: Redshift or array of redshifts.
+        z_input: Redshift nodes, or interval edges for step interpolation.
+        density_input: Comoving number densities in inverse cubic Mpc.
+            For step interpolation, one density is required per interval.
+        cosmo: Optional PyCCL cosmology.
+        cosmology: Optional mapping of PyCCL cosmology parameters.
+        volume_weight_fn: Optional callable returning comoving volume weights.
+        interpolation: Density reconstruction method: ``step``,
+            ``linear``, ``cubic`` or ``log_cubic``.
+        extrapolation: Extrapolation method forwarded to the tabulated model.
+        z_range: Optional finite redshift support for interpolated densities.
+        normalize: Whether to normalize the distribution to unit integral.
+
+    Returns:
+        Galaxy counts per unit redshift and steradian, or a normalized
+        redshift distribution if requested.
+
+    Raises:
+        ValueError: If the density inputs or volume backend are invalid.
+    """
+    z_arr = np.asarray(z, dtype=np.float64)
+    if not np.all(np.isfinite(z_arr)):
+        raise ValueError("Redshifts must be finite.")
+
+    if interpolation == "step":
+        z_tab, density, lower, upper = _validate_tabulated_inputs(
+            z_input,
+            density_input,
+            interpolation,
+            extrapolation,
+            z_range,
+            comoving=True,
+        )
+
+        indices = np.searchsorted(z_tab, z_arr, side="right") - 1
+        indices = np.clip(indices, 0, density.size - 1)
+
+        mask = (z_arr >= lower) & (z_arr <= upper)
+        density_z = np.where(mask, density[indices], 0.0)
+
+    else:
+        z_tab, density, _, _ = _validate_tabulated_inputs(
+            z_input,
+            density_input,
+            interpolation,
+            extrapolation,
+            z_range,
+            comoving=True,
+        )
+
+        density_z = tabulated_distribution(
+            z_arr,
+            z_tab,
+            density,
+            interpolation=interpolation,
+            extrapolation=extrapolation,
+            z_range=z_range,
+        )
+
+    cosmo, volume_weight_fn = _resolve_volume_backend(cosmo, cosmology, volume_weight_fn)
+
+    nz = np.zeros_like(z_arr)
+    mask = density_z > 0.0
+
+    if np.any(mask):
+        nz[mask] = density_z[mask] * _evaluate_volume_weights(z_arr[mask], cosmo, volume_weight_fn)
+
+    if not np.all(np.isfinite(nz)):
+        raise ValueError("Redshift distribution must be finite.")
 
     return _maybe_normalize(z_arr, nz, normalize)
 
@@ -533,17 +636,91 @@ def student_t_distribution(
     return _maybe_normalize(z_arr, nz, normalize)
 
 
+def _validate_tabulated_inputs(
+    z_input,
+    values_input,
+    interpolation,
+    extrapolation,
+    z_range,
+    *,
+    comoving=False,
+):
+    """Validate tabulated inputs and return their effective support."""
+    methods = {"linear", "cubic", "log_cubic"}
+
+    if comoving:
+        methods.add("step")
+
+    if interpolation not in methods:
+        raise ValueError(f"Unknown interpolation method {interpolation!r}.")
+
+    if extrapolation not in {"zero", "linear"}:
+        raise ValueError(f"Unknown extrapolation method {extrapolation!r}.")
+
+    if interpolation == "step":
+        z = np.asarray(z_input, dtype=np.float64)
+        values = np.asarray(values_input, dtype=np.float64)
+
+        if z.ndim != 1 or values.ndim != 1 or z.size < 2 or z.size != values.size + 1:
+            raise ValueError("Step interpolation requires one density per interval.")
+
+        if not np.all(np.isfinite(z)) or not np.all(np.diff(z) > 0):
+            raise ValueError("Redshift edges must be finite and strictly increasing.")
+
+        if extrapolation != "zero" or z_range is not None:
+            raise ValueError("Step interpolation uses its supplied interval edges.")
+
+    else:
+        z, values = validate_axis_and_weights(z_input, values_input)
+
+    if not np.all(np.isfinite(values)) or np.any(values < 0.0):
+        raise ValueError("Distribution values must be finite and non-negative.")
+
+    if interpolation == "log_cubic" and np.any(values <= 0.0):
+        raise ValueError("Logarithmic interpolation requires strictly positive values.")
+
+    if comoving and z[0] < 0.0:
+        raise ValueError("Input redshifts must be non-negative.")
+
+    if z_range is None:
+        if extrapolation == "linear":
+            raise ValueError("Linear extrapolation requires z_range.")
+
+        lower, upper = z[0], z[-1]
+
+    else:
+        lower, upper = z_range
+
+        if not np.isfinite(lower) or not np.isfinite(upper) or lower >= upper:
+            raise ValueError("Invalid redshift range.")
+
+        if comoving and lower < 0.0:
+            raise ValueError("Redshift support must be non-negative.")
+
+    if extrapolation == "zero":
+        lower = max(lower, z[0])
+        upper = min(upper, z[-1])
+
+    if lower >= upper:
+        raise ValueError("Redshift range has no finite-width support.")
+
+    return z, values, lower, upper
+
+
 def tabulated_distribution(
     z: float | FloatArray,
     z_input: FloatArray,
     nz_input: FloatArray,
     *,
     interpolation: str = "linear",
+    extrapolation: str = "zero",
+    z_range: tuple[float, float] | None = None,
     normalize: bool = False,
 ) -> FloatArray:
     """Return a tabulated redshift distribution interpolated onto ``z``.
 
-    Values outside the tabulated redshift range are set to zero.
+    Values outside the supported redshift range are set to zero.
+    Linear extrapolation requires an explicit finite redshift range.
 
     Args:
         z: Redshift or array of redshifts.
@@ -552,6 +729,9 @@ def tabulated_distribution(
         interpolation: Interpolation method: ``linear``, ``cubic``,
             or ``log_cubic``. Logarithmic interpolation requires
             strictly positive distribution values.
+        extrapolation: Either ``zero`` or ``linear``. For logarithmic
+            interpolation, extrapolation is performed in log-space.
+        z_range: Explicit redshift support for linear extrapolation.
         normalize: Whether to normalize the distribution to unit integral.
 
     Returns:
@@ -562,31 +742,45 @@ def tabulated_distribution(
             distribution values are invalid.
     """
     z_arr = np.asarray(z, dtype=np.float64)
-    z_tab, nz_tab = validate_axis_and_weights(z_input, nz_input)
+    z_tab, nz_tab, lower, upper = _validate_tabulated_inputs(
+        z_input, nz_input, interpolation, extrapolation, z_range
+    )
 
-    if np.any(nz_tab < 0.0):
-        raise ValueError("Distribution values must be non-negative.")
+    log_space = interpolation == "log_cubic"
+    values = np.log(nz_tab) if log_space else nz_tab
+    x = np.clip(z_arr, z_tab[0], z_tab[-1])
 
     if interpolation == "linear":
-        nz = np.interp(z_arr, z_tab, nz_tab, left=0.0, right=0.0)
+        nz = np.interp(x, z_tab, values)
+        left_slope = (values[1] - values[0]) / (z_tab[1] - z_tab[0])
+        right_slope = (values[-1] - values[-2]) / (z_tab[-1] - z_tab[-2])
 
     elif interpolation in {"cubic", "log_cubic"}:
-        log_space = interpolation == "log_cubic"
-
-        if log_space and np.any(nz_tab <= 0.0):
-            raise ValueError("Logarithmic interpolation requires strictly positive values.")
-
-        values = np.log(nz_tab) if log_space else nz_tab
         spline = CubicSpline(z_tab, values, extrapolate=False)
-
-        nz = np.zeros_like(z_arr)
-        mask = (z_arr >= z_tab[0]) & (z_arr <= z_tab[-1])
-
-        interpolated = spline(z_arr[mask])
-        nz[mask] = np.exp(interpolated) if log_space else interpolated
+        nz = spline(x)
+        left_slope = spline(z_tab[0], 1)
+        right_slope = spline(z_tab[-1], 1)
 
     else:
         raise ValueError(f"Unknown interpolation method {interpolation!r}.")
+
+    if extrapolation == "linear":
+        nz = np.where(
+            z_arr < z_tab[0],
+            values[0] + left_slope * (z_arr - z_tab[0]),
+            nz,
+        )
+        nz = np.where(
+            z_arr > z_tab[-1],
+            values[-1] + right_slope * (z_arr - z_tab[-1]),
+            nz,
+        )
+
+    mask = (z_arr >= lower) & (z_arr <= upper)
+    nz = np.where(mask, nz, 0.0)
+
+    if log_space:
+        nz = np.where(mask, np.exp(nz), 0.0)
 
     nz = np.asarray(nz, dtype=np.float64)
 

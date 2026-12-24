@@ -213,3 +213,37 @@ def test_upper_bound_special_distributions(model, params):
     tail = quad(integrand, upper, np.inf, epsabs=1e-12)[0]
 
     np.testing.assert_allclose(tail / total, tolerance, rtol=1e-5)
+
+
+@pytest.mark.parametrize("interpolation", ["linear", "cubic", "log_cubic", "step"])
+def test_comoving_density_upper_bound(interpolation):
+    density = [1.0, 2.0] if interpolation == "step" else [1.0, 2.0, 3.0]
+
+    result = nz_upper_bound(
+        "comoving_density",
+        z_input=[0.0, 1.0, 2.0],
+        density_input=density,
+        interpolation=interpolation,
+    )
+
+    assert result == pytest.approx(2.0)
+
+
+@pytest.mark.parametrize(
+    "model,density_key",
+    [
+        ("tabulated", "nz_input"),
+        ("comoving_density", "density_input"),
+    ],
+)
+def test_extrapolated_upper_bound(model, density_key):
+    result = nz_upper_bound(
+        model,
+        z_input=[1.0, 2.0],
+        interpolation="log_cubic",
+        extrapolation="linear",
+        z_range=(0.0, 4.0),
+        **{density_key: [1.0, 2.0]},
+    )
+
+    assert result == pytest.approx(4.0)
