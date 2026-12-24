@@ -2,71 +2,68 @@
 
 ## Unreleased
 
-### SPHEREx survey support
+## 2.5.0 - 2026-12-24
 
-- Add eleven SPHEREx forecast presets across the v28, Khek24
-  and PowerFull configurations.
-- Support five galaxy redshift-precision populations and
-  Gaussian observed-redshift assignment.
+### Metadata and preset compatibility changes
+
+- Standardize ellipticity dispersion metadata across survey configurations.
+- Rename `shape_noise` to `ellipticity_dispersion` and
+  `released_shape_noise` to `released_ellipticity_dispersion`.
+- Preserve existing numerical values and statistical conventions.
+- Replace legacy DESI presets with explicit tracer- and region-specific presets.
+
+### Redshift distribution modelling
+
 - Add cosmology-dependent comoving number-density distributions.
 - Extend tabulated redshift distributions with cubic and log-cubic
   interpolation and bounded extrapolation.
 - Support piecewise-constant comoving number densities.
-- Include forecast survey footprints, angular number densities,
-  redshift precision ranges and reference cosmology metadata.
-- Support native forecast intervals, PowerFull logarithmic
-  redshift binning and custom tomographic configurations.
-- Document reconstruction assumptions, scientific references,
-  data provenance and redistribution status.
-- Add tomography examples and population conservation
-  regression tests.
-
-### 4MOST survey support
-
-- Add ten analytical 4MOST Cosmology Redshift Survey (CRS) presets
-  covering bright galaxies and luminous red galaxies.
-- Include published magnitude-dependent bright galaxy redshift
-  distributions and population-weighted parent reconstruction.
 - Add generic population-weighted mixtures and cosmology-dependent
   volume-limited redshift distribution models.
-- Support spectroscopic and photometric tomography, including
-  spectroscopic completeness and effective photo-z uncertainties.
-- Include published survey footprints, galaxy number densities,
-  galaxy bias and calibration metadata where available.
-- Document analytical assumptions, scientific references and
-  data provenance.
-- Add redshift and comoving-distance tomography examples,
-  population statistics and regression tests.
+- Add `nz_upper_bound` and `nz_grid` for population-based redshift extent and grid construction.
+- Support optional redshift tail extension in survey presets while preserving existing cutoffs by default.
 
-### Euclid survey support
+### DESI DR1 survey support
 
-- Add Euclid DR1-like and DR3-like simulation benchmark presets
-  while retaining the nominal analytical forecast configurations.
-- Include six-bin and thirteen-bin photometric redshift distributions,
-  preserving original numerical values.
-- Support the shared DR3-like photometric lens and source population.
-- Add reproducible data download, checksum verification, extraction
-  and preset generation tools.
-- Include published galaxy number densities, galaxy bias and
-  nuisance parameter metadata.
-- Support population-weighted parent reconstruction and custom
-  tomographic binning.
-- Document simulation provenance, CC BY 4.0 licensing, grid
-  conventions and scientific references.
-- Add Euclid tomography examples and population statistics
-  regression tests.
+- Add all twelve official DESI DR1 v1.5 redshift distributions,
+  preserving original filenames and file contents.
+- Document data provenance, licensing and SHA-256 checksums.
+- Add a public DESI data downloader and command-line interface.
+- Add survey area, weighted population and comoving density metadata.
+- Add `list_surveys` and `list_survey_presets` for preset discovery.
+- Fix binning overrides when switching between explicit and generated boundaries.
+- Reorganize survey examples into dedicated survey pages.
+- Add DESI redshift and comoving-distance tomography examples.
 
-### Documentation
+### DES Y1, Y3 and Y6 survey support
 
-- Extend parent redshift distribution theory and examples to cover
-  population mixtures, interpolation and cosmology-dependent models.
+- Add published DES Y1, Y3 and Y6 tomographic effective number densities and ellipticity dispersions, preserving the original FITS metadata and distinguishing cosmology-sample statistics from full-catalogue properties.
+- Add six lens and source presets using released DES tomographic redshift distributions.
+- Add reproducible data download, extraction and preset generation tools.
+- Include published survey footprints, sky fractions, galaxy population statistics,
+  selection boundaries, effective number densities and ellipticity dispersion conventions.
+- Support population-weighted parent reconstruction from predefined tomography.
+- Support custom tomography using reconstructed parent distributions,
+  user-supplied population weights or explicit parent models.
+- Document data provenance, redistribution status, calibration conventions
+  and scientific references.
+- Expand DES examples with released and custom tomography comparisons.
+- Add regression tests for released distributions, population weighting,
+  normalization and custom binning.
 
-- Harmonize the structure and terminology of all seven survey
-  example pages.
-- Standardize survey-specific data provenance, licensing and
-  acknowledgment documentation.
-- Distinguish analytical forecasts, simulation benchmarks and
-  observational redshift distributions.
+### KiDS survey support
+
+- Add five source galaxy presets covering KiDS-450, KiDS+VIKING-450,
+  KiDS-1000, KiDS-1000 vdB22 and KiDS-Legacy.
+- Include all 25 released tomographic redshift distributions.
+- Add reproducible data download, extraction and preset generation tools.
+- Include published observational properties, effective number densities,
+  ellipticity dispersions and redshift calibration metadata.
+- Support parent redshift reconstruction and custom tomographic binning.
+- Preserve the original released redshift grids and numerical values.
+- Document data provenance, SHA-256 checksums, CC BY 4.0 licensing
+  and release-specific acknowledgments.
+- Add KiDS tomography examples and regression tests.
 
 ### HSC survey support
 
@@ -88,68 +85,59 @@
 - Add redshift and comoving-distance tomography examples and
   regression tests.
 
+### Euclid survey support
+
+- Add Euclid DR1-like and DR3-like simulation benchmark presets
+  while retaining the nominal analytical forecast configurations.
+- Include six-bin and thirteen-bin photometric redshift distributions,
+  preserving original numerical values.
+- Support the shared DR3-like photometric lens and source population.
+- Add reproducible data download, checksum verification, extraction
+  and preset generation tools.
+- Include published galaxy number densities, galaxy bias and
+  nuisance parameter metadata.
+- Support population-weighted parent reconstruction and custom
+  tomographic binning.
+- Document simulation provenance, CC BY 4.0 licensing, grid
+  conventions and scientific references.
+- Add Euclid tomography examples and population statistics
+  regression tests.
+
+### 4MOST survey support
+
+- Add ten analytical 4MOST Cosmology Redshift Survey (CRS) presets
+  covering bright galaxies and luminous red galaxies.
+- Include published magnitude-dependent bright galaxy redshift
+  distributions and population-weighted parent reconstruction.
+- Support spectroscopic and photometric tomography, including
+  spectroscopic completeness and effective photo-z uncertainties.
+- Include published survey footprints, galaxy number densities,
+  galaxy bias and calibration metadata where available.
+- Document analytical assumptions, scientific references and
+  data provenance.
+- Add redshift and comoving-distance tomography examples,
+  population statistics and regression tests.
+
+### SPHEREx survey support
+
+- Add eleven SPHEREx forecast presets across the v28, Khek24
+  and PowerFull configurations.
+- Support five galaxy redshift-precision populations and
+  Gaussian observed-redshift assignment.
+- Include forecast survey footprints, angular number densities,
+  redshift precision ranges and reference cosmology metadata.
+- Support native forecast intervals, PowerFull logarithmic
+  redshift binning and custom tomographic configurations.
+- Document reconstruction assumptions, scientific references,
+  data provenance and redistribution status.
+- Add tomography examples and population conservation
+  regression tests.
+
 ### Optional analysis metadata
 
 - Document optional survey and sample analysis metadata, including scale cuts,
   multipole ranges and explicit correlation selection.
 - Extend the full photo-z and spec-z configurations and regression tests.
-
-### Survey metadata
-
-- Standardize ellipticity dispersion metadata across survey configurations.
-- Rename `shape_noise` to `ellipticity_dispersion` and
-  `released_shape_noise` to `released_ellipticity_dispersion`.
-- Preserve existing numerical values and statistical conventions.
-
-
-### KiDS survey support
-
-- Add five source galaxy presets covering KiDS-450, KiDS+VIKING-450,
-  KiDS-1000, KiDS-1000 vdB22 and KiDS-Legacy.
-- Include all 25 released tomographic redshift distributions.
-- Add reproducible data download, extraction and preset generation tools.
-- Include published observational properties, effective number densities,
-  ellipticity dispersions and redshift calibration metadata.
-- Support parent redshift reconstruction and custom tomographic binning.
-- Preserve the original released redshift grids and numerical values.
-- Document data provenance, SHA-256 checksums, CC BY 4.0 licensing
-  and release-specific acknowledgments.
-- Add KiDS tomography examples and regression tests.
-
-- Add published DES Y1, Y3 and Y6 tomographic effective number densities and ellipticity dispersions, preserving the original FITS metadata and distinguishing cosmology-sample statistics from full-catalogue properties.
-
-### DES Y1, Y3 and Y6 survey support
-
-- Add six lens and source presets using released DES tomographic redshift distributions.
-- Add reproducible data download, extraction and preset generation tools.
-- Include published survey footprints, sky fractions, galaxy population statistics,
-  selection boundaries, effective number densities and shape noise conventions.
-- Support population-weighted parent reconstruction from predefined tomography.
-- Support custom tomography using reconstructed parent distributions,
-  user-supplied population weights or explicit parent models.
-- Document data provenance, redistribution status, calibration conventions
-  and scientific references.
-- Expand DES examples with released and custom tomography comparisons.
-- Add regression tests for released distributions, population weighting,
-  normalization and custom binning.
-
-### DESI DR1 survey support
-
-- Add all twelve official DESI DR1 v1.5 redshift distributions,
-  preserving original filenames and file contents.
-- Replace legacy DESI presets with explicit tracer- and region-specific presets.
-- Document data provenance, licensing and SHA-256 checksums.
-- Add a public DESI data downloader and command-line interface.
-- Add survey area, weighted population and comoving density metadata.
-- Add `list_surveys` and `list_survey_presets` for preset discovery.
-- Fix binning overrides when switching between explicit and generated boundaries.
-- Reorganize survey examples into dedicated survey pages.
-- Add DESI redshift and comoving-distance tomography examples.
-
-### Added
-
-- Add `nz_upper_bound` and `nz_grid` for population-based redshift extent and grid construction.
-- Support optional redshift tail extension in survey presets while preserving existing cutoffs by default.
 
 ### Fixed
 
@@ -158,6 +146,15 @@
 
 ### Documentation and testing
 
+- Extend parent redshift distribution theory and examples to cover
+  population mixtures, interpolation and cosmology-dependent models.
+
+- Harmonize the structure and terminology of all survey
+  example pages.
+- Standardize survey-specific data provenance, licensing and
+  acknowledgment documentation.
+- Distinguish analytical forecasts, simulation benchmarks and
+  observational redshift distributions.
 - Standardize compact table styling throughout the documentation.
 - Add a comprehensive quick overview of mathematical, numerical
   and scientific conventions.
