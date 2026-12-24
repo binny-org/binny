@@ -79,8 +79,14 @@ extensions = [
     "sphinx_design",
     "sphinx_multiversion",
     "sphinx_copybutton",
+    "sphinxcontrib.bibtex",
     "matplotlib.sphinxext.plot_directive",
 ]
+
+# Bibliography settings.
+bibtex_bibfiles = ["references.bib"]
+bibtex_default_style = "plain"
+bibtex_reference_style = "author_year"
 
 # Plot output settings.
 plot_formats = [("png", 300)]

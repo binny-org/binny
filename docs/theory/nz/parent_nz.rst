@@ -28,7 +28,6 @@ distribution from which the tomographic bin curves are derived. The bin
 curves therefore inherit many of their qualitative properties from the
 choice of parent model.
 
-
 What is implemented in Binny
 ----------------------------
 
@@ -62,11 +61,10 @@ well suited to survey-like baseline populations, while others are useful
 as controlled toy models for testing, pedagogy, or stress tests of a
 binning workflow.
 
-
 Survey-like baseline models
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Among the implemented models, the **Smail distribution** [Smail1994]_ is the most
+Among the implemented models, the **Smail distribution** :cite:p:`smail1994` is the most
 natural default for many survey-like applications. It is widely used in
 forecasting because it provides a smooth, unimodal distribution with a
 rising low-redshift part and a decaying high-redshift tail. This makes
@@ -143,7 +141,6 @@ the peak location itself.
    :width: 100%
    :align: center
 
-
 In practice these parameters are rarely interpreted as physical
 constants. Instead, they serve as convenient phenomenological controls
 that allow the analytic distribution to reproduce the broad statistical
@@ -158,7 +155,6 @@ a universally correct description of every galaxy sample. Real survey
 populations can contain asymmetries, shoulders, broader tails, or
 multi-component structure that are not always captured by a single Smail
 profile.
-
 
 Other useful parent models
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -222,7 +218,6 @@ Taken together, these models allow Binny to cover three broad use cases:
 - flexible alternatives with skewness or multiple components,
 - and deliberately simple toy models for controlled tests.
 
-
 Population-weighted mixtures
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -237,7 +232,6 @@ using relative population weights:
 Each component is normalized independently. The resulting mixture
 is always normalized to unit integral on the supplied grid.
 
-
 Tabulated distributions
 ^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -248,7 +242,6 @@ input values.
 Outside the native support, the distribution is zero by default.
 Linear extrapolation requires an explicit finite ``z_range`` and
 uses endpoint slopes in the interpolation space.
-
 
 Cosmology-dependent distributions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -272,7 +265,6 @@ cubic and log-cubic interpolation.
 
 Both models accept a cosmology object, cosmological parameters
 or a custom volume-weight function.
-
 
 Choosing a model in practice
 ----------------------------
@@ -298,7 +290,6 @@ effect of each modeling choice easier to isolate and interpret.
 In other words, the “best” model is not universal: it depends on whether
 one is prioritizing realism, flexibility, or controlled simplicity.
 
-
 Normalization and interpretation
 --------------------------------
 
@@ -323,15 +314,6 @@ effective number density :math:`n_{\rm gal}`.
 This separation is deliberate and useful. It allows Binny to treat the
 redshift structure of the sample independently from the survey surface
 density, which is especially convenient in forecasting workflows.
-
-
-References
-----------
-.. [Smail1994] Smail, I., Ellis, R. S., & Fitchett, M. J. (1994),
-   *Gravitational Lensing of Distant Field Galaxies by Rich Clusters*,
-   MNRAS.
-   https://articles.adsabs.harvard.edu/pdf/1994MNRAS.270..245S
-
 
 Numerical redshift extent
 -------------------------

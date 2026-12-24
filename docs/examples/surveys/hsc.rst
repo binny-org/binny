@@ -27,19 +27,19 @@ separately by Binny.
      - Source
      - 4
      - 136.9
-     - `Hamana et al. <https://arxiv.org/abs/1906.06041>`_
+     - :cite:t:`hamana2020`
    * - HSC Y3
      - ``y3``
      - Source
      - 4
      - 416.97
-     - `Li et al. <https://arxiv.org/abs/2304.00702>`_
+     - :cite:t:`li2023`
    * - HSC Y3 SDSS-BOSS
      - ``y3``
      - Lens
      - 3
      - —
-     - `Zhang et al. <https://arxiv.org/abs/2507.01386>`_
+     - :cite:t:`zhang2025_cosmology`
 
 The quoted source survey areas correspond to the respective
 cosmic shear analyses. The HSC source footprint should not
@@ -175,7 +175,7 @@ The HSC Year 3 source and lens distributions are extracted from
 the publicly accessible
 `HSC Year 3 tomographic data-sharing repository
 <https://github.com/ztq1996/hscy3-data-sharing>`_
-associated with Zhang et al.
+associated with :cite:t:`zhang2025_cosmology`.
 
 The original products can be downloaded through Binny:
 
@@ -1522,16 +1522,11 @@ bins or exclude correlation combinations.
 References
 ----------
 
-* `HSC Year 1 cosmic shear
-  <https://arxiv.org/abs/1906.06041>`_.
-* `HSC Year 3 real-space cosmic shear
-  <https://arxiv.org/abs/2304.00702>`_.
-* `HSC Year 3 Fourier-space cosmic shear
-  <https://arxiv.org/abs/2304.00701>`_.
-* `HSC Year 3 tomographic 2x2pt analysis
-  <https://arxiv.org/abs/2507.01377>`_.
-* `HSC Year 3 tomographic 3x2pt analysis
-  <https://arxiv.org/abs/2507.01386>`_.
+* HSC Year 1 cosmic shear :cite:p:`hamana2020`.
+* HSC Year 3 real-space cosmic shear :cite:p:`li2023`.
+* HSC Year 3 Fourier-space cosmic shear :cite:p:`dalal2023`.
+* HSC Year 3 tomographic 2x2pt analysis :cite:p:`zhang2025_modelling`.
+* HSC Year 3 tomographic 3x2pt analysis :cite:p:`zhang2025_cosmology`.
 * `HSC Year 3 official data release
   <https://hsc-release.mtk.nao.ac.jp/doc/index.php/s19a-shape-catalog-pdr3/>`_.
 * `HSC Year 3 tomographic data-sharing repository

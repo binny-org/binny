@@ -1140,15 +1140,10 @@ quantities inferred from the analytical redshift distributions.
 References
 ----------
 
-* `Euclid preparation: VII. Forecast validation
-  for Euclid cosmological probes
-  <https://arxiv.org/abs/1910.09273>`_.
-* `CLOE: Theoretical recipe
-  <https://arxiv.org/abs/2510.09118>`_.
-* `CLOE: Code implementation
-  <https://arxiv.org/abs/2603.22475>`_.
-* `CLOE: Inference and forecasts
-  <https://arxiv.org/abs/2510.09153>`_.
+* Euclid preparation: VII. Forecast validation for Euclid cosmological probes :cite:p:`euclid2020_forecasts`.
+* CLOE: Theoretical recipe :cite:p:`euclid2026_cloe1`.
+* CLOE: Code implementation :cite:p:`euclid2026_cloe2`.
+* CLOE: Inference and forecasts :cite:p:`euclid2026_cloe3`.
 * `CLOE repository
   <https://github.com/cloe-org/cloe>`_.
 * `cloelib repository

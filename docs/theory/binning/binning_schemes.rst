@@ -741,9 +741,7 @@ Comoving-distance binning
 Tomographic bins can be constructed using comoving radial distance
 rather than redshift.
 
-This approach is discussed by Moskowitz et al. (2023),
-`Improved Tomographic Binning of 3x2pt Lens Samples
-<https://arxiv.org/abs/2212.06754>`_, who compare equal-width
+This approach is discussed by :cite:t:`moskowitz2023`, who compare equal-width
 redshift bins, equal-width comoving-distance bins, and
 equipopulated bins.
 

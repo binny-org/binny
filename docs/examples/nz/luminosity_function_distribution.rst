@@ -30,10 +30,8 @@ limit and the luminosity distance.
 
 This follows the same basic idea used in luminosity function-based
 redshift-distribution modelling for weak-lensing source samples, as in
-Šarčević et al. 2025, ``Joint Modelling of Astrophysical Systematics for
-Cosmology with LSST Cosmic Shear`` (`arXiv:2406.03352
-<https://arxiv.org/abs/2406.03352>`_) and for galaxy clustering samples in
-Van Daalen and White 2018 (`arXiv:1703.05326 <https://arxiv.org/abs/1703.05326>`_).
+:cite:t:`sarcevic2025` and for galaxy clustering samples in
+:cite:t:`vandaalen2018`.
 
 
 Basic LF-weighted n(z)
@@ -351,8 +349,7 @@ GAMA blue and red split modelling
 
 This example shows how the underlying parent :math:`n(z)` can be modelled
 from separate luminosity functions for blue, red and all (full sample) galaxies.
-We use the GAMA (Loveday et al. `arXiv:1111.0166
-<https://arxiv.org/abs/1111.0166>`_) `r-band blue and red galaxy fits and evolve
+We use the GAMA :cite:p:`loveday2012` r-band blue and red galaxy fits and evolve
 the Schechter parameters with the GAMA :math:`Q` and :math:`P` evolution model.
 
 .. plot::

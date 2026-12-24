@@ -37,8 +37,8 @@ geometric distances, and galaxy bias evolution.
 These effects are partially degenerate in fully projected measurements
 and can be better distinguished when redshift information is retained.
 
-Tomographic weak-lensing analyses were formalized by Hu (1999)
-[Hu1999]_, who showed that even coarse redshift binning can recover
+Tomographic weak-lensing analyses were formalized by :cite:t:`hu1999`,
+who showed that even coarse redshift binning can recover
 a large fraction of the available three-dimensional information.
 
 Selections based on other galaxy properties may also provide sensitivity
@@ -48,7 +48,6 @@ galaxy bias or intrinsic alignments.
 The scientific motivation for a tomographic selection therefore
 depends on the physical information that the analysis aims to retain
 or distinguish.
-
 
 Tomographic observables in different probes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -131,7 +130,6 @@ The resulting data vector may therefore contain a mix of auto-
 and cross-correlations between the tomographic bins of different
 galaxy samples.
 
-
 Tomographic bin combinations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -184,7 +182,6 @@ combinations.
 
 The available combinations and selection criteria are described
 in :doc:`/theory/analysis/bin_combos`.
-
 
 Role of binning in cosmological analyses
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -285,7 +282,6 @@ observable correlations.
 The form of the projection kernel depends on the observable
 being considered.
 
-
 Galaxy clustering kernel
 """"""""""""""""""""""""
 
@@ -316,7 +312,6 @@ power spectrum :math:`P_{\mathrm{mm}}(k,z)`.
 This expression describes the galaxy density contribution.
 Additional physical effects, such as magnification and
 redshift-space distortions, may require further terms.
-
 
 Weak-lensing kernel
 """""""""""""""""""
@@ -369,7 +364,6 @@ Binny constructs and characterizes the underlying tomographic
 populations rather than computing the cosmological angular
 power spectra themselves.
 
-
 Choice of tomographic configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -404,12 +398,3 @@ There is no universally optimal binning prescription.
 The preferred configuration depends on the galaxy sample,
 the observable, the uncertainty model, and the scientific
 objectives of the analysis.
-
-
-References
-----------
-
-.. [Hu1999] Hu, W. (1999),
-   *Power Spectrum Tomography with Weak Lensing*,
-   ApJL 522, L21–L24.
-   https://arxiv.org/abs/astro-ph/9904153

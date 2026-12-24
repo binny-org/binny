@@ -165,5 +165,6 @@ Documentation
    theory/index
    examples/index
    citation
+   references
    contributing
    api/index

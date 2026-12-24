@@ -37,7 +37,7 @@ Available presets
 All configurations use ``role="lens"``.
 
 The native forecast intervals are adopted as observed-redshift
-bins in the v28 and Khek24 configurations. The Khek24 tomography [Khek24]_
+bins in the v28 and Khek24 configurations. The Khek24 tomography :cite:p:`khek2024`
 is a Binny convenience configuration rather than a reproduction
 of the original spherical Fourier–Bessel analysis.
 
@@ -72,8 +72,8 @@ and forecast scenarios.
 Redshift precision populations
 ------------------------------
 
-The original SPHEREx forecast [Dore14]_ and the v28 forecast
-specifications [SPHERExV28]_ divide galaxies into five
+The original SPHEREx forecast :cite:p:`dore2014` and the v28 forecast
+specifications :cite:p:`spherex_v28` divide galaxies into five
 disjoint redshift-precision populations.
 
 .. list-table:: Redshift precision specifications
@@ -99,14 +99,13 @@ disjoint redshift-precision populations.
      - 0.1–0.2
      - 0.2
 
-Following the v28 forecast specifications [SPHERExV28]_,
+Following the v28 forecast specifications :cite:p:`spherex_v28`,
 each population uses its upper precision bound as the
 Gaussian redshift scatter amplitude, with scatter proportional
 to ``1 + z``.
 
 Zero redshift bias and catastrophic outlier fraction are assumed.
 The standard Binny photometric redshift assignment model is used.
-
 
 Data access and reproducibility
 -------------------------------
@@ -121,7 +120,7 @@ specifications from ``galaxy_density_v28_base_cbe.txt``.
 The original product is not bundled. Its numerical specifications
 are recorded in the survey configuration.
 
-The PowerFull implementation [PowerFull26]_ was consulted to verify the
+The PowerFull implementation :cite:p:`lukens2026` was consulted to verify the
 Gaussian redshift assignment, observed-redshift binning and
 population normalization conventions.
 
@@ -148,8 +147,8 @@ The original comoving densities are converted from
 :math:`\mathrm{Mpc}^{-3}`.
 
 The v28 configuration assumes constant comoving density within
-each native redshift interval [SPHERExV28]_. Motivated by the smooth radial selection functions used in
-[Khek24]_ and [PowerFull26]_, Binny uses
+each native redshift interval :cite:p:`spherex_v28`. Motivated by the smooth radial selection functions used in
+:cite:t:`khek2024` and :cite:t:`lukens2026`, Binny uses
 cubic interpolation in log density at the interval midpoints,
 with bounded linear extrapolation in log density.
 
@@ -157,7 +156,6 @@ The following figure shows the normalized parent distributions
 and absolute angular densities for all five precision populations.
 The main panels show the smooth reconstructions, while the insets
 show the native v28 distributions using the same population colours.
-
 
 .. plot::
    :include-source: False
@@ -359,14 +357,12 @@ show the native v28 distributions using the same population colours.
       fig.tight_layout(h_pad=1.5)
       plt.show()
 
-
 Comoving number densities
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The native and reconstructed comoving densities are shown below.
 A logarithmic density axis illustrates the large dynamic range
 of the forecast populations.
-
 
 .. plot::
    :include-source: False
@@ -520,7 +516,6 @@ of the forecast populations.
       fig.tight_layout()
       plt.show()
 
-
 Tomographic redshift distributions
 ----------------------------------
 
@@ -532,7 +527,6 @@ boundaries for each precision population.
 
 Increasing redshift uncertainty broadens the true-redshift
 distributions and increases their overlap.
-
 
 .. plot::
    :include-source: False
@@ -712,11 +706,10 @@ distributions and increases their overlap.
       fig.tight_layout()
       plt.show()
 
-
 PowerFull tomography
 ~~~~~~~~~~~~~~~~~~~~
 
-Following [PowerFull26]_, the PowerFull configuration uses
+Following :cite:t:`lukens2026`, the PowerFull configuration uses
 logarithmically spaced observed-redshift boundaries between
 0.05 and 4.6.
 
@@ -746,7 +739,6 @@ for :math:`i=0,\ldots,N_{\mathrm{bin}}`.
 For readability, the two configurations with more than 50
 bins are shown over a restricted redshift interval.
 All bins remain available through the public API.
-
 
 .. plot::
    :include-source: False
@@ -926,7 +918,6 @@ All bins remain available through the public API.
       fig.tight_layout()
       plt.show()
 
-
 Custom tomographic binning
 --------------------------
 
@@ -958,7 +949,6 @@ transformation up to numerical accuracy.
 
 The individual bins are not independently normalized in this
 example, preserving their relative population contributions.
-
 
 .. plot::
    :include-source: False
@@ -1262,7 +1252,6 @@ example, preserving their relative population contributions.
       fig.tight_layout()
       plt.show()
 
-
 Survey properties
 -----------------
 
@@ -1283,8 +1272,8 @@ redshift precision, number density and selection assumptions.
      - 0.75
 
 The v28 footprint adopts the forecast sky fraction of
-[Dore14]_. The remaining footprints follow [Khek24]_
-and [PowerFull26]_, respectively.
+:cite:t:`dore2014`. The remaining footprints follow :cite:t:`khek2024`
+and :cite:t:`lukens2026`, respectively.
 
 Population statistics
 ---------------------
@@ -1305,7 +1294,6 @@ number densities for the requested tomographic configuration.
 
 The selected population may be smaller than the parent
 population because of redshift selection losses.
-
 
 Analysis metadata
 -----------------
@@ -1333,30 +1321,10 @@ recomputed consistently.
 
 Analysis metadata is retained for downstream applications.
 
-References
-----------
-
-.. [Dore14] Doré et al. (2014),
-   `Cosmology with the SPHEREx All-Sky Spectral Survey
-   <https://arxiv.org/abs/1412.4872>`_.
-
-.. [SPHERExV28] SPHEREx Collaboration,
-   `Public forecast products, v28
-   <https://github.com/SPHEREx/Public-products>`_.
-
-.. [Khek24] Khek, Gebhardt and Doré (2024),
-   `Physical Review D 110, 063524
-   <https://doi.org/10.1103/PhysRevD.110.063524>`_
-   (`arXiv:2212.05760 <https://arxiv.org/abs/2212.05760>`_).
-
-.. [PowerFull26] PowerFull (2026),
-   `arXiv:2608.18334
-   <https://arxiv.org/abs/2608.18334>`_.
-
-Additional resources:
+Additional resources
+--------------------
 
 * `SPHEREx official website <https://spherex.caltech.edu/>`_.
-
 
 Data provenance and licensing
 -----------------------------
