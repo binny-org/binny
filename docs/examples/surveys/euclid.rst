@@ -1,5 +1,5 @@
-Euclid survey
-=============
+Euclid
+======
 
 Binny provides analytical Euclid forecast configurations and
 predefined redshift distributions from publicly available Euclid

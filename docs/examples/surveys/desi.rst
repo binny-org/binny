@@ -1,5 +1,5 @@
-DESI survey
-===========
+DESI
+====
 
 Binny provides spectroscopic redshift distributions from the
 Dark Energy Spectroscopic Instrument (DESI), using the official
