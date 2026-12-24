@@ -20,7 +20,7 @@ List all available surveys:
 
 .. code-block:: text
 
-   ['des', 'desi', 'euclid', 'hsc', 'kids', 'lsst', 'roman']
+   ['4most', 'des', 'desi', 'euclid', 'hsc', 'kids', 'lsst', 'roman']
 
 Inspect the available presets for any survey:
 
@@ -66,6 +66,7 @@ Survey examples
    :maxdepth: 1
 
    survey_presets
+   4most
    des
    desi
    euclid
