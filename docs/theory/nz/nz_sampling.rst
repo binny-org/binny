@@ -15,8 +15,8 @@ distributions, nonuniform redshift grids, reproducible random sampling,
 and optional observational transformations.
 
 The implementation uses inverse cumulative distribution function (CDF)
-sampling with exact inversion of the piecewise-linear density between
-grid nodes.
+sampling :cite:p:`wiki_inverse_transform` with exact inversion of the
+piecewise-linear density between grid nodes.
 
 This provides a direct connection between theoretical redshift
 distributions and object-level mock catalogs.
