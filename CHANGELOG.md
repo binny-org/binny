@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+### SPHEREx survey support
+
+- Add eleven SPHEREx forecast presets across the v28, Khek24
+  and PowerFull configurations.
+- Support five galaxy redshift-precision populations and
+  Gaussian observed-redshift assignment.
+- Add cosmology-dependent comoving number-density distributions.
+- Extend tabulated redshift distributions with step, cubic and
+  log-cubic interpolation and bounded extrapolation.
+- Include forecast survey footprints, angular number densities,
+  redshift precision ranges and reference cosmology metadata.
+- Support native forecast intervals, PowerFull logarithmic
+  redshift binning and custom tomographic configurations.
+- Document reconstruction assumptions, scientific references,
+  data provenance and redistribution status.
+- Add tomography examples and population conservation
+  regression tests.
+
 ### 4MOST survey support
 
 - Add ten analytical 4MOST Cosmology Redshift Survey (CRS) presets
