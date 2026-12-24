@@ -19,6 +19,14 @@
 - Simplify bibliography author lists and collaboration attribution.
 - Remove redundant citations and plotting layout warnings.
 - Correct the skew-normal model docstring.
+- Audit all scientific theory pages for mathematical correctness and clarity.
+- Clarify redshift distribution conventions, tomographic boundaries,
+  population normalization, purity, contamination and completeness.
+- Consolidate survey preset documentation into the survey overview.
+- Simplify all nine survey examples while retaining survey-specific
+  modelling assumptions, usage examples and data provenance.
+- Extract 30 standalone survey plotting scripts to eliminate duplicated code.
+- Restrict the LSST example page to analytical forecast configurations.
 
 ### Bin combinations and selection (breaking changes)
 
