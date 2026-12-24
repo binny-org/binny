@@ -5,8 +5,10 @@ Binny provides analytical LSST forecast configurations for lens
 and source galaxy samples in Year 1 and Year 10, together with
 a catalogue-derived source population from Data Preview 2 (DP2).
 
-The analytical configurations are intended for forecasting and
-do not represent calibrated observational redshift distributions.
+The analytical configurations are based on the DESC Science
+Requirements Document :cite:p:`desc_srd` and are intended for
+forecasting rather than representing calibrated observational
+redshift distributions.
 
 Available presets
 -----------------
