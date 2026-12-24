@@ -1,0 +1,963 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Examples" href="../../examples/index.html"><link rel="prev" title="Bin diagnostics" href="diagnostics.html">
+        <link rel="prefetch" href="../../_static/assets/logo.png" as="image">
+        <link rel="prefetch" href="../../_static/assets/logo.png" as="image">
+
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>Bin-index combinations - Binny documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/binny-palette.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/binny.css?v=f6dead48" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #73407f;
+  --color-brand-content: #6c7da8;
+  --color-link: #6c7da8;
+  --color-link--hover: #765b98;
+  --color-link--visited: #73407f;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #8ad5b6;
+  --color-brand-content: #919ebe;
+  --color-link: #919ebe;
+  --color-link--hover: #8ad5b6;
+  --color-link--visited: #919ebe;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #8ad5b6;
+  --color-brand-content: #919ebe;
+  --color-link: #919ebe;
+  --color-link--hover: #8ad5b6;
+  --color-link--visited: #919ebe;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Binny  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/assets/logo.png" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/assets/logo.png" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">Binny  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html"> Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html"> Architecture</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html"> Theory</a><input aria-label="Toggle navigation of  Theory" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../conventions.html"> Conventions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../nz/index.html">Redshift distributions</a><input aria-label="Toggle navigation of Redshift distributions" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../nz/parent_nz.html"> Analytic parent n(z) models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nz/nz_from_lf.html"> LF-weighted parent n(z)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nz/nz_sampling.html"> Mock redshift catalog sampling</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../binning/index.html">Binning</a><input aria-label="Toggle navigation of Binning" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../binning/binning_schemes.html"> Binning schemes</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../binning/uncertainties/index.html"> Redshift uncertainties</a><input aria-label="Toggle navigation of  Redshift uncertainties" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../binning/uncertainties/photoz.html"> Photometric-redshift uncertainties</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../binning/uncertainties/specz.html"> Spectroscopic-redshift uncertainties</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tomography/index.html">Tomography</a><input aria-label="Toggle navigation of Tomography" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tomography/tomography.html"> Tomography</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tomography/applications.html"> Applications of tomography</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../calibration/index.html">Calibration</a><input aria-label="Toggle navigation of Calibration" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../calibration/nz_from_mocks.html"> Calibration from mocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calibration/photoz_fitting.html"> Photometric-redshift error fitting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calibration/psf_selection.html"> PSF-dependent source selection</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="index.html">Analysis</a><input aria-label="Toggle navigation of Analysis" checked="" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="statistics.html"> Bin summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="diagnostics.html"> Bin diagnostics</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#"> Bin-index combinations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html"> Examples</a><input aria-label="Toggle navigation of  Examples" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/nz/index.html">Redshift distributions</a><input aria-label="Toggle navigation of Redshift distributions" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/nz/nz_modelling.html"> Parent n(z) models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/nz/luminosity_function_distribution.html"> LF-weighted n(z) models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/nz/nz_sampling.html"> Mock redshift catalog sampling</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/binning/index.html">Binning</a><input aria-label="Toggle navigation of Binning" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/binning/binning_schemes.html"> Binning schemes</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/tomography/index.html">Tomography</a><input aria-label="Toggle navigation of Tomography" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/tomography/photoz_bins.html"> Photometric bins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/tomography/specz_bins.html"> Spectroscopic bins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/tomography/predefined_bins.html">Predefined bins</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/calibration/index.html">Calibration</a><input aria-label="Toggle navigation of Calibration" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/calibration/nz_calibration.html"> Parent n(z) from mocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/calibration/photoz_fitting.html"> Photometric-redshift error fitting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/calibration/psf_selection.html"> PSF-dependent source selection</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/analysis/index.html">Analysis</a><input aria-label="Toggle navigation of Analysis" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/analysis/parent_statistics.html"> Parent distribution statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/analysis/bin_summaries.html"> Bin summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/analysis/bin_diagnostics.html"> Bin diagnostics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/analysis/selections.html"> Bin-pair selections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/analysis/sample_composition.html"> Sample composition</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/surveys/index.html">Surveys</a><input aria-label="Toggle navigation of Surveys" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/surveys/4most.html">4MOST</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/surveys/des.html">DES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/surveys/desi.html">DESI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/surveys/euclid.html">Euclid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/surveys/hsc.html">HSC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/surveys/kids.html">KiDS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/surveys/lsst.html">LSST</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/surveys/roman.html">Roman</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/surveys/spherex.html">SPHEREx</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html"> Citation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html"> Contributing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">Binny API</a><input aria-label="Toggle navigation of Binny API" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/modules.html">binny</a><input aria-label="Toggle navigation of binny" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/binny.html">binny package</a><input aria-label="Toggle navigation of binny package" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.nz.html">binny.nz package</a><input aria-label="Toggle navigation of binny.nz package" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.nz.luminosity_function_distribution.html">Luminosity-function distribution</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.nz.models.html">binny.nz.models module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.nz.registry.html">binny.nz.registry module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.nz.sampling.html">binny.nz.sampling module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.binning.html">binny.binning package</a><input aria-label="Toggle navigation of binny.binning package" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.assignments.html">binny.binning.assignments module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.core.html">binny.binning.core module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.edges.html">binny.binning.edges module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.photoz.html">binny.binning.photoz module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.scheme_registry.html">binny.binning.scheme_registry module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.specs.html">binny.binning.specs module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.specz.html">binny.binning.specz module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.tomography.html">binny.tomography package</a><input aria-label="Toggle navigation of binny.tomography package" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.tomography.builders.html">binny.tomography.builders module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.tomography.core.html">binny.tomography.core module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.tomography.predefined.html">binny.tomography.predefined module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.tomography.specs.html">binny.tomography.specs module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.calibration.html">binny.calibration package</a><input aria-label="Toggle navigation of binny.calibration package" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.calibration.depth.html">binny.calibration.depth module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.calibration.photoz_fitting.html">binny.binning.photoz_fitting module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.calibration.psf_selection.html">binny.nz.psf_selection module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.analysis.html">binny.analysis package</a><input aria-label="Toggle navigation of binny.analysis package" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.analysis.combinations.html">binny.analysis.combinations module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.analysis.comparison.html">binny.analysis.comparison module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.analysis.composition.html">binny.analysis.composition module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.analysis.stats.html">binny.analysis.stats module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.surveys.html">binny.surveys package</a><input aria-label="Toggle navigation of binny.surveys package" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.surveys.configs.html">binny.surveys.configs package</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.surveys.data.html">binny.surveys.data package</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.surveys.config_utils.html">binny.surveys.config_utils module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.surveys.sky.html">binny.surveys.sky module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.surveys.survey_presets.html">binny.surveys.survey_presets module</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/binny.style.html">binny.style package</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.axes.html">binny.axes package</a><input aria-label="Toggle navigation of binny.axes package" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.axes.bin_edges.html">binny.axes.bin_edges module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.axes.grids.html">binny.axes.grids module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.axes.mixed_edges.html">binny.axes.mixed_edges module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.cosmology.html">binny.cosmology package</a><input aria-label="Toggle navigation of binny.cosmology package" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.cosmology.ccl_wrappers.html">binny.cosmology.ccl_wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.utils.html">binny.utils package</a><input aria-label="Toggle navigation of binny.utils package" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.broadcasting.html">binny.utils.broadcasting module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.geometry.html">binny.utils.geometry module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.io.html">binny.utils.io module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.metadata.html">binny.utils.metadata module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.normalization.html">binny.utils.normalization module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.pairwise_metrics.html">binny.utils.pairwise_metrics module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.relations.html">binny.utils.relations module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.types.html">binny.utils.types module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.validators.html">binny.utils.validators module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/binny-org/binny/blob/main/docs/theory/analysis/bin_combos.rst?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/binny-org/binny/edit/main/docs/theory/analysis/bin_combos.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="logo-bin-index-combinations">
+<h1><a class="reference internal" href="../../_images/logo.png"><img alt="logo" src="../../_images/logo.png" style="width: 32px;" /></a> Bin-index combinations<a class="headerlink" href="#logo-bin-index-combinations" title="Link to this heading"><span>#</span></a></h1>
+<p>Tomographic analyses often operate on combinations of redshift
+distributions rather than individual bins.</p>
+<p>Binny separates the construction of these combinations into two
+operations:</p>
+<ul class="simple">
+<li><p>Defining the candidate index combinations through a topology.</p></li>
+<li><p>Selecting combinations that satisfy a mathematical condition.</p></li>
+</ul>
+<p>The functions <a class="reference internal" href="../../api/binny.analysis.html#binny.analysis.bin_pairs" title="binny.analysis.bin_pairs"><code class="xref py py-func docutils literal notranslate"><span class="pre">binny.analysis.bin_pairs()</span></code></a> and
+<a class="reference internal" href="../../api/binny.analysis.html#binny.analysis.bin_combinations" title="binny.analysis.bin_combinations"><code class="xref py py-func docutils literal notranslate"><span class="pre">binny.analysis.bin_combinations()</span></code></a> implement these operations
+without modifying the underlying tomographic distributions.</p>
+<section id="tuple-topologies">
+<span id="bin-combination-topologies"></span><h2>Tuple topologies<a class="headerlink" href="#tuple-topologies" title="Link to this heading"><span>#</span></a></h2>
+<p>Consider <span class="math notranslate nohighlight">\(r\)</span> slots with corresponding bin-index sets
+<span class="math notranslate nohighlight">\(K_1,\ldots,K_r\)</span>.</p>
+<p>The complete set of ordered combinations is the Cartesian product</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathcal{C} = K_1 \times \cdots \times K_r.\]</div>
+</div>
+<p>A topology restricts this set using mathematical relations between
+the bin indices.</p>
+<section id="pair-topologies">
+<h3>Pair topologies<a class="headerlink" href="#pair-topologies" title="Link to this heading"><span>#</span></a></h3>
+<p>For pairs <span class="math notranslate nohighlight">\((i,j)\)</span>, Binny supports the following topologies.</p>
+<div class="table-wrapper colwidths-given binny-table compact-table docutils container">
+<table class="binny-table compact-table docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Topology</p></th>
+<th class="head"><p>Condition</p></th>
+<th class="head"><p>Number for <span class="math notranslate nohighlight">\(N\)</span> bins</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cartesian</span></code></p></td>
+<td><p>No restriction</p></td>
+<td><p><span class="math notranslate nohighlight">\(N^2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diagonal</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i=j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(N\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">off_diagonal</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i\ne j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(N(N-1)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">upper</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i\le j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(N(N+1)/2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lower</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i\ge j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(N(N+1)/2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">strict_upper</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i&lt;j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(N(N-1)/2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">strict_lower</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i&gt;j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(N(N-1)/2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nondecreasing</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i\le j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(N(N+1)/2\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The counts above assume a common index domain containing
+<span class="math notranslate nohighlight">\(N\)</span> bins.</p>
+<p>The following figure illustrates every topology for five bins.
+Rows correspond to the first index <span class="math notranslate nohighlight">\(i\)</span>, and columns
+correspond to the second index <span class="math notranslate nohighlight">\(j\)</span>.</p>
+<p>Colored cells represent included combinations.</p>
+<figure class="align-default">
+<img alt="../../_images/bin_combos-1.png" class="plot-directive" src="../../_images/bin_combos-1.png" />
+</figure>
+</section>
+<section id="symmetric-and-independent-samples">
+<h3>Symmetric and independent samples<a class="headerlink" href="#symmetric-and-independent-samples" title="Link to this heading"><span>#</span></a></h3>
+<p>The default topology is <code class="docutils literal notranslate"><span class="pre">cartesian</span></code>. Binny does not assume
+symmetry, even when both slots refer to the same tomography.</p>
+<p>For an observable satisfying</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[C^{ij} = C^{ji},\]</div>
+</div>
+<p>both the upper and lower triangular topologies provide one
+representative of each unordered pair.</p>
+<p>The inclusive triangles retain diagonal combinations, whereas
+the strict triangles exclude them.</p>
+<p>In contrast, <code class="docutils literal notranslate"><span class="pre">off_diagonal</span></code> retains both orientations of every
+pair with unequal indices.</p>
+<p>For distinct samples, the natural unrestricted topology is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathcal{C} = K_1 \times K_2,\]</div>
+</div>
+<p>with</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[|\mathcal{C}| = N_1N_2.\]</div>
+</div>
+<p>This need not form a square matrix.</p>
+<p>For example, a lens sample containing five bins and a source
+sample containing eight bins produces forty Cartesian pairs.</p>
+<p>Equal numerical indices in distinct samples do not imply
+equivalent redshift distributions or physical symmetry.</p>
+<p>Restricted topologies require matching index domains. Their
+physical appropriateness must be determined by the user.</p>
+</section>
+<section id="higher-order-topologies">
+<h3>Higher-order topologies<a class="headerlink" href="#higher-order-topologies" title="Link to this heading"><span>#</span></a></h3>
+<p>For combinations of arbitrary order, Binny supports</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cartesian</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">diagonal</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nondecreasing</span></code>.</p></li>
+</ul>
+<p>For a common index domain containing <span class="math notranslate nohighlight">\(N\)</span> bins, these are
+defined as follows.</p>
+<p>Cartesian:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[(i_1,\ldots,i_r)\in K^r,\]</div>
+</div>
+<p>with</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[|\mathcal{C}|=N^r.\]</div>
+</div>
+<p>Diagonal:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[i_1=i_2=\cdots=i_r,\]</div>
+</div>
+<p>with</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[|\mathcal{C}|=N.\]</div>
+</div>
+<p>Nondecreasing:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[i_1\le i_2\le\cdots\le i_r,\]</div>
+</div>
+<p>with</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[|\mathcal{C}|=\binom{N+r-1}{r}.\]</div>
+</div>
+<p>Nondecreasing combinations allow repeated indices and remove
+permutation redundancy when all slots are interchangeable.</p>
+<p>For pairs, <code class="docutils literal notranslate"><span class="pre">nondecreasing</span></code> is equivalent to <code class="docutils literal notranslate"><span class="pre">upper</span></code>.</p>
+<p>When the slots represent physically distinct quantities,
+the Cartesian topology preserves their ordering.</p>
+</section>
+</section>
+<section id="selection-expressions">
+<span id="bin-combination-expressions"></span><h2>Selection expressions<a class="headerlink" href="#selection-expressions" title="Link to this heading"><span>#</span></a></h2>
+<p>A selection expression restricts the candidate set further:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathcal{S}
+=
+\left\{
+    \boldsymbol{i}\in\mathcal{C}
+    : P(\boldsymbol{i})
+\right\},\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(P\)</span> is a Boolean predicate.</p>
+<p>In Binny, this predicate is supplied through the <code class="docutils literal notranslate"><span class="pre">where</span></code>
+argument.</p>
+<p>For example,</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">where</span><span class="o">=</span><span class="s2">"mean_z[1] - mean_z[0] &gt; 0.2"</span>
+</pre></div>
+</div>
+<p>requires the mean redshift of the second selected distribution
+to exceed that of the first by more than 0.2.</p>
+<p>The indices in square brackets refer to tuple slots, not to
+fixed tomographic bin identifiers.</p>
+<section id="distribution-properties">
+<h3>Distribution properties<a class="headerlink" href="#distribution-properties" title="Link to this heading"><span>#</span></a></h3>
+<p>For a distribution <span class="math notranslate nohighlight">\(n_i(z)\)</span>, define its integrated
+amplitude as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[A_i = \int n_i(z)\,\mathrm{d}z.\]</div>
+</div>
+<p>For a nonzero distribution, the corresponding normalized PDF is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[p_i(z)=\frac{n_i(z)}{A_i}.\]</div>
+</div>
+<p>Its cumulative distribution is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[F_i(z)=\int_{z_{\min}}^z p_i(t)\,\mathrm{d}t.\]</div>
+</div>
+<p>The following quantities are available within selection
+expressions.</p>
+<div class="table-wrapper colwidths-given binny-table compact-table docutils container">
+<table class="binny-table compact-table docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Expression</p></th>
+<th class="head"><p>Definition for slot <span class="math notranslate nohighlight">\(s\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">indices[s]</span></code></p></td>
+<td><p>Bin identifier <span class="math notranslate nohighlight">\(i_s\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mean_z[s]</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\int z p_{i_s}(z)\,\mathrm{d}z\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">median_z[s]</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(F_{i_s}^{-1}(0.5)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">peak_z[s]</span></code></p></td>
+<td><p>Redshift of the maximum sampled distribution</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">width[s]</span></code></p></td>
+<td><p>Central 68% interval width:
+<span class="math notranslate nohighlight">\(F_{i_s}^{-1}(0.84)-F_{i_s}^{-1}(0.16)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">norm[s]</span></code></p></td>
+<td><p>Integrated amplitude <span class="math notranslate nohighlight">\(A_{i_s}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The integrated amplitude depends on the normalization of
+the supplied distributions.</p>
+<p>For independently normalized PDFs, <code class="docutils literal notranslate"><span class="pre">norm[s]</span></code> is approximately
+one and does not represent the fraction of galaxies assigned
+to a bin.</p>
+<p>Population fractions should instead be obtained from the
+corresponding population statistics.</p>
+</section>
+<section id="mathematical-operators">
+<h3>Mathematical operators<a class="headerlink" href="#mathematical-operators" title="Link to this heading"><span>#</span></a></h3>
+<p>Selection expressions support:</p>
+<ul class="simple">
+<li><p>Arithmetic: <code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">/</span></code> and <code class="docutils literal notranslate"><span class="pre">**</span></code>.</p></li>
+<li><p>Absolute differences through <code class="docutils literal notranslate"><span class="pre">abs()</span></code>.</p></li>
+<li><p>Comparisons and chained comparisons.</p></li>
+<li><p>Boolean operators: <code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code> and <code class="docutils literal notranslate"><span class="pre">not</span></code>.</p></li>
+</ul>
+<p>For example,</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">where</span><span class="o">=</span><span class="s2">"mean_z[0] &lt; mean_z[1]"</span>
+
+<span class="n">where</span><span class="o">=</span><span class="s2">"abs(width[1] - width[0]) &lt; 0.1"</span>
+
+<span class="n">where</span><span class="o">=</span><span class="s2">"indices[0] &lt; indices[1] &lt; indices[2]"</span>
+</pre></div>
+</div>
+<p>Multiple conditions may be combined directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">where</span><span class="o">=</span><span class="s2">"mean_z[1] - mean_z[0] &gt; 0.2 and overlap() &lt; 0.1"</span>
+</pre></div>
+</div>
+<p>Undefined numerical conditions do not retain the corresponding
+combination.</p>
+</section>
+</section>
+<section id="distribution-overlap">
+<span id="bin-combination-overlap"></span><h2>Distribution overlap<a class="headerlink" href="#distribution-overlap" title="Link to this heading"><span>#</span></a></h2>
+<p>Overlap can provide a useful measure of similarities between
+tomographic redshift distributions.</p>
+<p>Binny implements a pointwise-minimum overlap with three
+normalization choices.</p>
+<p>These definitions apply to combinations of arbitrary order.</p>
+<section id="pdf-normalization">
+<h3>PDF normalization<a class="headerlink" href="#pdf-normalization" title="Link to this heading"><span>#</span></a></h3>
+<p>The default definition independently normalizes each selected
+distribution before calculating its overlap:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[O_{\mathrm{pdf}}
+=
+\int
+\min_{1\le s\le r}
+\left[
+    \frac{n_{i_s}(z)}{A_{i_s}}
+\right]
+\mathrm{d}z.\]</div>
+</div>
+<p>This measures the common support of the normalized probability
+densities independently of their original amplitudes.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">where</span><span class="o">=</span><span class="s2">"overlap(normalization='pdf') &lt; 0.2"</span>
+</pre></div>
+</div>
+<p>Since <code class="docutils literal notranslate"><span class="pre">pdf</span></code> is the default, this is equivalent to</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">where</span><span class="o">=</span><span class="s2">"overlap() &lt; 0.2"</span>
+</pre></div>
+</div>
+</section>
+<section id="minimum-area-normalization">
+<h3>Minimum-area normalization<a class="headerlink" href="#minimum-area-normalization" title="Link to this heading"><span>#</span></a></h3>
+<p>Under minimum-area normalization, the integrated pointwise
+minimum is divided by the smallest individual integrated
+amplitude:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[O_{\mathrm{min\,area}}
+=
+\frac{
+    \int
+    \min_{1\le s\le r}
+    n_{i_s}(z)\,\mathrm{d}z
+}{
+    \min_{1\le s\le r} A_{i_s}
+}.\]</div>
+</div>
+<p>Unlike PDF normalization, the relative amplitudes of the
+original curves are retained when computing the pointwise
+minimum.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">where</span><span class="o">=</span><span class="s2">"overlap(normalization='min_area') &lt; 0.2"</span>
+</pre></div>
+</div>
+</section>
+<section id="without-normalization">
+<h3>Without normalization<a class="headerlink" href="#without-normalization" title="Link to this heading"><span>#</span></a></h3>
+<p>The unnormalized overlap is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[O_{\mathrm{none}}
+=
+\int
+\min_{1\le s\le r}
+n_{i_s}(z)\,\mathrm{d}z.\]</div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">where</span><span class="o">=</span><span class="s2">"overlap(normalization='none') &lt; 0.2"</span>
+</pre></div>
+</div>
+<p>This quantity retains the units of the integrated distributions.</p>
+</section>
+<section id="interpretation">
+<h3>Interpretation<a class="headerlink" href="#interpretation" title="Link to this heading"><span>#</span></a></h3>
+<p>For nonnegative, nonzero distributions, the PDF and minimum-area
+definitions satisfy</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[0\le O_{\mathrm{pdf}}\le 1,\]</div>
+</div>
+<p>and</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[0\le O_{\mathrm{min\,area}}\le 1.\]</div>
+</div>
+<p>When all selected distributions have equal integrated amplitudes,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[O_{\mathrm{pdf}}=O_{\mathrm{min\,area}}.\]</div>
+</div>
+<p>When all distributions are independently normalized to unit area,
+all three definitions coincide.</p>
+<p>A zero-area distribution produces zero overlap.</p>
+<p>Distributions defined on different redshift grids are aligned
+before the overlap is evaluated. The integral is computed
+numerically using the trapezoidal rule.</p>
+<p>Distribution overlap describes shared redshift support. It does
+not directly measure shared galaxy identities, physical
+correlations, or lensing efficiency.</p>
+</section>
+</section>
+<section id="user-defined-metrics">
+<h2>User-defined metrics<a class="headerlink" href="#user-defined-metrics" title="Link to this heading"><span>#</span></a></h2>
+<p>The built-in overlap definition is not intended to cover every
+scientific application.</p>
+<p>Users can provide arbitrary scalar metrics of the form</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[M(z,n_{i_1},\ldots,n_{i_r})\longrightarrow\mathbb{R}.\]</div>
+</div>
+<p>A metric receives a common redshift grid followed by the selected
+distributions in tuple-slot order.</p>
+<p>For example, a distance between two distributions may be
+defined as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[D(n_i,n_j)
+=
+\int |n_i(z)-n_j(z)|\,\mathrm{d}z.\]</div>
+</div>
+<p>The corresponding callable can be supplied directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">bin_pairs</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">distance</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">),</span> <span class="n">z</span><span class="p">)</span>
+
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">bin_pairs</span><span class="p">(</span>
+    <span class="n">tomo</span><span class="p">,</span>
+    <span class="n">topology</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span>
+    <span class="n">where</span><span class="o">=</span><span class="s2">"distance() &gt; 0.1"</span><span class="p">,</span>
+    <span class="n">metrics</span><span class="o">=</span><span class="p">{</span><span class="s2">"distance"</span><span class="p">:</span> <span class="n">distance</span><span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Custom metrics receive the supplied curve amplitudes without
+automatic normalization.</p>
+<p>Their definition, normalization, units and interpretation
+are determined entirely by the user.</p>
+</section>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading"><span>#</span></a></h2>
+<p>See <a class="reference internal" href="../../examples/analysis/selections.html"><span class="doc"> Bin-pair selections</span></a> for practical
+examples of topology construction, mathematical selections,
+overlap diagnostics and custom metrics.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../../examples/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title"> Examples</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="diagnostics.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title"> Bin diagnostics</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Nikolina Šarčević, Matthijs van der Wild, Rebekah Polen
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/binny-org/binny" aria-label="GitHub">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0"
+                     viewBox="0 0 16 16">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+                    0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                    -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
+                    2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+                    0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21
+                    2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26
+                    1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+                    .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65
+                    3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01
+                    2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16
+                    8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#"> Bin-index combinations</a><ul>
+<li><a class="reference internal" href="#tuple-topologies">Tuple topologies</a><ul>
+<li><a class="reference internal" href="#pair-topologies">Pair topologies</a></li>
+<li><a class="reference internal" href="#symmetric-and-independent-samples">Symmetric and independent samples</a></li>
+<li><a class="reference internal" href="#higher-order-topologies">Higher-order topologies</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#selection-expressions">Selection expressions</a><ul>
+<li><a class="reference internal" href="#distribution-properties">Distribution properties</a></li>
+<li><a class="reference internal" href="#mathematical-operators">Mathematical operators</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#distribution-overlap">Distribution overlap</a><ul>
+<li><a class="reference internal" href="#pdf-normalization">PDF normalization</a></li>
+<li><a class="reference internal" href="#minimum-area-normalization">Minimum-area normalization</a></li>
+<li><a class="reference internal" href="#without-normalization">Without normalization</a></li>
+<li><a class="reference internal" href="#interpretation">Interpretation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#user-defined-metrics">User-defined metrics</a></li>
+<li><a class="reference internal" href="#further-reading">Further reading</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f16c4c56"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>
