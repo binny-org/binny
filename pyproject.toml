@@ -1,6 +1,6 @@
 [project]
 name = "pybinny"
-version = "2.4.0"
+version = "2.5.0"
 description = "Flexible tomographic binning algorithms for cosmology."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -98,7 +98,7 @@ where = ["src"]
 "binny.surveys" = ["configs/*.yaml", "data/*", "data/*/*.md", "data/desi/*/*/*.txt", "data/des/*/*.txt", "data/des/*/*.yaml", "data/kids/*/*.txt", "data/kids/*/*.yaml", "data/hsc/*/*.txt", "data/hsc/*/*.yaml", "data/euclid/*/*.txt", "data/euclid/*/*.yaml"]
 
 [tool.bumpversion]
-current_version = "2.4.0"
+current_version = "2.5.0"
 commit = true
 tag = true
 
