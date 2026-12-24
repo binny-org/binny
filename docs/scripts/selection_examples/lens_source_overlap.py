@@ -429,5 +429,3 @@ for i_key, j_key in excluded_pairs:
     i = lens_pos[i_key]
     j = source_pos[j_key]
     draw_exclusion_overlay(ax2, i, j)
-
-plt.tight_layout()

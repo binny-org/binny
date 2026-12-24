@@ -400,5 +400,3 @@ for i_key, j_key in excluded_pairs:
 for k in range(n_lens + 1):
     ax2.axhline(k - 0.5, color="k", linewidth=1.0, zorder=21)
     ax2.axvline(k - 0.5, color="k", linewidth=1.0, zorder=21)
-
-plt.tight_layout()
