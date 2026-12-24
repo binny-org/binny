@@ -16,6 +16,7 @@ import numpy as np
 from numpy import exp
 from scipy.special import erf
 
+from binny.cosmology.ccl_wrappers import comoving_volume_weight
 from binny.nz.luminosity_function_distribution import luminosity_function_distribution
 from binny.utils.normalization import normalize_1d
 from binny.utils.types import FloatArray
@@ -28,6 +29,7 @@ __all__ = [
     "schechter_like_distribution",
     "lognormal_distribution",
     "tophat_distribution",
+    "volume_limited_distribution",
     "shifted_smail_distribution",
     "skew_normal_distribution",
     "student_t_distribution",
@@ -324,6 +326,79 @@ def tophat_distribution(
 
     z_arr = np.asarray(z, dtype=np.float64)
     nz = ((z_arr >= zmin) & (z_arr <= zmax)).astype(np.float64)
+    return _maybe_normalize(z_arr, nz, normalize)
+
+
+def volume_limited_distribution(
+    z: float | FloatArray,
+    zmin: float,
+    zmax: float,
+    *,
+    cosmo=None,
+    cosmology=None,
+    volume_weight_fn=None,
+    normalize: bool = False,
+) -> FloatArray:
+    """Return a redshift distribution with constant comoving number density.
+
+    The distribution is proportional to the comoving volume element
+    per unit redshift and steradian within the specified redshift range.
+
+    Args:
+        z: Redshift or array of redshifts.
+        zmin: Lower redshift limit.
+        zmax: Upper redshift limit.
+        cosmo: Optional PyCCL cosmology.
+        cosmology: Optional mapping of PyCCL cosmology parameters.
+        volume_weight_fn: Optional callable returning comoving volume weights.
+        normalize: Whether to normalize the distribution to unit integral.
+
+    Returns:
+        Volume-limited redshift distribution.
+
+    Raises:
+        ValueError: If the redshift limits or volume weights are invalid,
+            or neither a cosmology nor a volume-weight callable is supplied.
+    """
+    if not np.isfinite(zmin) or not np.isfinite(zmax):
+        raise ValueError("Redshift limits must be finite.")
+
+    if zmin < 0.0 or zmax <= zmin:
+        raise ValueError("Require 0 <= zmin < zmax.")
+
+    if cosmology is not None:
+        if cosmo is not None or volume_weight_fn is not None:
+            raise ValueError("Supply only one cosmology or volume-weight backend.")
+
+        import pyccl as ccl
+
+        cosmo = ccl.Cosmology(**cosmology)
+
+    if cosmo is None and volume_weight_fn is None:
+        raise ValueError("Supply cosmo, cosmology or volume_weight_fn.")
+
+    z_arr = np.asarray(z, dtype=np.float64)
+    nz = np.zeros_like(z_arr)
+    mask = (z_arr >= zmin) & (z_arr <= zmax)
+
+    if np.any(mask):
+        z_selected = z_arr[mask]
+
+        if volume_weight_fn is None:
+            weights = comoving_volume_weight(cosmo, z_selected)
+        else:
+            weights = volume_weight_fn(z_selected)
+
+        weights = np.asarray(weights, dtype=np.float64)
+
+        if weights.shape != z_selected.shape:
+            raise ValueError("Invalid volume-weight shape.")
+
+        if not np.all(np.isfinite(weights)) or np.any(weights < 0.0):
+            raise ValueError("Volume weights must be finite and non-negative.")
+
+        nz[mask] = weights
+
     return _maybe_normalize(z_arr, nz, normalize)
 
 

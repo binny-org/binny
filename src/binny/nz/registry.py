@@ -28,6 +28,7 @@ from binny.nz.models import (
     student_t_distribution,
     tabulated_distribution,
     tophat_distribution,
+    volume_limited_distribution,
 )
 from binny.utils.normalization import normalize_1d
 from binny.utils.types import DistFunc, FloatArray
@@ -96,6 +97,7 @@ _MODELS: dict[str, DistFunc] = {
     "schechter": schechter_like_distribution,
     "lognormal": lognormal_distribution,
     "tophat": tophat_distribution,
+    "volume_limited": volume_limited_distribution,
     "shifted_smail": shifted_smail_distribution,
     "skew_normal": skew_normal_distribution,
     "student_t": student_t_distribution,

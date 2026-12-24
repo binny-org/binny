@@ -14,6 +14,7 @@ from binny.nz.models import (
     student_t_distribution,
     tabulated_distribution,
     tophat_distribution,
+    volume_limited_distribution,
 )
 from binny.nz.registry import (
     available_models,
@@ -49,4 +50,5 @@ __all__ = [
     "student_t_distribution",
     "tabulated_distribution",
     "tophat_distribution",
+    "volume_limited_distribution",
 ]

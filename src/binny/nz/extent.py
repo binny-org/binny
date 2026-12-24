@@ -224,9 +224,12 @@ def nz_upper_bound(
             if weight > 0.0
         )
 
-    elif model == "tophat":
+    elif model in {"tophat", "volume_limited"}:
         lower = validate_finite_float(params["zmin"], "zmin")
         upper = validate_positive_float(params["zmax"], "zmax")
+
+        if model == "volume_limited" and lower < 0.0:
+            raise ValueError("zmin must be non-negative.")
 
         if upper <= lower:
             raise ValueError("zmax must be greater than zmin.")
