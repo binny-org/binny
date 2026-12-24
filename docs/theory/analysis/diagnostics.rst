@@ -235,7 +235,7 @@ Leakage matrices are therefore **directional**: the amount of bin
 :math:`i` leaking into bin :math:`j` need not equal the reverse.
 
 Purity, contamination, and completeness
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 These quantities describe different aspects of bin assignment.
 Let :math:`N_{ij}` denote the population assigned to bin :math:`i`

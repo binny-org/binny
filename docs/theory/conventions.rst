@@ -128,7 +128,7 @@ Detailed definitions and explanations follow below.
      - Shared by parent and bin distributions within a tomography.
    * - Tomographic distributions
      - ``bins``
-     - Mapping from zero-based bin indices to distribution arrays.
+     - Mapping from integer bin indices to distribution arrays.
    * - Tomography container
      - ``Tomography``
      - Groups distributions, grids, boundaries and associated information.
@@ -442,6 +442,7 @@ Tomographic bins are indexed by
 
 This matches the zero-based indexing used in Python arrays and the
 bin dictionaries constructed by Binny.
+Predefined tomography may retain arbitrary integer bin identifiers.
 
 Throughout the documentation, when a matrix is considered,
 

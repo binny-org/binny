@@ -32,13 +32,15 @@ model to a parent redshift distribution :math:`n(z)`. Schematically,
 
 .. math::
 
-   n_i(z) = n(z)\, S_i(z),
+   n_i^{\mathrm{raw}}(z) = n(z)\, S_i(z),
 
 where
 
 - :math:`n(z)` is the parent redshift distribution,
-- :math:`n_i(z)` is the returned tomographic bin for bin :math:`i`,
+- :math:`n_i^{\mathrm{raw}}(z)` is the raw distribution of bin :math:`i`,
 - :math:`S_i(z)` is the effective selection function.
+
+The returned bin distributions may be independently normalized.
 
 The interpretation of :math:`S_i(z)` depends on the redshift model:
 
