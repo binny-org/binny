@@ -3,10 +3,6 @@
 These data originate from the Hyper Suprime-Cam Subaru Strategic
 Program (HSC-SSP) and associated cosmological analyses.
 
-Binny does not claim ownership or authorship of the original data.
-The distributions are provided for non-commercial scientific research,
-education, reproducibility, and cosmological forecasting.
-
 ## HSC Year 1
 
 The source redshift distributions originate from the corrected
@@ -79,9 +75,5 @@ these scientific products and software available.
 Users should cite the original scientific publications and acknowledge
 the corresponding data releases when using these distributions.
 
-The original data remain subject to their respective upstream terms.
-Binny's software license does not supersede those terms or confer
-additional rights over third-party data.
 
-Explicit redistribution permission for these particular numerical
-products has not been independently established.
+See [LICENSING.md](LICENSING.md) for data-use and redistribution status.

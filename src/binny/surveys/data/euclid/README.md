@@ -14,7 +14,6 @@ by the Euclid Consortium.
 - Dataset: cloelib v0.11 + cloelike v0.3 profiling against pyccl,
   CosmoSIS and CLOE v2.1.
 - DOI: https://doi.org/10.5281/zenodo.23480065
-- License: CC BY 4.0.
 - Original archive: time_profiling_data_v1.tar.gz.
 - Original archive member: nz/nz_example.fits.
 - FITS extension: BIN_INFO.
@@ -42,7 +41,6 @@ number densities.
   Davide Sciotti and Isaac Tutusaus.
 - Dataset: v2.0.2 data for MCMC runs.
 - DOI: https://doi.org/10.5281/zenodo.10212464
-- License: CC BY 4.0.
 - Original distributions: nzTabSPV3.dat.
 - Original nuisance parameters: nuiTabSPV3.dat.
 - Number of tomographic bins: 13.
@@ -69,15 +67,14 @@ representation distributed in the October 2026 CLOE benchmark dataset.
 - Euclid Collaboration, CLOE code implementation:
   https://arxiv.org/abs/2603.22475
 
-## License and attribution
+## Reproducing the packaged distributions
 
-The redistributed data and their derived representations retain
-the Creative Commons Attribution 4.0 International license:
+Download the original benchmark products:
 
-https://creativecommons.org/licenses/by/4.0/
+    python -m binny.surveys.scripts.download_euclid --release all --output-dir euclid-data
 
-Please cite the respective original datasets, acknowledge their
-creators and cite the relevant Euclid Collaboration publications
-when using these distributions.
+Extract the redshift distributions:
 
-Binny's software license is separate from the license of these data.
+    python -m binny.surveys.scripts.extract_euclid_nz --release all --data-dir euclid-data --output-dir euclid-data/extracted
+
+See [LICENSING.md](LICENSING.md) for licensing and attribution.

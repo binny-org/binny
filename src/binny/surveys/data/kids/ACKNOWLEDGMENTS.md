@@ -24,27 +24,6 @@ the original release requirements:
 - KiDS DR5 acknowledgments:
   https://kids.strw.leidenuniv.nl/DR5/acknowledgments.php
 
-## Scientific references
-
-| Sample | Reference |
-|---|---|
-| KiDS-450 | https://arxiv.org/abs/1606.05338 |
-| KiDS+VIKING-450 | https://arxiv.org/abs/1812.06076 |
-| KiDS-1000 | https://arxiv.org/abs/2007.15635 |
-| KiDS-1000 vdB22 | https://arxiv.org/abs/2204.02396 |
-| KiDS-Legacy redshift calibration | https://arxiv.org/abs/2503.19440 |
-| KiDS-Legacy cosmic shear | https://arxiv.org/abs/2503.19441 |
-
-The original release-specific acknowledgment and accompanying
-catalogue, image calibration and shear measurement references
-should also be retained.
-
-## Data license
-
-The KiDS data products are licensed under CC BY 4.0:
-
-https://creativecommons.org/licenses/by/4.0/
-
 ## Official acknowledgment statements
 
 ### KiDS-450

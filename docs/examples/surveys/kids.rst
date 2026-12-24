@@ -1,5 +1,5 @@
-KiDS
-====
+KiDS survey
+===========
 
 
 Binny provides the calibrated source galaxy redshift distributions
@@ -56,6 +56,43 @@ Normalization and custom tomographic binning are performed by Binny.
 
 These presets describe the source samples of the released cosmic
 shear analyses.
+
+Available presets
+-----------------
+
+
+.. code-block:: python
+
+   from binny.surveys import list_survey_presets
+
+   presets = list_survey_presets("kids")
+   print(presets)
+
+Loading a preset
+----------------
+
+
+The predefined tomographic distributions can be loaded directly
+without specifying a parametric redshift distribution or a
+photometric redshift uncertainty model.
+
+.. code-block:: python
+
+   from binny.surveys import build_survey_tomography
+
+   result = build_survey_tomography(
+       "kids",
+       year="legacy",
+       role="source",
+       include_tomo_metadata=True,
+       include_survey_metadata=True,
+   )
+
+   z = result.z
+   nz = result.nz
+   bins = result.bins
+
+Each tomographic curve is normalized independently by default.
 
 Redshift calibration
 --------------------
@@ -147,59 +184,8 @@ The original archive names, archive checksums, selected archive
 members and calibration methods are recorded in the distributed
 metadata.
 
-The original KiDS data products are licensed under the
-`Creative Commons Attribution 4.0 International license
-<https://creativecommons.org/licenses/by/4.0/>`_ (CC BY 4.0).
-
-Redistribution of the extracted redshift distributions is permitted
-under the conditions specified in the official
-`KiDS acknowledgments policy
-<https://kids.strw.leidenuniv.nl/acknowledgements.php>`_.
-
-Users should cite the corresponding scientific publications and
-include the acknowledgment appropriate to the original release.
-
-The MIT software license of Binny applies separately to the software.
-
-Available presets
------------------
-
-
-.. code-block:: python
-
-   from binny.surveys import list_survey_presets
-
-   presets = list_survey_presets("kids")
-   print(presets)
-
-Loading the released tomography
--------------------------------
-
-
-The predefined tomographic distributions can be loaded directly
-without specifying a parametric redshift distribution or a
-photometric redshift uncertainty model.
-
-.. code-block:: python
-
-   from binny.surveys import build_survey_tomography
-
-   result = build_survey_tomography(
-       "kids",
-       year="legacy",
-       role="source",
-       include_tomo_metadata=True,
-       include_survey_metadata=True,
-   )
-
-   z = result.z
-   nz = result.nz
-   bins = result.bins
-
-Each tomographic curve is normalized independently by default.
-
-Released tomographic redshift distributions
--------------------------------------------
+Tomographic redshift distributions
+----------------------------------
 
 .. plot::
    :include-source: False
@@ -1195,5 +1181,14 @@ References
 * `Official KiDS science data releases
   <https://kids.strw.leidenuniv.nl/sciencedata.php>`_.
 
-Users should cite the corresponding scientific publications and
-include the acknowledgments required by the original data releases.
+Data provenance and licensing
+-----------------------------
+
+The KiDS redshift distributions originate from the public
+KiDS cosmic shear data releases and retain their CC BY 4.0
+license. Users should include the acknowledgment appropriate
+to the original release.
+
+* :download:`Detailed data provenance <../../../src/binny/surveys/data/kids/README.md>`.
+* :download:`Data licensing and redistribution <../../../src/binny/surveys/data/kids/LICENSING.md>`.
+* :download:`Required acknowledgments <../../../src/binny/surveys/data/kids/ACKNOWLEDGMENTS.md>`.
