@@ -5,6 +5,8 @@
 |logo| Parent distribution statistics
 =====================================
 
+For the theoretical background, see :doc:`/theory/analysis/statistics`.
+
 Before constructing tomographic bins, it is useful to characterize the
 underlying parent redshift distribution, :math:`n(z)`.
 

@@ -5,6 +5,8 @@
 |logo| Sample composition
 =========================
 
+For the theoretical background, see :doc:`/theory/tomography/tomography`.
+
 Binny can combine several tomographic samples into one logical sample
 collection. This is useful when different galaxy samples should contribute to
 one parent redshift distribution, while still preserving sample-aware bin

@@ -5,6 +5,8 @@
 |logo| Bin-pair selections
 ==========================
 
+For the theoretical background, see :doc:`/theory/analysis/bin_combos`.
+
 Binny provides two functions for selecting combinations of
 tomographic bins:
 

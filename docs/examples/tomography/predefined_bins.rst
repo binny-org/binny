@@ -1,6 +1,8 @@
 Predefined bins
 ===============
 
+For the theoretical background, see :doc:`/theory/tomography/tomography`.
+
 Binny can load tomographic redshift distributions that were constructed
 externally. This is useful when the bin curves come from a measurement,
 simulation, collaboration data product, or another analysis pipeline.

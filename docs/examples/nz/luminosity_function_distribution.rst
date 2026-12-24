@@ -5,6 +5,8 @@
 |logo| LF-weighted n(z) models
 ==============================
 
+For the theoretical background, see :doc:`/theory/nz/nz_from_lf`.
+
 The following figure illustrates how the magnitude-limited luminosity
 function integral and the cosmological volume weight combine to produce
 the parent redshift distribution.

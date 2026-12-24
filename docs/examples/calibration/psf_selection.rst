@@ -5,6 +5,8 @@
 |logo| PSF-dependent source selection
 =====================================
 
+For the theoretical background, see :doc:`/theory/calibration/psf_selection`.
+
 Weak lensing source samples are affected not only by survey depth but also
 by image quality.
 

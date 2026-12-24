@@ -5,6 +5,8 @@
 |logo| Bin diagnostics
 ======================
 
+For the theoretical background, see :doc:`/theory/analysis/diagnostics`.
+
 Once tomographic bins have been built, it is often useful to inspect
 their statistical properties before using them in a forecast or analysis.
 

@@ -5,6 +5,8 @@
 |logo| Bin summaries
 ====================
 
+For the theoretical background, see :doc:`/theory/analysis/statistics`.
+
 Once tomographic bins have been built, a good practice is to inspect
 their statistical properties before using them in a forecast or analysis.
 
