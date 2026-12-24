@@ -124,7 +124,8 @@ the corresponding fields.
 
 In combined analyses such as **3x2pt** (*the joint analysis of
 cosmic shear, galaxy--galaxy lensing, and galaxy clustering
-two-point correlations*), several probes are used simultaneously.
+two-point correlations*), several probes are used simultaneously
+:cite:p:`euclid2020_forecasts`.
 
 The resulting data vector may therefore contain a mix of auto-
 and cross-correlations between the tomographic bins of different
