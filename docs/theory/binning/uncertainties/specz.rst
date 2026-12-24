@@ -170,7 +170,9 @@ true-redshift coverage.
 Catastrophic reassignment
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-One supported response effect is catastrophic bin reassignment.
+Catastrophic redshift misidentification can introduce interloper
+contamination in spectroscopic surveys :cite:p:`pullen2016`.
+Binny represents this effect through catastrophic bin reassignment.
 For each true bin :math:`j`, a fraction :math:`f_j^{\mathrm{cat}}` of the
 retained population is removed from the diagonal and redistributed to other
 bins.

@@ -195,7 +195,7 @@ Expectation-maximization algorithm
 ----------------------------------
 
 Binny estimates the Gaussian-mixture parameters using the
-expectation-maximization (EM) algorithm.
+expectation-maximization (EM) algorithm :cite:p:`dempster1977`.
 
 The method introduces a latent component label :math:`c_i\in\{0,1\}` for
 each galaxy, with :math:`c_i=0` denoting the core and :math:`c_i=1`
@@ -494,7 +494,7 @@ Binny optionally returns statistical and numerical diagnostics when
 The metadata include the log-likelihood, convergence status, number of
 iterations, information criteria, and a goodness-of-fit statistic.
 
-The Akaike information criterion is
+The Akaike information criterion :cite:p:`akaike1974` is
 
 .. math::
 
@@ -504,7 +504,7 @@ The Akaike information criterion is
 
 where :math:`k` is the number of fitted parameters.
 
-The Bayesian information criterion is
+The Bayesian information criterion :cite:p:`schwarz1978` is
 
 .. math::
 
@@ -514,7 +514,8 @@ The Bayesian information criterion is
 
 For the four-parameter Gaussian mixture, :math:`k=4`.
 
-The Kolmogorov--Smirnov statistic compares the empirical cumulative
+The Kolmogorov--Smirnov statistic :cite:p:`wiki_ks_test`
+compares the empirical cumulative
 distribution function of the residuals with the fitted mixture,
 
 .. math::
