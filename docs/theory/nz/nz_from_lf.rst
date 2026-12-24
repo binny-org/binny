@@ -27,7 +27,9 @@ The resulting parent distribution has the form
    n(z) \propto W_V(z)
    \int_{m_{\rm bright}}^{m_{\rm lim}} \Phi(M(m, z), z)\, \mathrm{d}m,
 
-where :math:`W_V(z)` is the redshift-dependent volume weight. Apparent
+where :math:`W_V(z)` is the redshift-dependent volume weight and
+:math:`\Phi(M,z)` is the luminosity function per unit absolute magnitude.
+Apparent
 magnitudes are converted to absolute magnitudes using the luminosity
 distance :cite:p:`hogg1999` and optional K-correction
 :cite:p:`hogg2002`.
@@ -103,8 +105,10 @@ The distance modulus is computed from the luminosity distance in Mpc,
 
    \mu(z) = 5 \log_{10}\left(\frac{D_L(z)}{10\,{\rm pc}}\right).
 
-The luminosity distance must be positive and finite. The K-correction, if
-supplied, must return finite values on the redshift grid.
+The luminosity distance must be positive and finite for :math:`z>0`.
+At :math:`z=0`, Binny sets the redshift distribution to zero without
+evaluating the distance modulus. The K-correction, if supplied, must
+return finite values at positive redshifts.
 
 
 LF integration
@@ -406,9 +410,11 @@ so that
 In this case, the output should be interpreted as a normalized redshift
 probability density.
 
-When ``normalize=False`` is used, the output preserves the relative change
-in the unnormalized number density caused by the luminosity function,
-cosmology, K-correction, and magnitude limits.
+When ``normalize=False`` is used, the output preserves the amplitude
+set by the luminosity function, cosmology, K-correction and magnitude
+limits. For a comoving luminosity function and the standard comoving
+volume weight, the output represents :math:`\mathrm{d}N/(\mathrm{d}z\,\mathrm{d}\Omega)`,
+in galaxy counts per unit redshift per steradian.
 
 This is useful for diagnostics because it allows one to inspect how the
 total LF-weighted contribution changes when model assumptions are varied.

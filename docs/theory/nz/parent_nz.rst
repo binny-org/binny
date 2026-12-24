@@ -81,8 +81,9 @@ redshift scale :math:`z_0` and two shape parameters, usually written as
    \exp\!\left[-\left(\frac{z}{z_0}\right)^{\beta}\right].
 
 Mathematically, this is a `generalized gamma shape <https://en.wikipedia.org/wiki/Generalized_gamma_distribution>`_.
-For an integrable probability density on the full positive redshift domain,
-the parameters must satisfy :math:`z_0>0`, :math:`\alpha>-1` and :math:`\beta>0`.
+For the conventional Smail family with :math:`\beta>0`, integrability
+over the full positive redshift domain requires :math:`z_0>0` and
+:math:`\alpha>-1`.
 The `gamma <https://en.wikipedia.org/wiki/Gamma_distribution>`_ and `Weibull distributions <https://en.wikipedia.org/wiki/Weibull_distribution>`_
 are special cases of this family.
 
@@ -115,9 +116,9 @@ approximately with the comoving volume element,
    \mathrm{d}V \propto z^2\, \mathrm{d}z,
 
 which is the leading-order behavior of the cosmological volume element
-for small redshift. If the galaxy population evolves slowly over this range,
-the redshift distribution therefore rises approximately as
-:math:`n(z) \propto z^2`.
+for small redshift. If the comoving galaxy number density and selection completeness
+are approximately constant over this range, the redshift distribution
+rises approximately as :math:`n(z) \propto z^2`.
 
 At higher redshift, the distribution must eventually decline. This turnover is
 primarily driven by survey selection effects. As distance increases,
@@ -170,7 +171,7 @@ important purposes.
 
 **Shifted Smail**
    This is a variation of the standard Smail profile in which the
-   distribution is displaced toward higher redshift by a fixed offset.
+   distribution is displaced in redshift by a fixed offset.
    It is useful when the population effectively begins above some
    nonzero redshift, or when one wants a survey-like shape with a
    delayed onset.
@@ -200,8 +201,7 @@ important purposes.
 **Schechter-like**
    A phenomenological form inspired by shapes that combine a low-redshift
    rise with an exponential suppression. It can be useful when one wants
-   a smooth asymmetric profile with behavior different from the standard
-   Smail parameterization. The implemented shape is exactly the
+   a smooth asymmetric profile with a simple exponential cutoff. The implemented shape is exactly the
    Smail model with :math:`\beta=1`. Its name reflects the
    functional form of the Schechter luminosity function
    :cite:p:`schechter1976`, rather than a direct luminosity-function
@@ -326,9 +326,9 @@ In that case, :math:`n(z)` should be interpreted as a **normalized
 redshift probability density** rather than an absolute number count.
 
 This distinction matters. A normalized parent :math:`n(z)` describes the
-**shape** of the galaxy population in redshift, while the overall number
-of galaxies must be supplied separately through quantities such as the
-effective number density :math:`n_{\rm gal}`.
+**shape** of the galaxy population in redshift, while its overall
+surface density must be supplied separately. The effective number
+density may differ from the raw galaxy surface density.
 
 This separation is deliberate and useful. It allows Binny to treat the
 redshift structure of the sample independently from the survey surface
@@ -349,8 +349,10 @@ bound can be chosen such that
 where :math:`\epsilon` is the tolerated omitted population fraction.
 Binny provides :func:`binny.nz.nz_upper_bound` and
 :func:`binny.nz.nz_grid` for this purpose.
-Compact and tabulated distributions retain their full support,
-while luminosity-function models require a finite reference domain.
+Compact and tabulated distributions retain their upper support bounds.
+For luminosity-function models, the omitted fraction is estimated
+numerically within a finite reference domain rather than over the
+entire positive redshift range.
 
 This criterion controls population completeness rather than the
 numerical convergence of derived cosmological observables.
