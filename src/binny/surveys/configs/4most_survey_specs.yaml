@@ -1,0 +1,444 @@
+name: 4most
+survey_meta:
+  references:
+    bandi26:
+      arxiv: '2510.02449'
+      doi: 10.1093/mnras/stag407
+    verdier25:
+      arxiv: '2508.07311'
+  notes:
+  - 4MOST CRS target selections and forecast specifications.
+  - BG analytical distributions follow Bandi26 Table 2.
+  - BG magnitude population counts follow Bandi26 Table 3.
+  - Population counts are derived from DESI DR1 proxy samples.
+  - Survey completeness follows the five-year OpSim forecasts in Verdier25.
+  - LRG parent distributions approximate constant comoving number density.
+  - The LRG parent shape is an analytical assumption, not a published fit.
+  - LRG photo-z scatter uses effective velocity smearing from Bandi26 Table 7.
+  - Zero photo-z bias and outlier fraction are assumed.
+  - The effective photo-z scatter is averaged across the six published velocity-smearing
+    values to provide a consistent Gaussian assignment model.
+  footprint:
+    scenarios:
+      target:
+        survey_area: 5700.0
+        description: 4MOST CRS target population.
+      forecast:
+        survey_area: 5700.0
+        description: 4MOST CRS five-year spectroscopic forecast.
+      photometric:
+        survey_area: 5700.0
+        description: 4MOST CRS photometric LRG target forecast.
+  analysis:
+    bandi26:
+      reference: bandi26
+      cosmology: &bandi26_cosmology
+        Omega_c: 0.26447041034523616
+        Omega_b: 0.049301692328524445
+        h: 0.6736
+        sigma8: 0.807952
+        n_s: 0.9649
+        Omega_k: 0.0
+        w0: -1.0
+        wa: 0.0
+        transfer_function: eisenstein_hu
+z_grid:
+  start: 0.0
+  stop: 2.0
+  n: 1001
+tomography:
+- role: lens
+  scenario: target
+  sample: crs_bg_r16.25_17.25
+  kind: deterministic
+  sample_properties:
+    selection:
+      magnitude_band: r
+      magnitude_range:
+      - 16.25
+      - 17.25
+    calibration:
+      reference: bandi26
+      proxy_catalogue: DESI DR1
+      proxy_galaxy_count: 38568
+  nz:
+    model: smail
+    params:
+      z0: 0.045
+      alpha: 13.511
+      beta: 1.633
+  bins:
+    scheme: equidistant
+    n_bins: 1
+  normalize_bins: true
+- role: lens
+  scenario: target
+  sample: crs_bg_r17.25_17.75
+  kind: deterministic
+  sample_properties:
+    selection:
+      magnitude_band: r
+      magnitude_range:
+      - 17.25
+      - 17.75
+    calibration:
+      reference: bandi26
+      proxy_catalogue: DESI DR1
+      proxy_galaxy_count: 75350
+  nz:
+    model: smail
+    params:
+      z0: 0.03
+      alpha: 12.893
+      beta: 1.269
+  bins:
+    scheme: equidistant
+    n_bins: 1
+  normalize_bins: true
+- role: lens
+  scenario: target
+  sample: crs_bg_r17.75_18.25
+  kind: deterministic
+  sample_properties:
+    selection:
+      magnitude_band: r
+      magnitude_range:
+      - 17.75
+      - 18.25
+    calibration:
+      reference: bandi26
+      proxy_catalogue: DESI DR1
+      proxy_galaxy_count: 170995
+  nz:
+    model: smail
+    params:
+      z0: 0.025
+      alpha: 11.976
+      beta: 1.126
+  bins:
+    scheme: equidistant
+    n_bins: 1
+  normalize_bins: true
+- role: lens
+  scenario: target
+  sample: crs_bg_r18.25_18.75
+  kind: deterministic
+  sample_properties:
+    selection:
+      magnitude_band: r
+      magnitude_range:
+      - 18.25
+      - 18.75
+    calibration:
+      reference: bandi26
+      proxy_catalogue: DESI DR1
+      proxy_galaxy_count: 343187
+  nz:
+    model: smail
+    params:
+      z0: 0.024
+      alpha: 11.269
+      beta: 1.041
+  bins:
+    scheme: equidistant
+    n_bins: 1
+  normalize_bins: true
+- role: lens
+  scenario: target
+  sample: crs_bg_r18.75_19.25
+  kind: deterministic
+  sample_properties:
+    selection:
+      magnitude_band: r
+      magnitude_range:
+      - 18.75
+      - 19.25
+    calibration:
+      reference: bandi26
+      proxy_catalogue: DESI DR1
+      proxy_galaxy_count: 631393
+  nz:
+    model: smail
+    params:
+      z0: 0.061
+      alpha: 8.367
+      beta: 1.259
+  bins:
+    scheme: equidistant
+    n_bins: 1
+  normalize_bins: true
+- role: lens
+  scenario: target
+  sample: crs_bg
+  kind: deterministic
+  sample_properties:
+    selection:
+      magnitude_band: r
+      magnitude_range:
+      - 16.25
+      - 19.25
+    calibration:
+      reference: bandi26
+      proxy_catalogue: DESI DR1
+      proxy_galaxy_count: 1259493
+      population_weighting: proxy_galaxy_counts
+    shot_noise:
+      model: poisson
+  nz:
+    model: mixture
+    params:
+      components:
+      - model: smail
+        weight: 38568
+        params:
+          z0: 0.045
+          alpha: 13.511
+          beta: 1.633
+      - model: smail
+        weight: 75350
+        params:
+          z0: 0.03
+          alpha: 12.893
+          beta: 1.269
+      - model: smail
+        weight: 170995
+        params:
+          z0: 0.025
+          alpha: 11.976
+          beta: 1.126
+      - model: smail
+        weight: 343187
+        params:
+          z0: 0.024
+          alpha: 11.269
+          beta: 1.041
+      - model: smail
+        weight: 631393
+        params:
+          z0: 0.061
+          alpha: 8.367
+          beta: 1.259
+  bins:
+    scheme: equidistant
+    n_bins: 1
+  normalize_bins: true
+- role: lens
+  scenario: forecast
+  sample: crs_bg
+  kind: specz
+  sample_properties:
+    selection:
+      magnitude_band: r
+      magnitude_range:
+      - 16.25
+      - 19.25
+    calibration:
+      reference: bandi26
+      proxy_catalogue: DESI DR1
+      proxy_galaxy_count: 1259493
+      population_weighting: proxy_galaxy_counts
+    shot_noise:
+      model: poisson
+    galaxy_bias:
+      values:
+      - 1.34
+      - 1.34
+      - 1.34
+      reference: verdier25
+    spectroscopic_completeness:
+      fraction: 0.87
+      reference: verdier25
+      survey_duration_years: 5
+  nz:
+    model: mixture
+    params:
+      components:
+      - model: smail
+        weight: 38568
+        params:
+          z0: 0.045
+          alpha: 13.511
+          beta: 1.633
+      - model: smail
+        weight: 75350
+        params:
+          z0: 0.03
+          alpha: 12.893
+          beta: 1.269
+      - model: smail
+        weight: 170995
+        params:
+          z0: 0.025
+          alpha: 11.976
+          beta: 1.126
+      - model: smail
+        weight: 343187
+        params:
+          z0: 0.024
+          alpha: 11.269
+          beta: 1.041
+      - model: smail
+        weight: 631393
+        params:
+          z0: 0.061
+          alpha: 8.367
+          beta: 1.259
+  bins:
+    edges:
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.4
+  normalize_bins: true
+  uncertainties:
+    completeness:
+    - 0.87
+    - 0.87
+    - 0.87
+- role: lens
+  scenario: target
+  sample: crs_lrg
+  kind: deterministic
+  sample_properties:
+    selection:
+      redshift_range:
+      - 0.4
+      - 1.0
+      reference: verdier25
+    number_density:
+      n_gal_arcmin2: 0.1111111111111111
+      fraction_mode: parent
+    shot_noise:
+      model: poisson
+    redshift_distribution:
+      model_assumption: constant_comoving_number_density
+      reference_cosmology: bandi26
+      calibrated: false
+  nz:
+    model: volume_limited
+    params:
+      zmin: 0.4
+      zmax: 1.0
+      cosmology: *bandi26_cosmology
+      normalize: true
+  bins:
+    scheme: equidistant
+    n_bins: 1
+  normalize_bins: true
+- role: lens
+  scenario: forecast
+  sample: crs_lrg
+  kind: specz
+  sample_properties:
+    selection:
+      redshift_range:
+      - 0.4
+      - 1.0
+      reference: verdier25
+    number_density:
+      n_gal_arcmin2: 0.1111111111111111
+      fraction_mode: parent
+    shot_noise:
+      model: poisson
+    redshift_distribution:
+      model_assumption: constant_comoving_number_density
+      reference_cosmology: bandi26
+      calibrated: false
+    galaxy_bias:
+      values:
+      - 1.93
+      - 2.08
+      - 2.31
+      reference: verdier25
+    spectroscopic_completeness:
+      fraction: 0.67
+      reference: verdier25
+      survey_duration_years: 5
+  nz:
+    model: volume_limited
+    params:
+      zmin: 0.4
+      zmax: 1.0
+      cosmology: *bandi26_cosmology
+      normalize: true
+  bins:
+    edges:
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+  normalize_bins: true
+  uncertainties:
+    completeness:
+    - 0.67
+    - 0.67
+    - 0.67
+- role: lens
+  scenario: photometric
+  sample: crs_lrg
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_range:
+      - 0.4
+      - 1.0
+      reference: verdier25
+    number_density:
+      n_gal_arcmin2: 0.1111111111111111
+      fraction_mode: selected
+    shot_noise:
+      model: poisson
+    redshift_distribution:
+      model_assumption: constant_comoving_number_density
+      reference_cosmology: bandi26
+      calibrated: false
+    galaxy_bias:
+      values:
+      - 1.77
+      - 2.08
+      - 1.94
+      - 2.28
+      - 2.3
+      - 2.48
+      reference: bandi26
+    photoz_calibration:
+      reference: bandi26
+      table: 7
+      velocity_smearing_km_s:
+      - 10364
+      - 10306
+      - 10206
+      - 11103
+      - 13046
+      - 17102
+      velocity_scaling:
+      - 0.7
+      - 0.7
+      - 0.6
+      - 0.6
+      - 0.6
+      - 0.6
+      interpretation: mean_effective_gaussian_scatter
+      independent_photoz_calibration: false
+  nz:
+    model: volume_limited
+    params:
+      zmin: 0.4
+      zmax: 1.0
+      cosmology: *bandi26_cosmology
+      normalize: true
+  bins:
+    edges:
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.9
+    - 1.0
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.04009829582392852
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0
