@@ -80,14 +80,15 @@ Two commonly used examples are:
 
 **Min overlap**
 
-The min-overlap metric measures the integral of the pointwise minimum
+The min-overlap metric :cite:p:`wiki_overlap_coefficient` measures the integral of the pointwise minimum
 of the two curves:
 
 .. math::
 
    O_{ij} = \int \min[n_i(z), n_j(z)]\,\mathrm{d}z.
 
-If both curves are normalized, then
+For unit-normalized curves, this is the probability-density
+overlap coefficient. In this case,
 
 .. math::
 
@@ -103,7 +104,7 @@ the same redshift region.
 
 **Cosine similarity**
 
-Cosine similarity compares two curves as vectors sampled on the same
+Cosine similarity :cite:p:`wiki_cosine_similarity` compares two curves as vectors sampled on the same
 redshift grid:
 
 .. math::
@@ -139,7 +140,7 @@ Several probability-distance measures are commonly used.
 
 **Jensen–Shannon distance**
 
-The Jensen–Shannon distance compares two probability distributions
+The Jensen–Shannon distance :cite:p:`wiki_jensen_shannon` compares two probability distributions
 derived from the bin curves. It is based on the symmetrized
 Kullback–Leibler divergence.
 
@@ -165,7 +166,7 @@ Properties:
 
 **Hellinger distance**
 
-The Hellinger distance measures geometric separation between two
+The Hellinger distance :cite:p:`wiki_hellinger` measures geometric separation between two
 probability distributions:
 
 .. math::
@@ -182,7 +183,7 @@ Values lie between 0 and 1.
 
 **Total variation distance**
 
-Total variation distance measures the maximum discrepancy between two
+Total variation distance :cite:p:`wiki_total_variation` measures the maximum discrepancy between two
 probability distributions:
 
 .. math::
@@ -237,7 +238,7 @@ Leakage matrices are therefore **directional**: the amount of bin
 Pearson correlation
 -------------------
 
-Pearson correlation measures similarity between two curves in terms of
+Pearson correlation :cite:p:`wiki_pearson` measures similarity between two curves in terms of
 their fluctuations across the redshift grid.
 
 For curves :math:`f(z)` and :math:`g(z)`, the Pearson correlation is
@@ -258,11 +259,13 @@ integration weights.
 Properties:
 
 - :math:`\rho = 1` indicates perfectly correlated curves,
-- :math:`\rho = 0` indicates no correlation,
+- :math:`\rho = 0` indicates no linear correlation,
 - :math:`\rho = -1` indicates perfect anticorrelation.
 
-Unlike overlap or leakage, Pearson correlation focuses on **shape
-similarity** rather than shared support in redshift.
+Unlike overlap or leakage, Pearson correlation measures linear
+association between curve values on a common redshift grid.
+It is insensitive to positive amplitude rescaling but is not
+invariant under shifts in redshift.
 
 
 Between-sample diagnostics
@@ -307,7 +310,7 @@ For between-sample diagnostics:
 
 Some general patterns are useful to look for:
 
-- **strong diagonals** usually indicate well-separated bins,
+- **small off-diagonal overlaps** indicate well-separated bins,
 - **large off-diagonal overlap** indicates shared redshift support,
 - **large off-diagonal leakage** indicates spillover into neighboring
   bins,
@@ -340,7 +343,7 @@ Notes
   distance metrics decrease.
 - Leakage diagnostics depend on the **nominal bin edges**, whereas
   overlap metrics depend only on the bin curves.
-- Pearson correlation captures **shape similarity**, not necessarily
-  direct redshift overlap.
+- Pearson correlation captures linear association between curves,
+  rather than directly measuring their redshift overlap.
 - Between-sample diagnostics extend the same ideas to comparisons
   between different tomographic samples.

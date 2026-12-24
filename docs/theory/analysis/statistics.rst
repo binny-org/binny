@@ -129,9 +129,8 @@ Higher standardized moments describe shape asymmetry and tail structure:
    - 3.
 
 A positive skewness indicates a longer high-redshift tail, while a
-negative skewness indicates a longer low-redshift tail. The kurtosis
-measures whether the distribution is more sharply peaked or more
-heavy-tailed than a Gaussian reference.
+negative skewness indicates a longer low-redshift tail. The excess kurtosis
+characterizes tail heaviness relative to a Gaussian reference.
 
 Binny also provides robust width summaries based on quantiles rather
 than moments. Two especially useful ones are:
