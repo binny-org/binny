@@ -19,7 +19,11 @@ from binny.calibration import (
 )
 from binny.nz import nz_model, sample_redshifts_from_nz
 from binny.style import get_colors
-from binny.utils.geometry import ellipticity_to_axis_ratio, fwhm_to_hlr
+from binny.utils.geometry import (
+    axis_ratio_to_ellipticity,
+    ellipticity_to_axis_ratio,
+    fwhm_to_hlr,
+)
 from binny.utils.types import FloatArray
 
 HERE = Path(__file__).resolve().parent
@@ -115,7 +119,7 @@ mag = 22.5 + 2.0 * z + rng.normal(0.0, 0.8, z.size)
 r_gal = 0.65 / (1.0 + z) ** 1.3 * rng.lognormal(0.0, 0.35, z.size)
 
 q = rng.uniform(0.2, 1.0, z.size)
-ellipticity = (1.0 - q) / (1.0 + q)
+ellipticity = axis_ratio_to_ellipticity(q)
 
 
 def style_axes(ax: Axes) -> None:

@@ -362,7 +362,7 @@ between_overlap = between_bin_overlap(
     method="min",
     unit="fraction",
     normalize=True,
-    decimal_places=6,
+    decimal_places=None,
 )
 
 lens_keys, source_keys, overlap_matrix = nested_rect_dict_to_matrix(between_overlap)
