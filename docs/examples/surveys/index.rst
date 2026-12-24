@@ -20,7 +20,7 @@ List all available surveys:
 
 .. code-block:: text
 
-   ['des', 'desi', 'euclid', 'kids', 'lsst', 'roman']
+   ['des', 'desi', 'euclid', 'hsc', 'kids', 'lsst', 'roman']
 
 Inspect the available presets for any survey:
 
@@ -69,6 +69,7 @@ Survey examples
    des
    desi
    euclid
+   hsc
    kids
    lsst
    roman
@@ -90,7 +91,7 @@ Recommended fields include:
 
 .. list-table:: Optional analysis metadata
    :header-rows: 1
-   :class: binny-table
+   :class: binny-table compact-table
 
    * - Field
      - Description

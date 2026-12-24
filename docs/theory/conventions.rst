@@ -11,6 +11,169 @@ notation used in the documentation consistent with the variable names
 used in the code.
 
 
+Quick overview
+--------------
+
+The following table provides a quick reference to the mathematical,
+numerical and scientific conventions used throughout Binny.
+Detailed definitions and explanations follow below.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 28 48
+   :class: binny-table compact-table
+
+   * - Quantity or concept
+     - Notation or API
+     - Convention
+   * - General coordinate
+     - :math:`x`
+     - Arbitrary numerical coordinate; units depend on the application.
+   * - Coordinate grid
+     - :math:`\{x_0,\ldots,x_{N-1}\}`
+     - :math:`N` evaluation points.
+   * - True redshift
+     - :math:`z`
+     - Dimensionless coordinate used to evaluate tomographic distributions.
+   * - Observed redshift
+     - :math:`z_{\mathrm{obs}}`
+     - Photometric or spectroscopic redshift estimate.
+   * - Spectroscopic redshift
+     - ``specz``
+     - Abbreviated spec-z in text.
+   * - Photometric redshift
+     - ``photoz``
+     - Abbreviated photo-z in text.
+   * - Redshift uncertainty
+     - :math:`p(z_{\mathrm{obs}}\mid z)`
+     - Conditional probability density of observed redshift given true redshift.
+   * - Parent distribution
+     - :math:`n(z)`, ``nz``
+     - Not necessarily normalized.
+   * - Raw bin distribution
+     - :math:`n_i^{\mathrm{raw}}(z)`
+     - Retains relative population contributions.
+   * - Normalized bin distribution
+     - :math:`n_i(z)`
+     - Unit integral when independent normalization is requested and the
+       raw integral is positive and finite.
+   * - Selection function
+     - :math:`S_i(z)`
+     - :math:`n_i^{\mathrm{raw}}(z)=n(z)S_i(z)`.
+   * - Probabilistic selection
+     - :math:`S_i(z)`
+     - :math:`0\leq S_i(z)\leq 1`.
+   * - General weighted selection
+     - :math:`S_i(z)`
+     - Non-negative; not necessarily bounded by unity.
+   * - Projection kernel
+     - :math:`W_i(z)`
+     - Distinguished from galaxy selection functions.
+   * - Number of bins
+     - :math:`N_{\mathrm{bins}}`, ``n_bins``
+     - Number of tomographic intervals.
+   * - Bin edges
+     - :math:`e_i`, ``bin_edges``
+     - :math:`N_{\mathrm{bins}}+1` boundaries for consecutive bins.
+   * - Bin interval
+     - :math:`[e_i,e_{i+1})`
+     - Left-inclusive and right-exclusive; the final bin includes its
+       upper boundary.
+   * - Standalone selection
+     - Single-bin interval
+     - Upper boundary excluded by default.
+   * - Bin indexing
+     - :math:`i,j`
+     - Zero-based unless explicitly stated otherwise.
+   * - Matrix indexing
+     - :math:`M_{ij}`
+     - :math:`i` is the row and :math:`j` is the column.
+   * - Symmetric correlations
+     - :math:`i\leq j`
+     - Upper-triangular ordering is a common convention.
+   * - Cross-sample correlations
+     - :math:`(i,j)`
+     - Ordered bin pairs with distinct sample roles; symmetry is not assumed.
+   * - Parent integral
+     - :math:`A`
+     - :math:`A=\int n(z)\,\mathrm{d}z`.
+   * - Raw bin integral
+     - :math:`A_i`
+     - :math:`A_i=\int n_i^{\mathrm{raw}}(z)\,\mathrm{d}z`.
+   * - Independent normalization
+     - ``normalize_bins``
+     - :math:`n_i(z)=n_i^{\mathrm{raw}}(z)/A_i` for positive finite
+       :math:`A_i`.
+   * - Parent population fraction
+     - ``fraction_mode="parent"``
+     - :math:`f_i=A_i/A` for positive :math:`A`.
+   * - Selected population fraction
+     - ``fraction_mode="selected"``
+     - :math:`\tilde{f}_i=f_i/\sum_j f_j` for a positive denominator.
+   * - Complete population partition
+     - :math:`\sum_i f_i=1`
+     - Applies to complete and mutually exclusive selections.
+   * - Angular number density
+     - Population-dependent
+     - Allocation must match the chosen population fraction convention.
+   * - Comoving number density
+     - Directly supplied density
+     - Not rescaled by either population fraction convention.
+   * - Redshift evaluation grid
+     - ``z``
+     - Shared by parent and bin distributions within a tomography.
+   * - Tomographic distributions
+     - ``bins``
+     - Mapping from zero-based bin indices to distribution arrays.
+   * - Tomography container
+     - ``Tomography``
+     - Groups distributions, grids, boundaries and associated information.
+   * - Lens sample
+     - ``lens``
+     - Foreground galaxies used for clustering and galaxy--galaxy lensing.
+   * - Source sample
+     - ``source``
+     - Galaxies whose shapes are used for weak-lensing measurements.
+   * - Weak lensing (WL)
+     - WL
+     - Gravitational distortion of background galaxy shapes; broader
+       than cosmic shear.
+   * - Cosmic shear
+     - :math:`C_\ell^{\gamma\gamma,ij}`
+     - Source--source correlations.
+   * - Galaxy--galaxy lensing (GGL)
+     - :math:`C_\ell^{g\gamma,ij}`
+     - Lens--source correlations; :math:`i` labels the lens bin.
+   * - Galaxy clustering
+     - :math:`C_\ell^{gg,ij}`
+     - Lens--lens correlations.
+   * - 3x2pt
+     - :math:`gg,\ g\gamma,\ \gamma\gamma`
+     - Joint analysis of all three two-point observables.
+   * - 2x2pt
+     - Two two-point observables
+     - The specific combination must be stated explicitly.
+   * - Survey analysis metadata
+     - ``survey_meta.analysis``
+     - Optional survey-wide analysis settings.
+   * - Sample analysis metadata
+     - ``sample_properties.analysis``
+     - Optional sample-specific analysis settings.
+   * - Analysis restrictions
+     - Scale cuts and bin selections
+     - Descriptive metadata; not automatically enforced by Binny.
+       Scale cuts require explicit units.
+   * - Scientific provenance
+     - Published analysis choices
+     - Include scientific references.
+
+Detailed conventions
+--------------------
+
+The following sections provide the mathematical definitions,
+normalization conditions and scientific context underlying the
+summary above.
+
 Notation
 --------
 
@@ -386,6 +549,7 @@ For example:
 .. list-table::
    :header-rows: 1
    :widths: 30 70
+   :class: binny-table compact-table
 
    * - Argument name
      - Mathematical meaning

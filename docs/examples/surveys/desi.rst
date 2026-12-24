@@ -27,7 +27,7 @@ Available samples
 .. list-table:: DESI DR1 (catalogue v1.5)
    :header-rows: 1
    :widths: 25 33 16 26
-   :class: binny-table desi-table
+   :class: binny-table compact-table
 
    * - Tracer
      - Description

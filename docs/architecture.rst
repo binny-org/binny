@@ -35,6 +35,7 @@ analyzing tomographic redshift distributions.
 .. list-table::
    :header-rows: 1
    :widths: 20 30 50
+   :class: binny-table compact-table
 
    * - Namespace
      - Responsibility
@@ -278,6 +279,7 @@ externally supplied tomographic distributions.
 .. list-table::
    :header-rows: 1
    :widths: 30 70
+   :class: binny-table compact-table
 
    * - Capability
      - Functionality
@@ -382,6 +384,7 @@ the primary workflow.
 .. list-table::
    :header-rows: 1
    :widths: 20 30 50
+   :class: binny-table compact-table
 
    * - Namespace
      - Responsibility
@@ -507,6 +510,7 @@ and the scientific objective.
 .. list-table::
    :header-rows: 1
    :widths: 55 45
+   :class: binny-table compact-table
 
    * - Scientific task
      - Recommended namespace

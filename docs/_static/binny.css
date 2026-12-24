@@ -373,33 +373,33 @@ table.binny-table code {
   border-radius: 4px;
 }
 
-table.desi-table {
+table.compact-table {
     width: 100% !important;
     max-width: none;
     font-size: 0.78rem;
     line-height: 1.3;
 }
 
-table.desi-table th,
-table.desi-table td {
+table.compact-table th,
+table.compact-table td {
     padding: 0.3rem 0.45rem !important;
     vertical-align: middle;
 }
 
-table.desi-table p {
+table.compact-table p {
     margin: 0 !important;
     font-size: inherit;
     line-height: inherit;
 }
 
-table.desi-table code {
+table.compact-table code {
     font-size: 0.72rem;
     white-space: nowrap;
 }
 
-table.desi-table th:first-child,
-table.desi-table td:first-child,
-table.desi-table td:nth-child(3) {
+table.compact-table th:first-child,
+table.compact-table td:first-child,
+table.compact-table td:nth-child(3) {
     white-space: nowrap;
 }
 
@@ -421,8 +421,8 @@ table.desi-table td:nth-child(3) {
     font-size: inherit;
 }
 
-table.desi-table,
-table.desi-table.docutils {
+table.compact-table,
+table.compact-table.docutils {
     margin-bottom: 0 !important;
 }
 
@@ -439,7 +439,7 @@ table.desi-table.docutils {
     padding: 0 !important;
 }
 
-div:has(> table.desi-table) {
+div:has(> table.compact-table) {
     margin-bottom: 0 !important;
     padding-bottom: 0 !important;
 }

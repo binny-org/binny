@@ -230,6 +230,7 @@ The following schemes are registered by default.
 .. list-table::
    :header-rows: 1
    :widths: 25 30 45
+   :class: binny-table compact-table
 
    * - Scheme
      - Aliases
@@ -437,6 +438,7 @@ as special cases.
 .. list-table::
    :header-rows: 1
    :widths: 20 20 60
+   :class: binny-table compact-table
 
    * - :math:`\alpha`
      - :math:`\beta`

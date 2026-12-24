@@ -41,7 +41,7 @@ Available samples
 .. list-table:: DES tomographic samples
    :header-rows: 1
    :widths: 15 30 15 25 15
-   :class: binny-table
+   :class: binny-table compact-table
 
    * - Release
      - Lens sample
@@ -930,7 +930,7 @@ Table 3 and equations (11)--(14).
 
 .. list-table:: Effective source catalogue properties
    :header-rows: 1
-   :class: binny-table
+   :class: binny-table compact-table
 
    * - Release
      - Convention
