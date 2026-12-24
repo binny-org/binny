@@ -9,7 +9,7 @@ from scipy import stats
 from scipy.optimize import brentq
 
 from binny.axes.grids import linear_grid
-from binny.nz.registry import get_model, nz_model
+from binny.nz.registry import _mixture_weights, get_model, nz_model
 from binny.utils.normalization import (
     cdf_from_curve,
     weighted_quantile_from_cdf,
@@ -208,9 +208,28 @@ def nz_upper_bound(
     elif model == "gaussian_mixture":
         return _mixture_upper_bound(params, tail_tolerance)
 
-    elif model == "tophat":
+    elif model == "mixture":
+        components = params["components"]
+        weights = _mixture_weights(components)
+
+        return max(
+            nz_upper_bound(
+                component["model"],
+                tail_tolerance=tail_tolerance,
+                reference_z_max=reference_z_max,
+                n_reference=n_reference,
+                **component.get("params", {}),
+            )
+            for component, weight in zip(components, weights, strict=True)
+            if weight > 0.0
+        )
+
+    elif model in {"tophat", "volume_limited"}:
         lower = validate_finite_float(params["zmin"], "zmin")
         upper = validate_positive_float(params["zmax"], "zmax")
+
+        if model == "volume_limited" and lower < 0.0:
+            raise ValueError("zmin must be non-negative.")
 
         if upper <= lower:
             raise ValueError("zmax must be greater than zmin.")

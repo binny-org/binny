@@ -28,14 +28,63 @@ from binny.nz.models import (
     student_t_distribution,
     tabulated_distribution,
     tophat_distribution,
+    volume_limited_distribution,
 )
+from binny.utils.normalization import normalize_1d
 from binny.utils.types import DistFunc, FloatArray
 
 __all__ = [
     "available_models",
     "nz_model",
     "get_model",
+    "mixture_distribution",
 ]
+
+
+def _mixture_weights(components):
+    """Return normalized non-negative population weights."""
+    weights = np.asarray(
+        [component.get("weight", 1.0) for component in components],
+        dtype=np.float64,
+    )
+
+    if (
+        weights.ndim != 1
+        or weights.size == 0
+        or not np.all(np.isfinite(weights))
+        or np.any(weights < 0.0)
+        or not np.any(weights > 0.0)
+    ):
+        raise ValueError("Invalid mixture weights.")
+
+    weights = weights / np.max(weights)
+    return weights / np.sum(weights)
+
+
+def mixture_distribution(z, components):
+    """Return a population-weighted mixture of registered distributions.
+
+    Each component specifies a model, its parameters, and an optional
+    non-negative population weight. Components are normalized individually
+    over the supplied redshift grid before being combined. The resulting
+    mixture has unit integral.
+    """
+    z = np.asarray(z, dtype=np.float64)
+    weights = _mixture_weights(components)
+    result = np.zeros_like(z)
+
+    for component, weight in zip(components, weights, strict=True):
+        if weight == 0.0:
+            continue
+
+        nz = nz_model(
+            component["model"],
+            z,
+            **component.get("params", {}),
+        )
+        result += weight * normalize_1d(z, nz)
+
+    return result
 
 
 _MODELS: dict[str, DistFunc] = {
@@ -43,10 +92,12 @@ _MODELS: dict[str, DistFunc] = {
     "smail": smail_like_distribution,
     "gaussian": gaussian_distribution,
     "gaussian_mixture": gaussian_mixture_distribution,
+    "mixture": mixture_distribution,
     "gamma": gamma_distribution,
     "schechter": schechter_like_distribution,
     "lognormal": lognormal_distribution,
     "tophat": tophat_distribution,
+    "volume_limited": volume_limited_distribution,
     "shifted_smail": shifted_smail_distribution,
     "skew_normal": skew_normal_distribution,
     "student_t": student_t_distribution,
