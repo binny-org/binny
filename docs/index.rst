@@ -132,7 +132,7 @@ The examples below illustrate common Binny workflows.
       Inspect bin overlap, leakage, and statistical properties.
 
    .. grid-item-card:: Survey presets
-      :link: /examples/surveys/survey_presets
+      :link: /examples/surveys/index
       :link-type: doc
 
       .. image:: _static/animations/lsst_preset_sweep.gif

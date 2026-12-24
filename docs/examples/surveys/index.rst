@@ -4,60 +4,69 @@ Surveys
 Examples for working with survey configurations, redshift
 distributions, tomography and survey population statistics.
 
-Discover available surveys
---------------------------
+Survey presets
+--------------
 
-Binny provides built-in survey configurations containing redshift
-distributions, tomography specifications, and observational metadata.
+Binny provides built-in YAML survey configurations containing parent
+redshift distributions, tomography specifications, uncertainty models,
+and optional observational metadata.
 
-List all available surveys:
-
-.. code-block:: python
-
-   from binny.surveys import list_surveys
-
-   print(list_surveys())
-
-.. code-block:: text
-
-   ['4most', 'des', 'desi', 'euclid', 'hsc', 'kids', 'lsst', 'roman', 'spherex']
-
-Inspect the available presets for any survey:
-
-.. code-block:: python
-
-   from pprint import pprint
-   from binny.surveys import list_survey_presets
-
-   pprint(list_survey_presets("desi"))
-
-To discover every available survey and its presets:
+Discover available surveys and their presets:
 
 .. code-block:: python
 
    from pprint import pprint
    from binny.surveys import list_surveys, list_survey_presets
 
-   for survey in list_surveys():
-       presets = list_survey_presets(survey)
-       print(f"{survey.upper()}: {len(presets)} presets")
-       pprint(presets)
+   print(list_surveys())
+   pprint(list_survey_presets("desi"))
 
-The returned dictionaries contain the available sample identifiers,
-roles, survey years, scenarios, descriptive names, and redshift types,
-where specified in the configuration.
-
-To inspect the complete configuration of a survey, including its
-redshift models and observational metadata:
+To inspect all available presets:
 
 .. code-block:: python
 
-   from binny.surveys import show_survey_config
+   for survey in list_surveys():
+       pprint(list_survey_presets(survey))
 
-   show_survey_config("desi")
+Preset descriptions include sample identifiers, roles, survey years,
+scenarios, names, and redshift types, where specified.
 
-All discovery functions read the packaged configurations directly.
-New surveys and presets are automatically included.
+Load or inspect a complete survey configuration:
+
+.. code-block:: python
+
+   from binny.surveys import (
+       list_survey_configs,
+       load_survey_config,
+       show_survey_config,
+   )
+
+   print(list_survey_configs())
+   cfg = load_survey_config("lsst")
+   show_survey_config("lsst")
+
+Construct tomography from a built-in preset:
+
+.. code-block:: python
+
+   from binny.surveys import build_survey_tomography
+
+   source = build_survey_tomography(
+       survey="lsst",
+       role="source",
+       year="1",
+   )
+
+A loaded configuration can also be passed directly to the builder.
+Discovery functions read the packaged YAML files and automatically
+include new surveys and presets.
+
+Presets retain their configured redshift cutoff by default.
+Set ``tail_tolerance=1e-4`` in ``build_survey_tomography`` or
+``z_grid.tail_tolerance`` in YAML to extend the numerical grid while
+preserving its original points, resolution, and binning interval.
+Explicit redshift grids and predefined tomography are unaffected.
+
 
 Survey examples
 ---------------
@@ -65,7 +74,6 @@ Survey examples
 .. toctree::
    :maxdepth: 1
 
-   survey_presets
    4most
    des
    desi
@@ -75,6 +83,17 @@ Survey examples
    lsst
    roman
    spherex
+
+
+Survey population statistics
+----------------------------
+
+Survey configurations may include angular and comoving number
+densities, survey footprints, and other sample properties.
+
+Use :func:`binny.surveys.survey_population_stats` with a tomography
+constructed using ``include_tomo_metadata=True``. Available quantities
+depend on the configuration; see the individual survey examples.
 
 
 Optional analysis metadata

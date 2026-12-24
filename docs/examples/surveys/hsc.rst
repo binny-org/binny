@@ -84,52 +84,20 @@ by default.
 Redshift calibration
 --------------------
 
-The HSC Year 1 source distributions are calibrated through
-reweighting of the COSMOS reference population in photometric
-space.
+The Y1 source distributions use Ephor AB with COSMOS reweighting.
+The Y3 source distributions use DNNz with photometric and
+clustering redshift calibration. The Y3 lens distributions are
+released spectroscopic galaxy-count histograms.
 
-The HSC Year 3 source distributions use photometric and
-clustering redshift information. The clustering calibration
-provides different levels of redshift coverage for the
-individual tomographic samples.
-
-The SDSS/BOSS lens distributions are released spectroscopic
-redshift histograms.
-
-.. list-table:: Redshift estimation and calibration.
-   :header-rows: 1
-   :widths: 20 25 55
-   :class: binny-table compact-table
-
-   * - Sample
-     - Redshift estimator
-     - Distribution calibration
-   * - HSC Y1 source
-     - Ephor AB
-     - COSMOS reweighting
-   * - HSC Y3 source
-     - DNNz
-     - Photometric and clustering redshift calibration
-   * - HSC Y3 lens
-     - Spectroscopic redshift
-     - Released galaxy-count histograms
-
-Binny uses the calibrated distributions directly and does not
-rerun the original redshift calibration pipelines.
+Binny uses these calibrated distributions directly without
+rerunning the original calibration pipelines.
 
 Tomographic sample selection
 ----------------------------
 
-Both HSC source samples use the photometric redshift
-selection boundaries
-
-.. math::
-
-   z_{\mathrm{phot}} =
-   \{0.3, 0.6, 0.9, 1.2, 1.5\}.
-
-These boundaries describe the original photometric selection,
-not the support of the calibrated true-redshift distributions.
+Both source samples use the original photometric selection
+edges ``[0.3, 0.6, 0.9, 1.2, 1.5]``. These are not the
+support boundaries of the calibrated true-redshift distributions.
 
 The spectroscopic lens sample comprises three distinct
 SDSS/BOSS galaxy populations.
@@ -206,146 +174,17 @@ original FITS products are not distributed with Binny.
 Tomographic redshift distributions
 ----------------------------------
 
-.. plot::
+.. plot:: scripts/survey_examples/hsc/tomographic_distributions.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-
-   from binny.surveys import build_survey_tomography
-   from binny.style import get_colors
-
-   samples = [
-       ("y1", "source", "HSC Y1 source"),
-       ("y3", "source", "HSC Y3 source"),
-       ("y3", "lens", "HSC Y3 SDSS-BOSS lens"),
-   ]
-
-   fig, axes = plt.subplots(1, 3, figsize=(14, 4))
-
-   for ax, (year, role, title) in zip(axes, samples, strict=True):
-       result = build_survey_tomography(
-           "hsc",
-           year=year,
-           role=role,
-       )
-
-       colors = get_colors(result.n_bins)
-
-       for (i, curve), color in zip(
-           result.bins.items(), colors, strict=True
-       ):
-           ax.fill_between(
-               result.z,
-               0.0,
-               curve,
-               color=color,
-               alpha=0.65,
-               linewidth=0.0,
-               label=f"Bin {i + 1}",
-               zorder=10,
-           )
-
-           ax.plot(
-               result.z,
-               curve,
-               color="k",
-               linewidth=1.8,
-               zorder=20,
-           )
-
-       ax.axhline(0.0, color="k", linewidth=2.0)
-       ax.set_xlim(
-           (0.0, 3.5) if role == "source" else (0.1, 0.75)
-       )
-       ax.set_ylim(bottom=0.0)
-       ax.set_xlabel(r"$z$")
-       ax.set_ylabel(r"$n_i(z)$")
-       ax.set_title(title)
-
-       legend = ax.legend(
-           loc="upper right",
-           frameon=True,
-           framealpha=1.0,
-           facecolor="white",
-           fontsize=9,
-       )
-       legend.set_zorder(10000)
-
-   fig.tight_layout()
-   plt.show()
-
 
 .. dropdown:: Show released tomography code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/hsc/tomographic_distributions.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-
-      from binny.surveys import build_survey_tomography
-      from binny.style import get_colors
-
-      samples = [
-          ("y1", "source", "HSC Y1 source"),
-          ("y3", "source", "HSC Y3 source"),
-          ("y3", "lens", "HSC Y3 SDSS-BOSS lens"),
-      ]
-
-      fig, axes = plt.subplots(1, 3, figsize=(14, 4))
-
-      for ax, (year, role, title) in zip(axes, samples, strict=True):
-          result = build_survey_tomography(
-              "hsc",
-              year=year,
-              role=role,
-          )
-
-          colors = get_colors(result.n_bins)
-
-          for (i, curve), color in zip(
-              result.bins.items(), colors, strict=True
-          ):
-              ax.fill_between(
-                  result.z,
-                  0.0,
-                  curve,
-                  color=color,
-                  alpha=0.65,
-                  linewidth=0.0,
-                  label=f"Bin {i + 1}",
-                  zorder=10,
-              )
-
-              ax.plot(
-                  result.z,
-                  curve,
-                  color="k",
-                  linewidth=1.8,
-                  zorder=20,
-              )
-
-          ax.axhline(0.0, color="k", linewidth=2.0)
-          ax.set_xlim(
-              (0.0, 3.5) if role == "source" else (0.1, 0.75)
-          )
-          ax.set_ylim(bottom=0.0)
-          ax.set_xlabel(r"$z$")
-          ax.set_ylabel(r"$n_i(z)$")
-          ax.set_title(title)
-
-          legend = ax.legend(
-              loc="upper right",
-              frameon=True,
-              framealpha=1.0,
-              facecolor="white",
-              fontsize=9,
-          )
-          legend.set_zorder(10000)
-
-      fig.tight_layout()
-      plt.show()
 
 The HSC Year 1 source distributions extend to approximately
 :math:`z=6`, while the Year 3 source distributions extend to
@@ -357,146 +196,32 @@ not truncate or otherwise modify the underlying distributions.
 Parent redshift distributions
 -----------------------------
 
-A parent redshift distribution can be reconstructed from
-normalized tomographic distributions using relative population
-weights:
+Access the reconstructed parent through ``result.nz``.
 
-.. math::
+Binny reconstructs the Y3 spectroscopic lens parent using
+the released galaxy counts.
 
-   n(z) =
-   \frac{\sum_i w_i n_i(z)}{\sum_i w_i}.
+For Y1 and Y3 sources, the appropriate population weights are
+unavailable. The default parent is therefore a sum proxy of
+the original released distributions, not an independently
+calibrated parent population.
 
-For the HSC Year 3 spectroscopic lens sample, the released
-galaxy counts provide the relative population weights.
+Effective number densities are not substitutes for the missing
+population weights.
 
-For the HSC source samples, the appropriate population
-weights are not available in the extracted products.
-The default parent is therefore the sum of the original
-released distributions.
+The figure compares unit-normalized parent distributions.
 
-Raw galaxy counts, effective number densities and statistical
-shear weight sums are not generally interchangeable.
-
-The reconstructed source distributions should not be interpreted
-as independently calibrated non-tomographic source populations.
-
-The following figure normalizes each parent curve to unit
-integral for comparison.
-
-.. plot::
+.. plot:: scripts/survey_examples/hsc/parent_distributions.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-
-   from binny.surveys import build_survey_tomography
-   from binny.utils.normalization import normalize_1d
-   from binny.style import get_colors
-
-   samples = [
-       ("y1", "source", "HSC Y1 (sum proxy)"),
-       ("y3", "source", "HSC Y3 (sum proxy)"),
-       ("y3", "lens", "HSC Y3 BOSS (count-weighted)"),
-   ]
-
-   fig, ax = plt.subplots(figsize=(9, 5))
-
-   colors = get_colors(len(samples))
-
-   for (year, role, label), color in zip(
-       samples, colors, strict=True
-   ):
-       result = build_survey_tomography(
-           "hsc",
-           year=year,
-           role=role,
-       )
-
-       parent = normalize_1d(result.z, result.nz)
-
-       ax.plot(
-           result.z,
-           parent,
-           color=color,
-           linewidth=2.0,
-           label=label,
-       )
-
-   ax.axhline(0.0, color="k", linewidth=2.0)
-   ax.set_xlim(0.0, 3.5)
-   ax.set_ylim(bottom=0.0)
-   ax.set_xlabel(r"$z$")
-   ax.set_ylabel(r"$n(z)$")
-
-   legend = ax.legend(
-       loc="upper right",
-       frameon=True,
-       framealpha=1.0,
-       facecolor="white",
-   )
-   legend.set_zorder(10000)
-
-   fig.tight_layout()
-   plt.show()
-
 
 .. dropdown:: Show parent distribution code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/hsc/parent_distributions.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-
-      from binny.surveys import build_survey_tomography
-      from binny.utils.normalization import normalize_1d
-      from binny.style import get_colors
-
-      samples = [
-          ("y1", "source", "HSC Y1 (sum proxy)"),
-          ("y3", "source", "HSC Y3 (sum proxy)"),
-          ("y3", "lens", "HSC Y3 BOSS (count-weighted)"),
-      ]
-
-      fig, ax = plt.subplots(figsize=(9, 5))
-
-      colors = get_colors(len(samples))
-
-      for (year, role, label), color in zip(
-          samples, colors, strict=True
-      ):
-          result = build_survey_tomography(
-              "hsc",
-              year=year,
-              role=role,
-          )
-
-          parent = normalize_1d(result.z, result.nz)
-
-          ax.plot(
-              result.z,
-              parent,
-              color=color,
-              linewidth=2.0,
-              label=label,
-          )
-
-      ax.axhline(0.0, color="k", linewidth=2.0)
-      ax.set_xlim(0.0, 3.5)
-      ax.set_ylim(bottom=0.0)
-      ax.set_xlabel(r"$z$")
-      ax.set_ylabel(r"$n(z)$")
-
-      legend = ax.legend(
-          loc="upper right",
-          frameon=True,
-          framealpha=1.0,
-          facecolor="white",
-      )
-      legend.set_zorder(10000)
-
-      fig.tight_layout()
-      plt.show()
 
 Custom tomographic binning
 --------------------------
@@ -504,253 +229,27 @@ Custom tomographic binning
 Custom source tomography
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-The released HSC source distributions can be used to construct
-alternative tomographic configurations.
+The figure uses illustrative equal population weights.
+The custom bins operate in true redshift rather than reproducing
+the original photometric selection.
 
-Because the appropriate source population weights are not
-available in the extracted products, this example explicitly
-assigns equal weights to the original tomographic distributions.
-
-These weights are illustrative and do not represent measured
-HSC galaxy population fractions or statistical shear weights.
-
-The custom boundaries operate in true-redshift space and do
-not reproduce the original photometric redshift selection.
-
-.. plot::
+.. plot:: scripts/survey_examples/hsc/custom_source_tomography.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-
-   from binny.surveys import build_survey_tomography
-   from binny.style import get_colors
-
-   years = {
-       "y1": "HSC Y1",
-       "y3": "HSC Y3",
-   }
-
-   schemes = {
-       "equidistant": "Equidistant",
-       "equal_number": "Equipopulated",
-   }
-
-   fig, axes = plt.subplots(
-       len(years),
-       len(schemes),
-       figsize=(11.5, 8.5),
-       sharex=True,
-   )
-
-   for row, (year, release) in enumerate(years.items()):
-       original = build_survey_tomography(
-           "hsc",
-           year=year,
-           role="source",
-       )
-
-       weights = {
-           index: 1.0
-           for index in original.bins
-       }
-
-       for col, (scheme, label) in enumerate(schemes.items()):
-           ax = axes[row, col]
-
-           result = build_survey_tomography(
-               "hsc",
-               year=year,
-               role="source",
-               overrides={
-                   "kind": "deterministic",
-                   "parent_bin_weights": weights,
-                   "bins": {
-                       "scheme": scheme,
-                       "range": [0.025, 3.5],
-                       "n_bins": 5,
-                   },
-                   "normalize_bins": False,
-               },
-           )
-
-           colors = get_colors(result.n_bins)
-
-           for (i, curve), color in zip(
-               result.bins.items(), colors, strict=True
-           ):
-               ax.fill_between(
-                   result.z,
-                   0.0,
-                   curve,
-                   color=color,
-                   alpha=0.65,
-                   linewidth=0.0,
-                   label=f"Bin {i + 1}",
-                   zorder=10,
-               )
-
-               ax.plot(
-                   result.z,
-                   curve,
-                   color="k",
-                   linewidth=1.8,
-                   zorder=20,
-               )
-
-           ax.plot(
-               result.z,
-               result.nz,
-               color="k",
-               linestyle="--",
-               linewidth=1.5,
-               label=r"$n(z)$",
-               zorder=30,
-           )
-
-           ax.axhline(0.0, color="k", linewidth=2.0)
-           ax.set_xlim(0.0, 3.5)
-           ax.set_ylim(bottom=0.0)
-           ax.set_xlabel(r"$z$")
-           ax.set_ylabel(r"$n_i(z)$")
-           ax.set_title(f"{release}: {label}")
-
-           legend = ax.legend(
-               loc="upper right",
-               frameon=True,
-               framealpha=1.0,
-               facecolor="white",
-               fontsize=9,
-           )
-           legend.set_zorder(10000)
-
-   fig.tight_layout()
-   plt.show()
-
 
 .. dropdown:: Show custom source tomography code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/hsc/custom_source_tomography.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-
-      from binny.surveys import build_survey_tomography
-      from binny.style import get_colors
-
-      years = {
-          "y1": "HSC Y1",
-          "y3": "HSC Y3",
-      }
-
-      schemes = {
-          "equidistant": "Equidistant",
-          "equal_number": "Equipopulated",
-      }
-
-      fig, axes = plt.subplots(
-          len(years),
-          len(schemes),
-          figsize=(11.5, 8.5),
-          sharex=True,
-      )
-
-      for row, (year, release) in enumerate(years.items()):
-          original = build_survey_tomography(
-              "hsc",
-              year=year,
-              role="source",
-          )
-
-          weights = {
-              index: 1.0
-              for index in original.bins
-          }
-
-          for col, (scheme, label) in enumerate(schemes.items()):
-              ax = axes[row, col]
-
-              result = build_survey_tomography(
-                  "hsc",
-                  year=year,
-                  role="source",
-                  overrides={
-                      "kind": "deterministic",
-                      "parent_bin_weights": weights,
-                      "bins": {
-                          "scheme": scheme,
-                          "range": [0.025, 3.5],
-                          "n_bins": 5,
-                      },
-                      "normalize_bins": False,
-                  },
-              )
-
-              colors = get_colors(result.n_bins)
-
-              for (i, curve), color in zip(
-                  result.bins.items(), colors, strict=True
-              ):
-                  ax.fill_between(
-                      result.z,
-                      0.0,
-                      curve,
-                      color=color,
-                      alpha=0.65,
-                      linewidth=0.0,
-                      label=f"Bin {i + 1}",
-                      zorder=10,
-                  )
-
-                  ax.plot(
-                      result.z,
-                      curve,
-                      color="k",
-                      linewidth=1.8,
-                      zorder=20,
-                  )
-
-              ax.plot(
-                  result.z,
-                  result.nz,
-                  color="k",
-                  linestyle="--",
-                  linewidth=1.5,
-                  label=r"$n(z)$",
-                  zorder=30,
-              )
-
-              ax.axhline(0.0, color="k", linewidth=2.0)
-              ax.set_xlim(0.0, 3.5)
-              ax.set_ylim(bottom=0.0)
-              ax.set_xlabel(r"$z$")
-              ax.set_ylabel(r"$n_i(z)$")
-              ax.set_title(f"{release}: {label}")
-
-              legend = ax.legend(
-                  loc="upper right",
-                  frameon=True,
-                  framealpha=1.0,
-                  facecolor="white",
-                  fontsize=9,
-              )
-              legend.set_zorder(10000)
-
-      fig.tight_layout()
-      plt.show()
-
-With ``normalize_bins=False``, the individual distributions
-retain their relative population contributions.
 
 Custom spectroscopic lens tomography
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The reconstructed SDSS/BOSS lens population can be used
-directly with Binny's custom binning algorithms.
-
-The following example constructs six equipopulated bins
-from the released lens population.
+Construct six equipopulated bins from the count-weighted
+SDSS/BOSS parent:
 
 .. code-block:: python
 
@@ -778,182 +277,17 @@ their relative population contributions.
 Equidistant and equipopulated lens bins
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. plot::
+.. plot:: scripts/survey_examples/hsc/custom_lens_tomography.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-
-   from binny.surveys import build_survey_tomography
-   from binny.style import get_colors
-
-   schemes = {
-       "equidistant": "Equidistant",
-       "equal_number": "Equipopulated",
-   }
-
-   fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.5))
-
-   for ax, (scheme, label) in zip(
-       axes, schemes.items(), strict=True
-   ):
-       result = build_survey_tomography(
-           "hsc",
-           year="y3",
-           role="lens",
-           overrides={
-               "kind": "deterministic",
-               "bins": {
-                   "scheme": scheme,
-                   "range": [0.11, 0.74],
-                   "n_bins": 6,
-               },
-               "normalize_bins": False,
-           },
-       )
-
-       colors = get_colors(result.n_bins)
-
-       for (i, curve), color in zip(
-           result.bins.items(), colors, strict=True
-       ):
-           ax.fill_between(
-               result.z,
-               0.0,
-               curve,
-               color=color,
-               alpha=0.65,
-               linewidth=0.0,
-               label=f"Bin {i + 1}",
-               zorder=10,
-           )
-
-           ax.plot(
-               result.z,
-               curve,
-               color="k",
-               linewidth=1.8,
-               zorder=20,
-           )
-
-       ax.plot(
-           result.z,
-           result.nz,
-           color="k",
-           linestyle="--",
-           linewidth=1.5,
-           label=r"$n(z)$",
-           zorder=30,
-       )
-
-       ax.axhline(0.0, color="k", linewidth=2.0)
-       ax.set_xlim(0.1, 0.75)
-       ax.set_ylim(bottom=0.0)
-       ax.set_xlabel(r"$z$")
-       ax.set_ylabel(r"$n_i(z)$")
-       ax.set_title(label)
-
-       legend = ax.legend(
-           loc="upper right",
-           frameon=True,
-           framealpha=1.0,
-           facecolor="white",
-           fontsize=9,
-       )
-       legend.set_zorder(10000)
-
-   fig.tight_layout()
-   plt.show()
-
 
 .. dropdown:: Show custom lens tomography code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/hsc/custom_lens_tomography.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-
-      from binny.surveys import build_survey_tomography
-      from binny.style import get_colors
-
-      schemes = {
-          "equidistant": "Equidistant",
-          "equal_number": "Equipopulated",
-      }
-
-      fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.5))
-
-      for ax, (scheme, label) in zip(
-          axes, schemes.items(), strict=True
-      ):
-          result = build_survey_tomography(
-              "hsc",
-              year="y3",
-              role="lens",
-              overrides={
-                  "kind": "deterministic",
-                  "bins": {
-                      "scheme": scheme,
-                      "range": [0.11, 0.74],
-                      "n_bins": 6,
-                  },
-                  "normalize_bins": False,
-              },
-          )
-
-          colors = get_colors(result.n_bins)
-
-          for (i, curve), color in zip(
-              result.bins.items(), colors, strict=True
-          ):
-              ax.fill_between(
-                  result.z,
-                  0.0,
-                  curve,
-                  color=color,
-                  alpha=0.65,
-                  linewidth=0.0,
-                  label=f"Bin {i + 1}",
-                  zorder=10,
-              )
-
-              ax.plot(
-                  result.z,
-                  curve,
-                  color="k",
-                  linewidth=1.8,
-                  zorder=20,
-              )
-
-          ax.plot(
-              result.z,
-              result.nz,
-              color="k",
-              linestyle="--",
-              linewidth=1.5,
-              label=r"$n(z)$",
-              zorder=30,
-          )
-
-          ax.axhline(0.0, color="k", linewidth=2.0)
-          ax.set_xlim(0.1, 0.75)
-          ax.set_ylim(bottom=0.0)
-          ax.set_xlabel(r"$z$")
-          ax.set_ylabel(r"$n_i(z)$")
-          ax.set_title(label)
-
-          legend = ax.legend(
-              loc="upper right",
-              frameon=True,
-              framealpha=1.0,
-              facecolor="white",
-              fontsize=9,
-          )
-          legend.set_zorder(10000)
-
-      fig.tight_layout()
-      plt.show()
 
 Supplying source population weights
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -992,410 +326,25 @@ the ``nz`` override.
 Binning in redshift and comoving distance
 -----------------------------------------
 
-Tomographic boundaries can be defined in redshift :math:`z`
-or comoving radial distance :math:`\chi`.
+Compare redshift and comoving-distance binning using the
+fiducial PyCCL cosmology.
 
-Comoving distances are calculated using the fiducial flat
-:math:`\Lambda\mathrm{CDM}` cosmology provided by PyCCL.
+The source examples use illustrative equal population weights;
+the lens example uses released galaxy counts.
 
-The transformation preserves galaxy population fractions:
+See :doc:`/theory/binning/binning_schemes` for the underlying methods.
 
-.. math::
-
-   n_\chi(\chi)\,\mathrm{d}\chi = n_z(z)\,\mathrm{d}z.
-
-Equidistant binning depends on the chosen coordinate, whereas
-equipopulated binning is invariant under a monotonic coordinate
-transformation up to numerical integration and interpolation
-accuracy.
-
-For the source samples, equal parent population weights are
-used for illustration. For the spectroscopic lens sample,
-the released galaxy counts are used.
-
-All panels display the resulting distributions in redshift
-space without independently normalizing the individual bins.
-
-.. plot::
+.. plot:: scripts/survey_examples/hsc/distance_binning.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-   import pyccl as ccl
-
-   from binny.axes import (
-       equidistant_chi_edges,
-       equal_number_edges,
-   )
-   from binny.style import get_colors
-   from binny.surveys import build_survey_tomography
-
-   cosmo = ccl.CosmologyVanillaLCDM()
-
-   samples = [
-       ("y1", "source", "HSC Y1 source", (0.025, 3.5)),
-       ("y3", "source", "HSC Y3 source", (0.025, 3.5)),
-       ("y3", "lens", "HSC Y3 SDSS-BOSS lens", (0.11, 0.74)),
-   ]
-
-   n_bins = 5
-
-   for year, role, name, limits in samples:
-       original = build_survey_tomography(
-           "hsc",
-           year=year,
-           role=role,
-       )
-
-       overrides = {"kind": "deterministic"}
-
-       if role == "source":
-           weights = {i: 1.0 for i in original.bins}
-           overrides["parent_bin_weights"] = weights
-
-       z_min, z_max = limits
-
-       parent = build_survey_tomography(
-           "hsc",
-           year=year,
-           role=role,
-           overrides={
-               **overrides,
-               "bins": {
-                   "scheme": "equidistant",
-                   "range": [z_min, z_max],
-                   "n_bins": n_bins,
-               },
-               "normalize_bins": False,
-           },
-       )
-
-       z_fine = np.linspace(z_min, z_max, 10000)
-       nz_fine = np.interp(z_fine, parent.z, parent.nz)
-
-       a = 1.0 / (1.0 + z_fine)
-       chi = ccl.comoving_radial_distance(cosmo, a)
-
-       nz_chi = nz_fine * np.gradient(z_fine, chi)
-
-       equal_chi_edges = equidistant_chi_edges(
-           z_fine,
-           chi,
-           n_bins=n_bins,
-       )
-
-       population_chi_edges = equal_number_edges(
-           chi,
-           nz_chi,
-           n_bins=n_bins,
-       )
-
-       population_z_edges = np.interp(
-           population_chi_edges,
-           chi,
-           z_fine,
-       )
-
-       examples = [
-           (
-               r"Equidistant in $z$",
-               {
-                   "scheme": "equidistant",
-                   "n_bins": n_bins,
-                   "range": [z_min, z_max],
-               },
-           ),
-           (
-               r"Equipopulated in $z$",
-               {
-                   "scheme": "equal_number",
-                   "n_bins": n_bins,
-                   "range": [z_min, z_max],
-               },
-           ),
-           (
-               r"Equidistant in $\chi$",
-               {"edges": equal_chi_edges.tolist()},
-           ),
-           (
-               r"Equipopulated in $\chi$",
-               {"edges": population_z_edges.tolist()},
-           ),
-       ]
-
-       fig, axes = plt.subplots(
-           2, 2,
-           figsize=(11.5, 8.5),
-           sharex=True,
-           sharey=True,
-       )
-
-       for ax, (title, bins) in zip(
-           axes.flat, examples, strict=True
-       ):
-           result = build_survey_tomography(
-               "hsc",
-               year=year,
-               role=role,
-               overrides={
-                   **overrides,
-                   "bins": bins,
-                   "normalize_bins": False,
-               },
-           )
-
-           colors = get_colors(result.n_bins)
-
-           for (i, curve), color in zip(
-               result.bins.items(), colors, strict=True
-           ):
-               ax.fill_between(
-                   result.z,
-                   0.0,
-                   curve,
-                   color=color,
-                   alpha=0.65,
-                   linewidth=0.0,
-                   label=f"Bin {i + 1}",
-                   zorder=10,
-               )
-
-               ax.plot(
-                   result.z,
-                   curve,
-                   color="k",
-                   linewidth=1.8,
-                   zorder=20,
-               )
-
-           ax.plot(
-               result.z,
-               result.nz,
-               color="k",
-               linestyle="--",
-               linewidth=1.5,
-               label=r"$n(z)$",
-               zorder=30,
-           )
-
-           ax.axhline(0.0, color="k", linewidth=2.0)
-
-           padding = 0.05 * (z_max - z_min)
-           ax.set_xlim(z_min - padding, z_max + padding)
-           ax.set_ylim(bottom=0.0)
-           ax.set_title(f"{title}: {result.n_bins} bins")
-
-           legend = ax.legend(
-               loc="upper right",
-               frameon=True,
-               framealpha=1.0,
-               facecolor="white",
-               fontsize=9,
-           )
-           legend.set_zorder(10000)
-
-       for ax in axes[-1]:
-           ax.set_xlabel(r"$z$")
-
-       for ax in axes[:, 0]:
-           ax.set_ylabel(r"$n_i(z)$")
-
-       fig.suptitle(name, fontsize=16)
-       fig.tight_layout()
-       plt.show()
-
 
 .. dropdown:: Show redshift and comoving-distance binning code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/hsc/distance_binning.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-      import pyccl as ccl
-
-      from binny.axes import (
-          equidistant_chi_edges,
-          equal_number_edges,
-      )
-      from binny.style import get_colors
-      from binny.surveys import build_survey_tomography
-
-      cosmo = ccl.CosmologyVanillaLCDM()
-
-      samples = [
-          ("y1", "source", "HSC Y1 source", (0.025, 3.5)),
-          ("y3", "source", "HSC Y3 source", (0.025, 3.5)),
-          ("y3", "lens", "HSC Y3 SDSS-BOSS lens", (0.11, 0.74)),
-      ]
-
-      n_bins = 5
-
-      for year, role, name, limits in samples:
-          original = build_survey_tomography(
-              "hsc",
-              year=year,
-              role=role,
-          )
-
-          overrides = {"kind": "deterministic"}
-
-          if role == "source":
-              weights = {i: 1.0 for i in original.bins}
-              overrides["parent_bin_weights"] = weights
-
-          z_min, z_max = limits
-
-          parent = build_survey_tomography(
-              "hsc",
-              year=year,
-              role=role,
-              overrides={
-                  **overrides,
-                  "bins": {
-                      "scheme": "equidistant",
-                      "range": [z_min, z_max],
-                      "n_bins": n_bins,
-                  },
-                  "normalize_bins": False,
-              },
-          )
-
-          z_fine = np.linspace(z_min, z_max, 10000)
-          nz_fine = np.interp(z_fine, parent.z, parent.nz)
-
-          a = 1.0 / (1.0 + z_fine)
-          chi = ccl.comoving_radial_distance(cosmo, a)
-
-          nz_chi = nz_fine * np.gradient(z_fine, chi)
-
-          equal_chi_edges = equidistant_chi_edges(
-              z_fine,
-              chi,
-              n_bins=n_bins,
-          )
-
-          population_chi_edges = equal_number_edges(
-              chi,
-              nz_chi,
-              n_bins=n_bins,
-          )
-
-          population_z_edges = np.interp(
-              population_chi_edges,
-              chi,
-              z_fine,
-          )
-
-          examples = [
-              (
-                  r"Equidistant in $z$",
-                  {
-                      "scheme": "equidistant",
-                      "n_bins": n_bins,
-                      "range": [z_min, z_max],
-                  },
-              ),
-              (
-                  r"Equipopulated in $z$",
-                  {
-                      "scheme": "equal_number",
-                      "n_bins": n_bins,
-                      "range": [z_min, z_max],
-                  },
-              ),
-              (
-                  r"Equidistant in $\chi$",
-                  {"edges": equal_chi_edges.tolist()},
-              ),
-              (
-                  r"Equipopulated in $\chi$",
-                  {"edges": population_z_edges.tolist()},
-              ),
-          ]
-
-          fig, axes = plt.subplots(
-              2, 2,
-              figsize=(11.5, 8.5),
-              sharex=True,
-              sharey=True,
-          )
-
-          for ax, (title, bins) in zip(
-              axes.flat, examples, strict=True
-          ):
-              result = build_survey_tomography(
-                  "hsc",
-                  year=year,
-                  role=role,
-                  overrides={
-                      **overrides,
-                      "bins": bins,
-                      "normalize_bins": False,
-                  },
-              )
-
-              colors = get_colors(result.n_bins)
-
-              for (i, curve), color in zip(
-                  result.bins.items(), colors, strict=True
-              ):
-                  ax.fill_between(
-                      result.z,
-                      0.0,
-                      curve,
-                      color=color,
-                      alpha=0.65,
-                      linewidth=0.0,
-                      label=f"Bin {i + 1}",
-                      zorder=10,
-                  )
-
-                  ax.plot(
-                      result.z,
-                      curve,
-                      color="k",
-                      linewidth=1.8,
-                      zorder=20,
-                  )
-
-              ax.plot(
-                  result.z,
-                  result.nz,
-                  color="k",
-                  linestyle="--",
-                  linewidth=1.5,
-                  label=r"$n(z)$",
-                  zorder=30,
-              )
-
-              ax.axhline(0.0, color="k", linewidth=2.0)
-
-              padding = 0.05 * (z_max - z_min)
-              ax.set_xlim(z_min - padding, z_max + padding)
-              ax.set_ylim(bottom=0.0)
-              ax.set_title(f"{title}: {result.n_bins} bins")
-
-              legend = ax.legend(
-                  loc="upper right",
-                  frameon=True,
-                  framealpha=1.0,
-                  facecolor="white",
-                  fontsize=9,
-              )
-              legend.set_zorder(10000)
-
-          for ax in axes[-1]:
-              ax.set_xlabel(r"$z$")
-
-          for ax in axes[:, 0]:
-              ax.set_ylabel(r"$n_i(z)$")
-
-          fig.suptitle(name, fontsize=16)
-          fig.tight_layout()
-          plt.show()
 
 Survey properties
 -----------------
@@ -1472,52 +421,11 @@ released redshift histograms.
 Analysis metadata
 -----------------
 
-The HSC configuration includes selected published analysis
-scale cuts for Fourier-space cosmic shear and the joint
-three-probe cosmological analysis.
+The configuration retains published Y3 scale cuts and
+galaxy-galaxy lensing exclusions for LOWZ–source-bin-1 and
+CMASS1–source-bin-1, using the original one-based bin numbering.
 
-.. list-table:: Selected HSC Year 3 analysis scale cuts.
-   :header-rows: 1
-   :class: binny-table compact-table
-
-   * - Analysis
-     - Observable
-     - Scale range
-   * - Fourier-space cosmic shear
-     - Angular power spectrum
-     - 300–1800
-   * - 3x2pt
-     - Cosmic shear xi+
-     - 7.1–56.6 arcmin
-   * - 3x2pt
-     - Cosmic shear xi-
-     - 31.2–248 arcmin
-   * - 3x2pt
-     - Galaxy-galaxy lensing
-     - 2–70 h⁻¹ Mpc
-
-The joint analysis excludes the LOWZ–source-bin-1 and
-CMASS1–source-bin-1 galaxy-galaxy lensing combinations.
-
-Published correlation exclusions retain the original
-one-based bin numbering.
-
-.. code-block:: python
-
-   result = build_survey_tomography(
-       "hsc",
-       year="y3",
-       role="source",
-       include_survey_metadata=True,
-   )
-
-   analysis = result.survey_metadata["survey_meta"]["analysis"]
-
-   pprint(analysis)
-
-These quantities are descriptive metadata. Binny does not
-automatically apply analysis scale cuts, remove tomographic
-bins or exclude correlation combinations.
+See :doc:`/examples/surveys/index` for optional analysis metadata.
 
 References
 ----------

@@ -446,7 +446,7 @@ dictionary keys, allowing both quantities to coexist without ambiguity.
 Population statistics preserve full numerical precision by default.
 
 For worked survey examples, see
-:doc:`Survey presets </examples/surveys/survey_presets>`.
+:doc:`Survey presets </examples/surveys/index>`.
 
 
 Practical interpretation

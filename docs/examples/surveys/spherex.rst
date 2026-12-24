@@ -131,232 +131,30 @@ reconstructions rather than exact reproductions of that calibration.
 Parent redshift distributions
 -----------------------------
 
-The comoving galaxy number density is converted to a differential
-angular number density using
+Binny converts the forecast comoving densities into angular
+redshift distributions using the differential comoving volume.
+The original densities are converted from
+:math:`h^3\,\mathrm{Mpc}^{-3}` to :math:`\mathrm{Mpc}^{-3}`.
 
-.. math::
-
-   \frac{\mathrm{d}N}{\mathrm{d}z\,\mathrm{d}\Omega}
-   =
-   \bar{n}_{\mathrm{com}}(z)
-   \frac{\mathrm{d}V_{\mathrm{c}}}
-        {\mathrm{d}z\,\mathrm{d}\Omega}.
-
-The original comoving densities are converted from
-:math:`h^3\,\mathrm{Mpc}^{-3}` to
-:math:`\mathrm{Mpc}^{-3}`.
-
-The v28 configuration assumes constant comoving density within
-each native redshift interval. Motivated by the smooth radial
-selection functions used by Khek et al. (2024) and
-Lukens et al. (2026), Binny uses
-cubic interpolation in log density at the interval midpoints,
+The v28 reconstruction assumes constant comoving density within
+each native interval. The Khek24 and PowerFull configurations
+use cubic interpolation in log density at the interval midpoints,
 with bounded linear extrapolation in log density.
 
-The following figure shows the normalized parent distributions
-and absolute angular densities for all five precision populations.
-The main panels show the smooth reconstructions, while the insets
-show the native v28 distributions using the same population colours.
+The figure compares normalized and absolute angular distributions,
+with the native v28 reconstructions shown in the insets.
 
-.. plot::
+.. plot:: scripts/survey_examples/spherex/parent_distributions.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-
-   from binny.style import get_colors
-   from binny.surveys import (
-       build_survey_tomography,
-       load_survey_config,
-   )
-
-   entries = load_survey_config("spherex")["tomography"]
-
-   samples = [
-       entry["sample"]
-       for entry in entries
-       if entry["scenario"] == "v28"
-   ]
-
-   colors = get_colors(len(samples))
-
-   fig, axes = plt.subplots(
-       2, 1,
-       figsize=(11, 10),
-       sharex=True,
-   )
-
-   insets = [
-       ax.inset_axes([0.49, 0.24, 0.47, 0.48])
-       for ax in axes
-   ]
-
-   for sample, color in zip(samples, colors, strict=True):
-       for scenario, targets in [
-           ("powerfull26", axes),
-           ("v28", insets),
-       ]:
-           result = build_survey_tomography(
-               "spherex",
-               role="lens",
-               scenario=scenario,
-               sample=sample,
-           )
-
-           density = result.spec["sample_properties"][
-               "number_density"
-           ]["n_gal_arcmin2"]
-
-           sigma0 = result.spec["uncertainties"]["scatter_scale"]
-
-           curves = [
-               result.nz,
-               density * result.nz,
-           ]
-
-           for ax, curve in zip(targets, curves, strict=True):
-               ax.plot(
-                   result.z,
-                   curve,
-                   color=color,
-                   linestyle="-" if scenario == "powerfull26" else "--",
-                   linewidth=2.2 if scenario == "powerfull26" else 1.5,
-                   label=rf"$\sigma_0={sigma0:g}$",
-               )
-
-   axes[0].set_ylabel(r"Normalized $n(z)$")
-   axes[1].set_ylabel(
-       r"$\mathrm{d}N/(\mathrm{d}z\,\mathrm{d}\Omega)$"
-       r" [arcmin$^{-2}$]"
-   )
-
-   axes[0].set_title("Normalized parent distributions")
-   axes[1].set_title("Absolute angular distributions")
-   axes[1].set_xlabel(r"$z$")
-
-   for ax in axes:
-       ax.set_xlim(0.0, 3.0)
-       ax.set_ylim(bottom=0.0)
-
-       ax.legend(
-           loc="upper right",
-           bbox_to_anchor=(0.98, 0.98),
-           ncol=2,
-           frameon=True, framealpha=1.0, facecolor="white",
-           fontsize=10,
-       )
-
-   for ax in insets:
-       ax.set_title("Native v28", fontsize=11)
-       ax.set_xlim(0.0, 3.0)
-       ax.set_ylim(bottom=0.0)
-       ax.set_xticks([0, 1, 2, 3])
-       ax.tick_params(labelsize=9)
-       ax.set_xlabel(r"$z$", fontsize=10)
-
-   fig.tight_layout(h_pad=1.5)
-   plt.show()
 
 .. dropdown:: Show parent distribution plotting code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/spherex/parent_distributions.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-
-      from binny.style import get_colors
-      from binny.surveys import (
-          build_survey_tomography,
-          load_survey_config,
-      )
-
-      entries = load_survey_config("spherex")["tomography"]
-
-      samples = [
-          entry["sample"]
-          for entry in entries
-          if entry["scenario"] == "v28"
-      ]
-
-      colors = get_colors(len(samples))
-
-      fig, axes = plt.subplots(
-          2, 1,
-          figsize=(11, 10),
-          sharex=True,
-      )
-
-      insets = [
-          ax.inset_axes([0.49, 0.24, 0.47, 0.48])
-          for ax in axes
-      ]
-
-      for sample, color in zip(samples, colors, strict=True):
-          for scenario, targets in [
-              ("powerfull26", axes),
-              ("v28", insets),
-          ]:
-              result = build_survey_tomography(
-                  "spherex",
-                  role="lens",
-                  scenario=scenario,
-                  sample=sample,
-              )
-
-              density = result.spec["sample_properties"][
-                  "number_density"
-              ]["n_gal_arcmin2"]
-
-              sigma0 = result.spec["uncertainties"]["scatter_scale"]
-
-              curves = [
-                  result.nz,
-                  density * result.nz,
-              ]
-
-              for ax, curve in zip(targets, curves, strict=True):
-                  ax.plot(
-                      result.z,
-                      curve,
-                      color=color,
-                      linestyle="-" if scenario == "powerfull26" else "--",
-                      linewidth=2.2 if scenario == "powerfull26" else 1.5,
-                      label=rf"$\sigma_0={sigma0:g}$",
-                  )
-
-      axes[0].set_ylabel(r"Normalized $n(z)$")
-      axes[1].set_ylabel(
-          r"$\mathrm{d}N/(\mathrm{d}z\,\mathrm{d}\Omega)$"
-          r" [arcmin$^{-2}$]"
-      )
-
-      axes[0].set_title("Normalized parent distributions")
-      axes[1].set_title("Absolute angular distributions")
-      axes[1].set_xlabel(r"$z$")
-
-      for ax in axes:
-          ax.set_xlim(0.0, 3.0)
-          ax.set_ylim(bottom=0.0)
-
-          ax.legend(
-              loc="upper right",
-              bbox_to_anchor=(0.98, 0.98),
-              ncol=2,
-              frameon=True, framealpha=1.0, facecolor="white",
-              fontsize=10,
-          )
-
-      for ax in insets:
-          ax.set_title("Native v28", fontsize=11)
-          ax.set_xlim(0.0, 3.0)
-          ax.set_ylim(bottom=0.0)
-          ax.set_xticks([0, 1, 2, 3])
-          ax.tick_params(labelsize=9)
-          ax.set_xlabel(r"$z$", fontsize=10)
-
-      fig.tight_layout(h_pad=1.5)
-      plt.show()
 
 Comoving number densities
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -365,157 +163,17 @@ The native and reconstructed comoving densities are shown below.
 A logarithmic density axis illustrates the large dynamic range
 of the forecast populations.
 
-.. plot::
+.. plot:: scripts/survey_examples/spherex/comoving_densities.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-   import pyccl as ccl
-
-   from binny.cosmology.ccl_wrappers import comoving_volume_weight
-   from binny.nz import comoving_density_distribution
-   from binny.style import get_colors
-   from binny.surveys import load_survey_config
-
-   entries = load_survey_config("spherex")["tomography"]
-
-   native = {
-       entry["sample"]: entry
-       for entry in entries
-       if entry["scenario"] == "v28"
-   }
-
-   smooth = {
-       entry["sample"]: entry
-       for entry in entries
-       if entry["scenario"] == "powerfull26"
-   }
-
-   colors = get_colors(len(native))
-   fig, ax = plt.subplots(figsize=(10, 5.5))
-
-   for (sample, entry), color in zip(
-       native.items(), colors, strict=True
-   ):
-       params = entry["nz"]["params"]
-       sigma0 = entry["uncertainties"]["scatter_scale"]
-
-       ax.stairs(
-           params["density_input"],
-           params["z_input"],
-           color=color,
-           linestyle="--",
-           linewidth=1.5,
-           baseline=None,
-       )
-
-       params = dict(smooth[sample]["nz"]["params"])
-       params["normalize"] = False
-
-       cosmo = ccl.Cosmology(**params["cosmology"])
-       z = np.linspace(1e-4, 4.6, 3000)
-
-       density = (
-           comoving_density_distribution(z, **params)
-           / comoving_volume_weight(cosmo, z)
-       )
-
-       ax.plot(
-           z, density,
-           color=color,
-           linewidth=1.8,
-           label=rf"$\sigma_0={sigma0:g}$",
-       )
-
-   ax.plot([], [], "k--", label="Native intervals")
-   ax.plot([], [], "k-", label="Log-cubic reconstruction")
-
-   ax.set_yscale("log")
-   ax.set_xlabel(r"$z$")
-   ax.set_ylabel(r"$\bar{n}_{\mathrm{com}}(z)$ [Mpc$^{-3}$]")
-   ax.set_xlim(0.0, 4.6)
-   ax.legend(frameon=True, framealpha=1.0, facecolor="white")
-
-   fig.tight_layout()
-   plt.show()
 
 .. dropdown:: Show comoving density plotting code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/spherex/comoving_densities.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-      import pyccl as ccl
-
-      from binny.cosmology.ccl_wrappers import comoving_volume_weight
-      from binny.nz import comoving_density_distribution
-      from binny.style import get_colors
-      from binny.surveys import load_survey_config
-
-      entries = load_survey_config("spherex")["tomography"]
-
-      native = {
-          entry["sample"]: entry
-          for entry in entries
-          if entry["scenario"] == "v28"
-      }
-
-      smooth = {
-          entry["sample"]: entry
-          for entry in entries
-          if entry["scenario"] == "powerfull26"
-      }
-
-      colors = get_colors(len(native))
-      fig, ax = plt.subplots(figsize=(10, 5.5))
-
-      for (sample, entry), color in zip(
-          native.items(), colors, strict=True
-      ):
-          params = entry["nz"]["params"]
-          sigma0 = entry["uncertainties"]["scatter_scale"]
-
-          ax.stairs(
-              params["density_input"],
-              params["z_input"],
-              color=color,
-              linestyle="--",
-              linewidth=1.5,
-              baseline=None,
-          )
-
-          params = dict(smooth[sample]["nz"]["params"])
-          params["normalize"] = False
-
-          cosmo = ccl.Cosmology(**params["cosmology"])
-          z = np.linspace(1e-4, 4.6, 3000)
-
-          density = (
-              comoving_density_distribution(z, **params)
-              / comoving_volume_weight(cosmo, z)
-          )
-
-          ax.plot(
-              z, density,
-              color=color,
-              linewidth=1.8,
-              label=rf"$\sigma_0={sigma0:g}$",
-          )
-
-      ax.plot([], [], "k--", label="Native intervals")
-      ax.plot([], [], "k-", label="Log-cubic reconstruction")
-
-      ax.set_yscale("log")
-      ax.set_xlabel(r"$z$")
-      ax.set_ylabel(r"$\bar{n}_{\mathrm{com}}(z)$ [Mpc$^{-3}$]")
-      ax.set_xlim(0.0, 4.6)
-      ax.legend(frameon=True, framealpha=1.0, facecolor="white")
-
-      fig.tight_layout()
-      plt.show()
 
 Tomographic redshift distributions
 ----------------------------------
@@ -523,189 +181,20 @@ Tomographic redshift distributions
 Native forecast tomography
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The native redshift intervals are used as observed-redshift
+The native forecast intervals define the observed-redshift
 boundaries for each precision population.
 
-Increasing redshift uncertainty broadens the true-redshift
-distributions and increases their overlap.
-
-.. plot::
+.. plot:: scripts/survey_examples/spherex/native_tomography.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-
-   from binny.style import get_colors
-   from binny.surveys import (
-       build_survey_tomography,
-       load_survey_config,
-   )
-
-   scenario = "v28"
-
-   entries = [
-       entry
-       for entry in load_survey_config("spherex")["tomography"]
-       if entry["scenario"] == scenario
-   ]
-
-   fig, axes = plt.subplots(
-       int(np.ceil(len(entries) / 2)),
-       2,
-       figsize=(12, 10),
-       squeeze=False,
-   )
-
-   for ax, entry in zip(axes.flat, entries):
-       result = build_survey_tomography(
-           "spherex",
-           role="lens",
-           scenario=scenario,
-           sample=entry["sample"],
-       )
-
-       sigma0 = entry["uncertainties"]["scatter_scale"]
-       colors = get_colors(result.n_bins)
-
-       keys = list(result.bins)
-
-       if result.n_bins > 50:
-           keys = [
-               i for i in keys
-               if 0.8 <= result.z[np.argmax(result.bins[i])] <= 1.2
-           ]
-
-       for i in keys:
-           curve = result.bins[i]
-
-           ax.fill_between(
-               result.z, 0.0, curve,
-               color=colors[i],
-               alpha=0.65,
-               linewidth=0.0,
-           )
-
-           ax.plot(
-               result.z, curve,
-               color="k",
-               linewidth=0.8 if len(keys) > 30 else 1.8,
-           )
-
-       ax.axhline(0.0, color="k", linewidth=2.0)
-
-       if result.n_bins > 50:
-           ax.set_xlim(0.75, 1.25)
-           suffix = " (zoom)"
-       else:
-           ax.set_xlim(0.0, 4.6)
-           suffix = ""
-
-       ax.set_ylim(bottom=0.0)
-       ax.set_xlabel(r"$z$")
-       ax.set_ylabel(r"Normalized $n_i(z)$")
-
-       ax.set_title(
-           rf"$\sigma_0={sigma0:g}$: "
-           f"{result.n_bins} bins{suffix}"
-       )
-
-   for ax in list(axes.flat)[len(entries):]:
-       ax.set_visible(False)
-
-   fig.suptitle(f"SPHEREx {scenario} tomography", fontsize=16)
-   fig.tight_layout()
-   plt.show()
 
 .. dropdown:: Show native tomography plotting code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/spherex/native_tomography.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-
-      from binny.style import get_colors
-      from binny.surveys import (
-          build_survey_tomography,
-          load_survey_config,
-      )
-
-      scenario = "v28"
-
-      entries = [
-          entry
-          for entry in load_survey_config("spherex")["tomography"]
-          if entry["scenario"] == scenario
-      ]
-
-      fig, axes = plt.subplots(
-          int(np.ceil(len(entries) / 2)),
-          2,
-          figsize=(12, 10),
-          squeeze=False,
-      )
-
-      for ax, entry in zip(axes.flat, entries):
-          result = build_survey_tomography(
-              "spherex",
-              role="lens",
-              scenario=scenario,
-              sample=entry["sample"],
-          )
-
-          sigma0 = entry["uncertainties"]["scatter_scale"]
-          colors = get_colors(result.n_bins)
-
-          keys = list(result.bins)
-
-          if result.n_bins > 50:
-              keys = [
-                  i for i in keys
-                  if 0.8 <= result.z[np.argmax(result.bins[i])] <= 1.2
-              ]
-
-          for i in keys:
-              curve = result.bins[i]
-
-              ax.fill_between(
-                  result.z, 0.0, curve,
-                  color=colors[i],
-                  alpha=0.65,
-                  linewidth=0.0,
-              )
-
-              ax.plot(
-                  result.z, curve,
-                  color="k",
-                  linewidth=0.8 if len(keys) > 30 else 1.8,
-              )
-
-          ax.axhline(0.0, color="k", linewidth=2.0)
-
-          if result.n_bins > 50:
-              ax.set_xlim(0.75, 1.25)
-              suffix = " (zoom)"
-          else:
-              ax.set_xlim(0.0, 4.6)
-              suffix = ""
-
-          ax.set_ylim(bottom=0.0)
-          ax.set_xlabel(r"$z$")
-          ax.set_ylabel(r"Normalized $n_i(z)$")
-
-          ax.set_title(
-              rf"$\sigma_0={sigma0:g}$: "
-              f"{result.n_bins} bins{suffix}"
-          )
-
-      for ax in list(axes.flat)[len(entries):]:
-          ax.set_visible(False)
-
-      fig.suptitle(f"SPHEREx {scenario} tomography", fontsize=16)
-      fig.tight_layout()
-      plt.show()
 
 PowerFull tomography
 ~~~~~~~~~~~~~~~~~~~~
@@ -741,517 +230,61 @@ For readability, the two configurations with more than 50
 bins are shown over a restricted redshift interval.
 All bins remain available through the public API.
 
-.. plot::
+.. plot:: scripts/survey_examples/spherex/powerfull_tomography.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-
-   from binny.style import get_colors
-   from binny.surveys import (
-       build_survey_tomography,
-       load_survey_config,
-   )
-
-   scenario = "powerfull26"
-
-   entries = [
-       entry
-       for entry in load_survey_config("spherex")["tomography"]
-       if entry["scenario"] == scenario
-   ]
-
-   fig, axes = plt.subplots(
-       int(np.ceil(len(entries) / 2)),
-       2,
-       figsize=(12, 10),
-       squeeze=False,
-   )
-
-   for ax, entry in zip(axes.flat, entries):
-       result = build_survey_tomography(
-           "spherex",
-           role="lens",
-           scenario=scenario,
-           sample=entry["sample"],
-       )
-
-       sigma0 = entry["uncertainties"]["scatter_scale"]
-       colors = get_colors(result.n_bins)
-
-       keys = list(result.bins)
-
-       if result.n_bins > 50:
-           keys = [
-               i for i in keys
-               if 0.8 <= result.z[np.argmax(result.bins[i])] <= 1.2
-           ]
-
-       for i in keys:
-           curve = result.bins[i]
-
-           ax.fill_between(
-               result.z, 0.0, curve,
-               color=colors[i],
-               alpha=0.65,
-               linewidth=0.0,
-           )
-
-           ax.plot(
-               result.z, curve,
-               color="k",
-               linewidth=0.8 if len(keys) > 30 else 1.8,
-           )
-
-       ax.axhline(0.0, color="k", linewidth=2.0)
-
-       if result.n_bins > 50:
-           ax.set_xlim(0.75, 1.25)
-           suffix = " (zoom)"
-       else:
-           ax.set_xlim(0.0, 4.6)
-           suffix = ""
-
-       ax.set_ylim(bottom=0.0)
-       ax.set_xlabel(r"$z$")
-       ax.set_ylabel(r"Normalized $n_i(z)$")
-
-       ax.set_title(
-           rf"$\sigma_0={sigma0:g}$: "
-           f"{result.n_bins} bins{suffix}"
-       )
-
-   for ax in list(axes.flat)[len(entries):]:
-       ax.set_visible(False)
-
-   fig.suptitle(f"SPHEREx {scenario} tomography", fontsize=16)
-   fig.tight_layout()
-   plt.show()
 
 .. dropdown:: Show PowerFull tomography plotting code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/spherex/powerfull_tomography.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-
-      from binny.style import get_colors
-      from binny.surveys import (
-          build_survey_tomography,
-          load_survey_config,
-      )
-
-      scenario = "powerfull26"
-
-      entries = [
-          entry
-          for entry in load_survey_config("spherex")["tomography"]
-          if entry["scenario"] == scenario
-      ]
-
-      fig, axes = plt.subplots(
-          int(np.ceil(len(entries) / 2)),
-          2,
-          figsize=(12, 10),
-          squeeze=False,
-      )
-
-      for ax, entry in zip(axes.flat, entries):
-          result = build_survey_tomography(
-              "spherex",
-              role="lens",
-              scenario=scenario,
-              sample=entry["sample"],
-          )
-
-          sigma0 = entry["uncertainties"]["scatter_scale"]
-          colors = get_colors(result.n_bins)
-
-          keys = list(result.bins)
-
-          if result.n_bins > 50:
-              keys = [
-                  i for i in keys
-                  if 0.8 <= result.z[np.argmax(result.bins[i])] <= 1.2
-              ]
-
-          for i in keys:
-              curve = result.bins[i]
-
-              ax.fill_between(
-                  result.z, 0.0, curve,
-                  color=colors[i],
-                  alpha=0.65,
-                  linewidth=0.0,
-              )
-
-              ax.plot(
-                  result.z, curve,
-                  color="k",
-                  linewidth=0.8 if len(keys) > 30 else 1.8,
-              )
-
-          ax.axhline(0.0, color="k", linewidth=2.0)
-
-          if result.n_bins > 50:
-              ax.set_xlim(0.75, 1.25)
-              suffix = " (zoom)"
-          else:
-              ax.set_xlim(0.0, 4.6)
-              suffix = ""
-
-          ax.set_ylim(bottom=0.0)
-          ax.set_xlabel(r"$z$")
-          ax.set_ylabel(r"Normalized $n_i(z)$")
-
-          ax.set_title(
-              rf"$\sigma_0={sigma0:g}$: "
-              f"{result.n_bins} bins{suffix}"
-          )
-
-      for ax in list(axes.flat)[len(entries):]:
-          ax.set_visible(False)
-
-      fig.suptitle(f"SPHEREx {scenario} tomography", fontsize=16)
-      fig.tight_layout()
-      plt.show()
 
 Custom tomographic binning
 --------------------------
 
-The reconstructed parent populations can be divided into
-alternative tomographic configurations.
+Use ``overrides`` to construct alternative tomographic bins:
 
-The following examples compare equidistant and equipopulated
-true-redshift selections with five bins.
+.. code-block:: python
 
-These deterministic examples deliberately disable redshift
-measurement uncertainties. They illustrate the underlying
-binning schemes rather than official SPHEREx tomography.
-
-Binning in redshift and comoving distance
------------------------------------------
-
-Tomographic boundaries can also be defined in comoving radial
-distance :math:`\chi`.
-
-The transformation preserves population fractions:
-
-.. math::
-
-   n_\chi(\chi)\,\mathrm{d}\chi=n_z(z)\,\mathrm{d}z.
-
-Equidistant binning depends on the coordinate, whereas
-equipopulated binning is invariant under a monotonic coordinate
-transformation up to numerical accuracy.
-
-The individual bins are not independently normalized in this
-example, preserving their relative population contributions.
-
-.. plot::
-   :include-source: False
-   :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-   import pyccl as ccl
-
-   from binny.axes import (
-       equidistant_chi_edges,
-       equal_number_edges,
-   )
-   from binny.style import get_colors
-   from binny.surveys import (
-       build_survey_tomography,
-       load_survey_config,
-   )
-
-   cfg = load_survey_config("spherex")
-
-   cosmo = ccl.Cosmology(
-       **cfg["survey_meta"]["analysis"]["powerfull26"]["cosmology"]
-   )
-
-   sample = "sample_3"
-   scenario = "powerfull26"
-   n_bins = 5
-   limits = (0.05, 4.6)
-
-   parent = build_survey_tomography(
+   custom = build_survey_tomography(
        "spherex",
        role="lens",
-       scenario=scenario,
-       sample=sample,
-   )
-
-   z = np.linspace(*limits, 10000)
-   nz = np.interp(z, parent.z, parent.nz)
-
-   chi = ccl.comoving_radial_distance(
-       cosmo, 1.0 / (1.0 + z)
-   )
-
-   nz_chi = nz * np.gradient(z, chi)
-
-   distance_edges = equidistant_chi_edges(
-       z, chi, n_bins=n_bins
-   )
-
-   population_edges = equal_number_edges(
-       chi, nz_chi, n_bins=n_bins
-   )
-
-   examples = [
-       (
-           r"Equidistant in $z$",
-           {
-               "scheme": "equidistant",
-               "range": list(limits),
-               "n_bins": n_bins,
-           },
-       ),
-       (
-           r"Equipopulated in $z$",
-           {
+       scenario="powerfull26",
+       sample="sample_3",
+       overrides={
+           "kind": "deterministic",
+           "uncertainties": None,
+           "bins": {
                "scheme": "equal_number",
-               "range": list(limits),
-               "n_bins": n_bins,
+               "range": [0.05, 4.6],
+               "n_bins": 5,
            },
-       ),
-       (
-           r"Equidistant in $\chi$",
-           {"edges": distance_edges.tolist()},
-       ),
-       (
-           r"Equipopulated in $\chi$",
-           {"edges": np.interp(population_edges, chi, z).tolist()},
-       ),
-   ]
-
-   fig, axes = plt.subplots(
-       2, 2, figsize=(11.5, 8.5),
-       sharex=True, sharey=True,
+           "normalize_bins": False,
+       },
    )
 
-   for ax, (title, bins) in zip(
-       axes.flat, examples, strict=True
-   ):
-       result = build_survey_tomography(
-           "spherex",
-           role="lens",
-           scenario=scenario,
-           sample=sample,
-           overrides={
-               "kind": "deterministic",
-               "uncertainties": None,
-               "bins": bins,
-               "normalize_bins": False,
-           },
-       )
+These deterministic selections operate in true redshift,
+without redshift measurement uncertainties.
 
-       colors = get_colors(result.n_bins)
+The figure compares equidistant and equipopulated binning in
+redshift and comoving distance using the reference cosmology.
 
-       for (i, curve), color in zip(
-           result.bins.items(), colors, strict=True
-       ):
-           ax.fill_between(
-               result.z, 0.0, curve,
-               color=color,
-               alpha=0.65,
-               linewidth=0.0,
-               label=f"Bin {i + 1}",
-           )
+See :doc:`/theory/binning/binning_schemes` for available methods.
 
-           ax.plot(
-               result.z, curve,
-               color="k",
-               linewidth=1.8,
-           )
-
-       ax.plot(
-           result.z, result.nz,
-           color="k",
-           linestyle="--",
-           linewidth=1.5,
-           label=r"$n(z)$",
-       )
-
-       ax.axhline(0.0, color="k", linewidth=2.0)
-       ax.set_xlim(0.0, 4.6)
-       ax.set_ylim(bottom=0.0)
-       ax.set_title(title)
-
-       ax.legend(
-           frameon=True,
-           framealpha=1.0,
-           facecolor="white",
-           fontsize=9,
-       )
-
-   for ax in axes[-1]:
-       ax.set_xlabel(r"$z$")
-
-   for ax in axes[:, 0]:
-       ax.set_ylabel(r"$n_i(z)$")
-
-   fig.suptitle("SPHEREx custom tomography", fontsize=16)
-   fig.tight_layout()
-   plt.show()
+.. plot:: scripts/survey_examples/spherex/custom_tomography.py
+   :include-source: False
+   :width: 900
 
 .. dropdown:: Show custom redshift and distance binning code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/spherex/custom_tomography.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-      import pyccl as ccl
-
-      from binny.axes import (
-          equidistant_chi_edges,
-          equal_number_edges,
-      )
-      from binny.style import get_colors
-      from binny.surveys import (
-          build_survey_tomography,
-          load_survey_config,
-      )
-
-      cfg = load_survey_config("spherex")
-
-      cosmo = ccl.Cosmology(
-          **cfg["survey_meta"]["analysis"]["powerfull26"]["cosmology"]
-      )
-
-      sample = "sample_3"
-      scenario = "powerfull26"
-      n_bins = 5
-      limits = (0.05, 4.6)
-
-      parent = build_survey_tomography(
-          "spherex",
-          role="lens",
-          scenario=scenario,
-          sample=sample,
-      )
-
-      z = np.linspace(*limits, 10000)
-      nz = np.interp(z, parent.z, parent.nz)
-
-      chi = ccl.comoving_radial_distance(
-          cosmo, 1.0 / (1.0 + z)
-      )
-
-      nz_chi = nz * np.gradient(z, chi)
-
-      distance_edges = equidistant_chi_edges(
-          z, chi, n_bins=n_bins
-      )
-
-      population_edges = equal_number_edges(
-          chi, nz_chi, n_bins=n_bins
-      )
-
-      examples = [
-          (
-              r"Equidistant in $z$",
-              {
-                  "scheme": "equidistant",
-                  "range": list(limits),
-                  "n_bins": n_bins,
-              },
-          ),
-          (
-              r"Equipopulated in $z$",
-              {
-                  "scheme": "equal_number",
-                  "range": list(limits),
-                  "n_bins": n_bins,
-              },
-          ),
-          (
-              r"Equidistant in $\chi$",
-              {"edges": distance_edges.tolist()},
-          ),
-          (
-              r"Equipopulated in $\chi$",
-              {"edges": np.interp(population_edges, chi, z).tolist()},
-          ),
-      ]
-
-      fig, axes = plt.subplots(
-          2, 2, figsize=(11.5, 8.5),
-          sharex=True, sharey=True,
-      )
-
-      for ax, (title, bins) in zip(
-          axes.flat, examples, strict=True
-      ):
-          result = build_survey_tomography(
-              "spherex",
-              role="lens",
-              scenario=scenario,
-              sample=sample,
-              overrides={
-                  "kind": "deterministic",
-                  "uncertainties": None,
-                  "bins": bins,
-                  "normalize_bins": False,
-              },
-          )
-
-          colors = get_colors(result.n_bins)
-
-          for (i, curve), color in zip(
-              result.bins.items(), colors, strict=True
-          ):
-              ax.fill_between(
-                  result.z, 0.0, curve,
-                  color=color,
-                  alpha=0.65,
-                  linewidth=0.0,
-                  label=f"Bin {i + 1}",
-              )
-
-              ax.plot(
-                  result.z, curve,
-                  color="k",
-                  linewidth=1.8,
-              )
-
-          ax.plot(
-              result.z, result.nz,
-              color="k",
-              linestyle="--",
-              linewidth=1.5,
-              label=r"$n(z)$",
-          )
-
-          ax.axhline(0.0, color="k", linewidth=2.0)
-          ax.set_xlim(0.0, 4.6)
-          ax.set_ylim(bottom=0.0)
-          ax.set_title(title)
-
-          ax.legend(
-              frameon=True,
-              framealpha=1.0,
-              facecolor="white",
-              fontsize=9,
-          )
-
-      for ax in axes[-1]:
-          ax.set_xlabel(r"$z$")
-
-      for ax in axes[:, 0]:
-          ax.set_ylabel(r"$n_i(z)$")
-
-      fig.suptitle("SPHEREx custom tomography", fontsize=16)
-      fig.tight_layout()
-      plt.show()
 
 Survey properties
 -----------------
@@ -1320,8 +353,6 @@ reference cosmology. If the cosmology or parent density model
 is changed, these angular density normalizations must be
 recomputed consistently.
 
-Analysis metadata is retained for downstream applications.
-
 Additional resources
 --------------------
 
@@ -1342,7 +373,3 @@ data.
 
 Redistribution permission for the numerical specifications
 embedded in the survey configuration remains under review.
-
-The original PowerFull parent-distribution calibration was
-unavailable. The smooth distributions should therefore be
-interpreted as documented forecast reconstructions.

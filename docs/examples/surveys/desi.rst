@@ -140,507 +140,54 @@ The following figure shows the interpolated, normalized redshift
 distributions for all twelve DESI DR1 samples using the Binny
 survey presets.
 
-.. plot::
+.. plot:: scripts/survey_examples/desi/parent_distributions.py
    :include-source: False
    :width: 900
-
-   """Visualize the official DESI DR1 redshift distributions."""
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-
-   from binny.style import get_colors
-   from binny.surveys import build_survey_tomography, load_survey_config
-
-   entries = load_survey_config("desi")["tomography"]
-
-   tracers = list(dict.fromkeys(entry["sample_properties"]["tracer"] for entry in entries))
-
-   regions = ("NGC", "SGC")
-   colors = get_colors(len(tracers))
-
-   fig, axes = plt.subplots(
-       len(tracers),
-       len(regions),
-       figsize=(11.5, 3.0 * len(tracers)),
-       squeeze=False,
-   )
-
-   for i, (tracer, color) in enumerate(zip(tracers, colors, strict=True)):
-       for j, region in enumerate(regions):
-           ax = axes[i, j]
-
-           entry = next(
-               entry
-               for entry in entries
-               if entry["sample_properties"]["tracer"] == tracer
-               and entry["sample_properties"]["region"] == region
-           )
-
-           result = build_survey_tomography(
-               "desi",
-               sample=entry["sample"],
-           )
-
-           z = result.z
-           curve = np.asarray(result.nz, dtype=float)
-
-           ax.fill_between(
-               z,
-               0.0,
-               curve,
-               color=color,
-               alpha=0.65,
-               linewidth=0.0,
-               zorder=10,
-           )
-
-           ax.plot(
-               z,
-               curve,
-               color="k",
-               linewidth=1.8,
-               zorder=20,
-           )
-
-           ax.plot(
-               z,
-               np.zeros_like(z),
-               color="k",
-               linewidth=2.0,
-               zorder=1000,
-           )
-
-           z_min, z_max = entry["bins"]["edges"]
-           padding = 0.05 * (z_max - z_min)
-
-           ax.set_xlim(z_min - padding, z_max + padding)
-           ax.set_ylim(bottom=0.0)
-           ax.set_title(f"{tracer} — {region}")
-           ax.set_xlabel("Redshift $z$")
-
-           if j == 0:
-               ax.set_ylabel(r"Normalized $n(z)$")
-
-   plt.suptitle("DESI DR1 redshift distributions", fontsize=16)
-   plt.tight_layout(rect=(0, 0, 1, 0.97))
 
 .. dropdown:: Show DESI plotting code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/desi/parent_distributions.py
+      :language: python
 
-      """Visualize the official DESI DR1 redshift distributions."""
-
-      import matplotlib.pyplot as plt
-      import numpy as np
-
-      from binny.style import get_colors
-      from binny.surveys import build_survey_tomography, load_survey_config
-
-      entries = load_survey_config("desi")["tomography"]
-
-      tracers = list(dict.fromkeys(entry["sample_properties"]["tracer"] for entry in entries))
-
-      regions = ("NGC", "SGC")
-      colors = get_colors(len(tracers))
-
-      fig, axes = plt.subplots(
-          len(tracers),
-          len(regions),
-          figsize=(11.5, 3.0 * len(tracers)),
-          squeeze=False,
-      )
-
-      for i, (tracer, color) in enumerate(zip(tracers, colors, strict=True)):
-          for j, region in enumerate(regions):
-              ax = axes[i, j]
-
-              entry = next(
-                  entry
-                  for entry in entries
-                  if entry["sample_properties"]["tracer"] == tracer
-                  and entry["sample_properties"]["region"] == region
-              )
-
-              result = build_survey_tomography(
-                  "desi",
-                  sample=entry["sample"],
-              )
-
-              z = result.z
-              curve = np.asarray(result.nz, dtype=float)
-
-              ax.fill_between(
-                  z,
-                  0.0,
-                  curve,
-                  color=color,
-                  alpha=0.65,
-                  linewidth=0.0,
-                  zorder=10,
-              )
-
-              ax.plot(
-                  z,
-                  curve,
-                  color="k",
-                  linewidth=1.8,
-                  zorder=20,
-              )
-
-              ax.plot(
-                  z,
-                  np.zeros_like(z),
-                  color="k",
-                  linewidth=2.0,
-                  zorder=1000,
-              )
-
-              z_min, z_max = entry["bins"]["edges"]
-              padding = 0.05 * (z_max - z_min)
-
-              ax.set_xlim(z_min - padding, z_max + padding)
-              ax.set_ylim(bottom=0.0)
-              ax.set_title(f"{tracer} — {region}")
-              ax.set_xlabel("Redshift $z$")
-
-              if j == 0:
-                  ax.set_ylabel(r"Normalized $n(z)$")
-
-      plt.suptitle("DESI DR1 redshift distributions", fontsize=16)
-      plt.tight_layout(rect=(0, 0, 1, 0.97))
 
 Custom tomographic binning
 --------------------------
 
-The DESI spectroscopic redshift distributions can be divided into
-tomographic bins defined in redshift :math:`z` or comoving radial
-distance :math:`\chi`.
-Here we use the DESI DR1 LRG sample in the SGC.
+Use ``overrides`` to change the default spectroscopic binning:
 
-Comoving distances are calculated using the fiducial flat
-:math:`\Lambda\mathrm{CDM}` cosmology provided by the Python
-Core Cosmology Library (PyCCL) :cite:p:`chisari2019`.
+.. code-block:: python
 
-Equal-width binning depends on the chosen coordinate.
-Equipopulated binning preserves galaxy population fractions
-under a monotonic coordinate transformation, provided that
+   custom = build_survey_tomography(
+       "desi",
+       sample="lrg_sgc",
+       overrides={
+           "bins": {
+               "scheme": "equipopulated",
+               "n_bins": 4,
+               "range": [0.4, 1.1],
+           },
+           "normalize_bins": False,
+       },
+   )
 
-.. math::
+The figure compares redshift and comoving-distance binning using
+the fiducial PyCCL cosmology (:cite:p:`chisari2019`).
 
-   n_\chi(\chi)\,\mathrm{d}\chi = n_z(z)\,\mathrm{d}z.
+See :doc:`/theory/binning/binning_schemes` for the underlying methods.
 
-Consequently, equipopulated binning in :math:`z` and
-:math:`\chi` yields equivalent galaxy selections up to numerical
-integration and interpolation accuracy.
-
-All panels display the resulting distributions as functions of
-redshift. Individual bins are not independently normalized,
-preserving their relative population fractions.
-
-.. plot::
+.. plot:: scripts/survey_examples/desi/custom_tomography.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-   import pyccl as ccl
-
-   from binny.axes import (
-       equidistant_chi_edges,
-       equal_number_edges,
-   )
-
-   from binny.style import get_colors
-   from binny.surveys import build_survey_tomography
-
-   sample = "lrg_sgc"
-
-   parent = build_survey_tomography(
-       "desi",
-       sample=sample,
-   )
-
-   z_min, z_max = parent.spec["bins"]["edges"]
-
-   cosmo = ccl.CosmologyVanillaLCDM()
-
-   z_fine = np.linspace(z_min, z_max, 10000)
-   nz_fine = np.interp(z_fine, parent.z, parent.nz)
-
-   a = 1.0 / (1.0 + z_fine)
-   chi = ccl.comoving_radial_distance(cosmo, a)
-
-   dz_dchi = np.gradient(z_fine, chi)
-   nz_chi = nz_fine * dz_dchi
-
-   equal_chi_edges = equidistant_chi_edges(
-       z_fine,
-       chi,
-       n_bins=3,
-   )
-
-   population_chi_edges = equal_number_edges(
-       chi,
-       nz_chi,
-       n_bins=3,
-   )
-
-   population_z_edges = np.interp(
-       population_chi_edges,
-       chi,
-       z_fine,
-   )
-
-   examples = [
-       (r"Equidistant in $z$", {"scheme": "equidistant", "n_bins": 3}),
-       (r"Equipopulated in $z$", {"scheme": "equipopulated", "n_bins": 3}),
-       (r"Equidistant in $z$", {"scheme": "equidistant", "n_bins": 4}),
-       (r"Equipopulated in $z$", {"scheme": "equipopulated", "n_bins": 6}),
-       (r"Equidistant in $\chi$", {"edges": equal_chi_edges.tolist()}),
-       (r"Equipopulated in $\chi$", {"edges": population_z_edges.tolist()}),
-   ]
-
-   fig, axes = plt.subplots(
-       3, 2,
-       figsize=(11.5, 12.0),
-       sharex=True,
-       sharey=True,
-   )
-
-   for ax, (title, bins) in zip(
-       axes.flat, examples, strict=True
-   ):
-       if "scheme" in bins:
-           bins = {**bins, "range": [z_min, z_max]}
-
-       result = build_survey_tomography(
-           "desi",
-           sample=sample,
-           overrides={
-               "bins": bins,
-               "normalize_bins": False,
-           },
-       )
-
-       n_bins = result.n_bins
-
-       colors = get_colors(result.n_bins)
-
-       for (i, curve), color in zip(
-           result.bins.items(), colors, strict=True
-       ):
-           ax.fill_between(
-               result.z,
-               0.0,
-               curve,
-               color=color,
-               alpha=0.65,
-               linewidth=0.0,
-               label=f"Bin {i + 1}",
-               zorder=10,
-           )
-
-           ax.plot(
-               result.z,
-               curve,
-               color="k",
-               linewidth=1.8,
-               zorder=20,
-           )
-
-       ax.plot(
-           parent.z,
-           parent.nz,
-           color="k",
-           linestyle="--",
-           linewidth=1.5,
-           label="Parent distribution",
-           zorder=30,
-       )
-
-       ax.plot(
-           parent.z,
-           np.zeros_like(parent.z),
-           color="k",
-           linewidth=2.0,
-           zorder=1000,
-       )
-
-       padding = 0.05 * (z_max - z_min)
-
-       ax.set_xlim(z_min - padding, z_max + padding)
-       ax.set_ylim(bottom=0.0)
-       ax.set_title(f"{title}: {n_bins} bins")
-       legend = ax.legend(frameon=True, fontsize=9, loc="upper left", framealpha=1.0, facecolor="white")
-       legend.set_zorder(10000)
-
-   for ax in axes[-1]:
-       ax.set_xlabel("Redshift $z$")
-
-   for ax in axes[:, 0]:
-       ax.set_ylabel(r"$n_i(z)$")
-
-   fig.suptitle(
-       "DESI DR1 LRG SGC: spectroscopic tomography",
-       fontsize=16,
-   )
-
-   plt.tight_layout()
 
 .. dropdown:: Show binning comparison code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/desi/custom_tomography.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-      import pyccl as ccl
-
-      from binny.axes import (
-          equidistant_chi_edges,
-          equal_number_edges,
-      )
-
-      from binny.style import get_colors
-      from binny.surveys import build_survey_tomography
-
-      sample = "lrg_sgc"
-
-      parent = build_survey_tomography(
-          "desi",
-          sample=sample,
-      )
-
-      z_min, z_max = parent.spec["bins"]["edges"]
-
-      cosmo = ccl.CosmologyVanillaLCDM()
-
-      z_fine = np.linspace(z_min, z_max, 10000)
-      nz_fine = np.interp(z_fine, parent.z, parent.nz)
-
-      a = 1.0 / (1.0 + z_fine)
-      chi = ccl.comoving_radial_distance(cosmo, a)
-
-      dz_dchi = np.gradient(z_fine, chi)
-      nz_chi = nz_fine * dz_dchi
-
-      equal_chi_edges = equidistant_chi_edges(
-          z_fine,
-          chi,
-          n_bins=3,
-      )
-
-      population_chi_edges = equal_number_edges(
-          chi,
-          nz_chi,
-          n_bins=3,
-      )
-
-      population_z_edges = np.interp(
-          population_chi_edges,
-          chi,
-          z_fine,
-      )
-
-      examples = [
-          (r"Equidistant in $z$", {"scheme": "equidistant", "n_bins": 3}),
-          (r"Equipopulated in $z$", {"scheme": "equipopulated", "n_bins": 3}),
-          (r"Equidistant in $z$", {"scheme": "equidistant", "n_bins": 4}),
-          (r"Equipopulated in $z$", {"scheme": "equipopulated", "n_bins": 6}),
-          (r"Equidistant in $\chi$", {"edges": equal_chi_edges.tolist()}),
-          (r"Equipopulated in $\chi$", {"edges": population_z_edges.tolist()}),
-      ]
-
-      fig, axes = plt.subplots(
-          3, 2,
-          figsize=(11.5, 12.0),
-          sharex=True,
-          sharey=True,
-      )
-
-      for ax, (title, bins) in zip(
-          axes.flat, examples, strict=True
-      ):
-          if "scheme" in bins:
-              bins = {**bins, "range": [z_min, z_max]}
-
-          result = build_survey_tomography(
-              "desi",
-              sample=sample,
-              overrides={
-                  "bins": bins,
-                  "normalize_bins": False,
-              },
-          )
-
-          n_bins = result.n_bins
-
-          colors = get_colors(result.n_bins)
-
-          for (i, curve), color in zip(
-              result.bins.items(), colors, strict=True
-          ):
-              ax.fill_between(
-                  result.z,
-                  0.0,
-                  curve,
-                  color=color,
-                  alpha=0.65,
-                  linewidth=0.0,
-                  label=f"Bin {i + 1}",
-                  zorder=10,
-              )
-
-              ax.plot(
-                  result.z,
-                  curve,
-                  color="k",
-                  linewidth=1.8,
-                  zorder=20,
-              )
-
-          ax.plot(
-              parent.z,
-              parent.nz,
-              color="k",
-              linestyle="--",
-              linewidth=1.5,
-              label="Parent distribution",
-              zorder=30,
-          )
-
-          ax.plot(
-              parent.z,
-              np.zeros_like(parent.z),
-              color="k",
-              linewidth=2.0,
-              zorder=1000,
-          )
-
-          padding = 0.05 * (z_max - z_min)
-
-          ax.set_xlim(z_min - padding, z_max + padding)
-          ax.set_ylim(bottom=0.0)
-          ax.set_title(f"{title}: {n_bins} bins")
-          legend = ax.legend(frameon=True, fontsize=9, loc="upper left", framealpha=1.0, facecolor="white")
-          legend.set_zorder(10000)
-
-      for ax in axes[-1]:
-          ax.set_xlabel("Redshift $z$")
-
-      for ax in axes[:, 0]:
-          ax.set_ylabel(r"$n_i(z)$")
-
-      fig.suptitle(
-          "DESI DR1 LRG SGC: spectroscopic tomography",
-          fontsize=16,
-      )
-
-      plt.tight_layout()
 
 The bin counts and reference cosmology are illustrative choices,
 rather than official DESI analysis configurations.
@@ -648,218 +195,20 @@ rather than official DESI analysis configurations.
 Equipopulated tomography across DESI tracers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The same binning machinery can be applied to any DESI tracer.
-Here we construct equipopulated tomographic bins in redshift
-:math:`z` for all six tracer selections, using the NGC distributions
-for illustration.
+The following example applies equipopulated binning to all six
+NGC tracer distributions.
 
-.. plot::
+.. plot:: scripts/survey_examples/desi/tracer_tomography.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-
-   from binny.style import get_colors
-   from binny.surveys import build_survey_tomography
-
-   samples = {
-       "bgs_any": 3,
-       "bgs_bright": 3,
-       "bgs_bright_21p5": 2,
-       "elg": 4,
-       "lrg": 4,
-       "qso": 4,
-   }
-
-   fig, axes = plt.subplots(
-       3, 2,
-       figsize=(11.5, 10.0),
-   )
-
-   for ax, (sample, n_bins) in zip(
-       axes.flat, samples.items(), strict=True
-   ):
-       parent = build_survey_tomography(
-           "desi",
-           sample=f"{sample}_ngc",
-       )
-
-       z_min, z_max = parent.spec["bins"]["edges"]
-
-       result = build_survey_tomography(
-           "desi",
-           sample=f"{sample}_ngc",
-           overrides={
-               "bins": {
-                   "scheme": "equipopulated",
-                   "n_bins": n_bins,
-                   "range": [z_min, z_max],
-               },
-               "normalize_bins": False,
-           },
-       )
-
-       colors = get_colors(result.n_bins)
-
-       for (i, curve), color in zip(
-           result.bins.items(), colors, strict=True
-       ):
-           ax.fill_between(
-               result.z,
-               0.0,
-               curve,
-               color=color,
-               alpha=0.65,
-               linewidth=0.0,
-               label=f"Bin {i + 1}",
-               zorder=10,
-           )
-
-           ax.plot(
-               result.z,
-               curve,
-               color="k",
-               linewidth=1.8,
-               zorder=20,
-           )
-
-       ax.plot(
-           parent.z,
-           parent.nz,
-           color="k",
-           linestyle="--",
-           linewidth=1.5,
-           zorder=30,
-       )
-
-       ax.plot(
-           parent.z,
-           np.zeros_like(parent.z),
-           color="k",
-           linewidth=2.0,
-           zorder=1000,
-       )
-
-       padding = 0.05 * (z_max - z_min)
-
-       tracer = parent.spec["sample_properties"]["tracer"]
-
-       ax.set_xlim(z_min - padding, z_max + padding)
-       ax.set_ylim(bottom=0.0)
-       ax.set_title(f"{tracer}: {n_bins} equipopulated bins")
-       ax.set_xlabel("Redshift $z$")
-       ax.set_ylabel(r"$n_i(z)$")
-       legend = ax.legend(frameon=True, fontsize=9, loc="upper left", framealpha=1.0, facecolor="white")
-       legend.set_zorder(10000)
-
-   fig.suptitle(r"DESI DR1: equipopulated binning in $z$", fontsize=16)
-   plt.tight_layout()
 
 .. dropdown:: Show DESI tracer tomography code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/desi/tracer_tomography.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-
-      from binny.style import get_colors
-      from binny.surveys import build_survey_tomography
-
-      samples = {
-          "bgs_any": 3,
-          "bgs_bright": 3,
-          "bgs_bright_21p5": 2,
-          "elg": 4,
-          "lrg": 4,
-          "qso": 4,
-      }
-
-      fig, axes = plt.subplots(
-          3, 2,
-          figsize=(11.5, 10.0),
-      )
-
-      for ax, (sample, n_bins) in zip(
-          axes.flat, samples.items(), strict=True
-      ):
-          parent = build_survey_tomography(
-              "desi",
-              sample=f"{sample}_ngc",
-          )
-
-          z_min, z_max = parent.spec["bins"]["edges"]
-
-          result = build_survey_tomography(
-              "desi",
-              sample=f"{sample}_ngc",
-              overrides={
-                  "bins": {
-                      "scheme": "equipopulated",
-                      "n_bins": n_bins,
-                      "range": [z_min, z_max],
-                  },
-                  "normalize_bins": False,
-              },
-          )
-
-          colors = get_colors(result.n_bins)
-
-          for (i, curve), color in zip(
-              result.bins.items(), colors, strict=True
-          ):
-              ax.fill_between(
-                  result.z,
-                  0.0,
-                  curve,
-                  color=color,
-                  alpha=0.65,
-                  linewidth=0.0,
-                  label=f"Bin {i + 1}",
-                  zorder=10,
-              )
-
-              ax.plot(
-                  result.z,
-                  curve,
-                  color="k",
-                  linewidth=1.8,
-                  zorder=20,
-              )
-
-          ax.plot(
-              parent.z,
-              parent.nz,
-              color="k",
-              linestyle="--",
-              linewidth=1.5,
-              zorder=30,
-          )
-
-          ax.plot(
-              parent.z,
-              np.zeros_like(parent.z),
-              color="k",
-              linewidth=2.0,
-              zorder=1000,
-          )
-
-          padding = 0.05 * (z_max - z_min)
-
-          tracer = parent.spec["sample_properties"]["tracer"]
-
-          ax.set_xlim(z_min - padding, z_max + padding)
-          ax.set_ylim(bottom=0.0)
-          ax.set_title(f"{tracer}: {n_bins} equipopulated bins")
-          ax.set_xlabel("Redshift $z$")
-          ax.set_ylabel(r"$n_i(z)$")
-          legend = ax.legend(frameon=True, fontsize=9, loc="upper left", framealpha=1.0, facecolor="white")
-          legend.set_zorder(10000)
-
-      fig.suptitle(r"DESI DR1: equipopulated binning in $z$", fontsize=16)
-      plt.tight_layout()
 
 The number of bins is chosen for illustration and does not represent
 an official DESI tomographic configuration. Equipopulated boundaries
@@ -886,10 +235,8 @@ boundaries.
        include_survey_metadata=True,
    )
 
-Arbitrary boundaries can be used to construct interpolated
-tomographic distributions. However, exact aggregation of the
-original weighted counts and comoving volumes requires
-native-aligned boundaries.
+Arbitrary boundaries remain supported for constructing
+tomographic redshift distributions.
 
 Survey properties
 -----------------
@@ -907,20 +254,9 @@ The sample properties are available directly from the tomography result.
    print(properties["total_weighted_count"])
    print(properties["mean_comoving_density_h3_mpc3"])
 
-The nominal and effective survey areas are taken directly from the
-original DESI table headers.
-
-The sky fractions are calculated from the corresponding areas.
-Total weighted counts and comoving volumes are obtained by summing
-the native table columns. The mean comoving number density is their
-ratio.
-
-The weighted angular densities are calculated using the nominal
-survey area. They should not be interpreted as independently
-measured effective shot-noise densities.
-
-Binny does not impose a galaxy bias, shot-noise prescription,
-multipole range or analysis-specific scale cuts on these presets.
+Nominal and effective areas are read from the original DESI
+table headers. Weighted angular densities use the nominal area
+and are not independently measured effective shot-noise densities.
 
 Population statistics
 ---------------------
@@ -938,15 +274,12 @@ and comoving number densities.
    print(population["volume_per_bin"])
    print(population["comoving_density_per_bin"])
 
-Counts and volumes are summed over the corresponding native intervals.
-Comoving densities are calculated from their ratio.
+Binny aggregates weighted counts and comoving volumes directly
+from the native tables and calculates densities from their ratio,
+rather than integrating the interpolated redshift distributions.
 
-This aggregation requires the requested redshift boundaries to align
-with the native table boundaries and assumes unmodified spectroscopic
-selection.
-
-Population statistics are obtained from the original tables rather
-than from numerical integration of the interpolated redshift curves.
+Exact aggregation requires native-aligned bin boundaries and
+unmodified spectroscopic selection.
 
 Data provenance and licensing
 -----------------------------

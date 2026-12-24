@@ -73,15 +73,8 @@ redshift grid of each released sample.
 The same interface supports ``year="y1"``, ``year="y3"`` and
 ``year="y6"``, with either ``role="lens"`` or ``role="source"``.
 
-Each individual distribution is normalized numerically:
-
-.. math::
-
-   \int n_i(z)\,\mathrm{d}z = 1.
-
-The distributions describe calibrated true redshifts for galaxies
-assigned to the corresponding tomographic selections.
-No additional photometric redshift convolution is applied.
+The released distributions are individually normalized without
+additional photometric redshift convolution.
 
 Data access and reproducibility
 -------------------------------
@@ -124,412 +117,62 @@ Tomographic redshift distributions
 The following figure shows all 29 released DES tomographic
 distributions across the three releases.
 
-.. plot::
+.. plot:: scripts/survey_examples/des/tomographic_distributions.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-
-   from binny.style import get_colors
-   from binny.surveys import build_survey_tomography
-
-   years = ("y1", "y3", "y6")
-   roles = ("lens", "source")
-
-   fig, axes = plt.subplots(
-       len(years),
-       len(roles),
-       figsize=(11.5, 10.5),
-       squeeze=False,
-   )
-
-   for i, year in enumerate(years):
-       for j, role in enumerate(roles):
-           ax = axes[i, j]
-
-           result = build_survey_tomography(
-               "des",
-               year=year,
-               role=role,
-           )
-
-           colors = get_colors(result.n_bins)
-
-           for (index, curve), color in zip(
-               result.bins.items(), colors, strict=True
-           ):
-               ax.fill_between(
-                   result.z,
-                   0.0,
-                   curve,
-                   color=color,
-                   alpha=0.65,
-                   linewidth=0.0,
-                   label=f"Bin {index + 1}",
-                   zorder=10,
-               )
-
-               ax.plot(
-                   result.z,
-                   curve,
-                   color="k",
-                   linewidth=1.8,
-                   zorder=20,
-               )
-
-           ax.plot(
-               result.z,
-               np.zeros_like(result.z),
-               color="k",
-               linewidth=2.0,
-               zorder=1000,
-           )
-
-           sample = result.spec["sample_properties"]["sample"]
-
-           ax.set_title(f"DES {year.upper()} {sample}")
-           ax.set_xlabel("Redshift $z$")
-           z_min, z_max = result.z[0], result.z[-1]
-           padding = 0.05 * (z_max - z_min)
-           ax.set_xlim(z_min - padding, z_max + padding)
-
-           if j == 0:
-               ax.set_ylabel(r"Normalized $n_i(z)$")
-
-           legend = ax.legend(
-               frameon=True,
-               fontsize=9,
-               loc="upper right",
-               framealpha=1.0,
-               facecolor="white",
-           )
-           legend.set_zorder(10000)
-
-   fig.suptitle(
-       "DES released tomographic redshift distributions",
-       fontsize=16,
-   )
-
-   plt.tight_layout()
 
 .. dropdown:: Show DES plotting code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/des/tomographic_distributions.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-
-      from binny.style import get_colors
-      from binny.surveys import build_survey_tomography
-
-      years = ("y1", "y3", "y6")
-      roles = ("lens", "source")
-
-      fig, axes = plt.subplots(
-          len(years),
-          len(roles),
-          figsize=(11.5, 10.5),
-          squeeze=False,
-      )
-
-      for i, year in enumerate(years):
-          for j, role in enumerate(roles):
-              ax = axes[i, j]
-
-              result = build_survey_tomography(
-                  "des",
-                  year=year,
-                  role=role,
-              )
-
-              colors = get_colors(result.n_bins)
-
-              for (index, curve), color in zip(
-                  result.bins.items(), colors, strict=True
-              ):
-                  ax.fill_between(
-                      result.z,
-                      0.0,
-                      curve,
-                      color=color,
-                      alpha=0.65,
-                      linewidth=0.0,
-                      label=f"Bin {index + 1}",
-                      zorder=10,
-                  )
-
-                  ax.plot(
-                      result.z,
-                      curve,
-                      color="k",
-                      linewidth=1.8,
-                      zorder=20,
-                  )
-
-              ax.plot(
-                  result.z,
-                  np.zeros_like(result.z),
-                  color="k",
-                  linewidth=2.0,
-                  zorder=1000,
-              )
-
-              sample = result.spec["sample_properties"]["sample"]
-
-              ax.set_title(f"DES {year.upper()} {sample}")
-              ax.set_xlabel("Redshift $z$")
-              z_min, z_max = result.z[0], result.z[-1]
-              padding = 0.05 * (z_max - z_min)
-              ax.set_xlim(z_min - padding, z_max + padding)
-
-              if j == 0:
-                  ax.set_ylabel(r"Normalized $n_i(z)$")
-
-              legend = ax.legend(
-                  frameon=True,
-                  fontsize=9,
-                  loc="upper right",
-                  framealpha=1.0,
-                  facecolor="white",
-              )
-              legend.set_zorder(10000)
-
-      fig.suptitle(
-          "DES released tomographic redshift distributions",
-          fontsize=16,
-      )
-
-      plt.tight_layout()
 
 Parent redshift distributions
 -----------------------------
 
-The Y1 and Y3 FITS products provide per-bin ``NGAL`` values.
-Binny uses these as relative weights when constructing the
-parent redshift distribution:
+Access the reconstructed parent through ``source.nz``.
 
-.. math::
+The reconstruction depends on the available population weights:
 
-   n(z) =
-   \frac{\sum_i w_i n_i(z)}{\sum_i w_i},
+* Y1 and Y3: relative FITS ``NGAL`` weights, whose precise density
+  conventions remain unverified.
+* Y6 lenses: published galaxy counts rather than systematic-weight sums.
+* Y6 sources: sum of the released curves, not a calibrated
+  population-weighted parent.
 
-where each :math:`n_i(z)` has unit integral and :math:`w_i`
-is the corresponding released ``NGAL`` value.
+The Y6 source shear-response-weighted populations are unavailable.
+Moreover, bin-dependent SOMPZ calibration means that combining
+tomographic distributions need not reproduce a directly calibrated
+parent distribution (:cite:t:`yin2026`).
 
-The precise density conventions associated with these FITS
-headers have not yet been independently verified.
-The weights should not be interpreted as actual galaxy counts.
+The Y3 source distributions retain negative samples in the first bin
+as released. Signed curves cannot directly serve as sampling PDFs.
 
-The Y6 FITS product does not provide per-bin ``NGAL`` values.
-For the Y6 lens sample, Binny instead uses the published galaxy
-counts to construct a count-weighted parent distribution.
-This reconstruction does not account for differences between raw
-galaxy counts and sums of systematic weights.
+The figure compares unit-normalized parent distributions.
+The dashed Y6 source curve represents the sum proxy.
 
-For the Y6 source sample, the relative shear-response-weighted
-population weights are not available. The default parent returned
-by predefined tomography is therefore the sum of the original
-released curves.
-
-The Y3 source distributions contain a small number of negative
-samples in the first tomographic bin. These are retained as
-released, rather than silently clipped. Such signed curves
-cannot directly be used as probability densities for sampling.
-
-Source population weights and calibration
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-For the Y6 source sample, the appropriate relative population
-weight of tomographic bin :math:`i` is
-
-.. math::
-
-   W_i = \sum_{g \in i} w_g^{\mathrm{stat}} R_g,
-
-where :math:`w_g^{\mathrm{stat}}` is the statistical shear
-weight and :math:`R_g` is the shear response of galaxy :math:`g`.
-
-These weights are not generally equivalent to raw galaxy counts
-or effective number densities.
-
-The Y3 and Y6 source redshift calibrations use bin
-conditionalization in self-organizing map photometric redshift
-calibration (SOMPZ). Calibration galaxies receive
-tomographic-bin-dependent weights based on their recovery
-through Balrog image injections.
-
-Consequently, a population-weighted mixture of individually
-calibrated tomographic distributions need not reproduce the
-distribution obtained by directly calibrating the entire
-non-tomographic sample.
-
-See :cite:t:`yin2026`
-for the Y6 source redshift calibration.
-
-Neither the directly calibrated Y6 source parent distribution
-nor the corresponding relative population weights are currently
-included in Binny.
-
-The exact systematic-weight sums for the Y6 lens bins remain unavailable.
-
-Comparing parent distributions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The following figure compares the reconstructed parent
-distributions across the three DES releases.
-
-All curves are normalized to unit integral for comparison.
-The Y6 lens curve uses the published galaxy counts.
-The Y6 source curve is shown as a dashed line and represents
-a normalized sum of the released distributions rather than a
-calibrated population-weighted parent distribution.
-
-.. plot::
+.. plot:: scripts/survey_examples/des/parent_distributions.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-
-   from binny.style import get_colors
-   from binny.surveys import build_survey_tomography
-   from binny.utils.normalization import normalize_1d
-
-   years = ("y1", "y3", "y6")
-   roles = ("lens", "source")
-   colors = get_colors(len(years))
-
-   fig, axes = plt.subplots(
-       1, len(roles),
-       figsize=(11.5, 4.5),
-   )
-
-   for ax, role in zip(axes, roles, strict=True):
-       for year, color in zip(years, colors, strict=True):
-           result = build_survey_tomography(
-               "des",
-               year=year,
-               role=role,
-           )
-
-           nz = normalize_1d(result.z, result.nz)
-           sample = result.spec["sample_properties"]["sample"]
-
-           label = f"{year.upper()} {sample}"
-
-           if year == "y6" and role == "source":
-               label += " (sum proxy)"
-
-           ax.plot(
-               result.z,
-               nz,
-               color=color,
-               linewidth=2.0,
-               linestyle="--" if year == "y6" and role == "source" else "-",
-               label=label,
-               zorder=20,
-           )
-
-       ax.axhline(0.0, color="k", linewidth=2.0, zorder=1000)
-       ax.set_title(f"{role.capitalize()} populations")
-       ax.set_xlabel("Redshift $z$")
-       ax.set_ylabel(r"Normalized $n(z)$")
-       ax.set_xlim(left=0.0)
-
-       legend = ax.legend(
-           loc="upper right",
-           frameon=True,
-           framealpha=1.0,
-           facecolor="white",
-           fontsize=9,
-       )
-       legend.set_zorder(10000)
-
-   plt.tight_layout()
 
 .. dropdown:: Show parent distribution plotting code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
-
-      import matplotlib.pyplot as plt
-
-      from binny.style import get_colors
-      from binny.surveys import build_survey_tomography
-      from binny.utils.normalization import normalize_1d
-
-      years = ("y1", "y3", "y6")
-      roles = ("lens", "source")
-      colors = get_colors(len(years))
-
-      fig, axes = plt.subplots(
-          1, len(roles),
-          figsize=(11.5, 4.5),
-      )
-
-      for ax, role in zip(axes, roles, strict=True):
-          for year, color in zip(years, colors, strict=True):
-              result = build_survey_tomography(
-                  "des",
-                  year=year,
-                  role=role,
-              )
-
-              nz = normalize_1d(result.z, result.nz)
-              sample = result.spec["sample_properties"]["sample"]
-
-              label = f"{year.upper()} {sample}"
-
-              if year == "y6" and role == "source":
-                  label += " (sum proxy)"
-
-              ax.plot(
-                  result.z,
-                  nz,
-                  color=color,
-                  linewidth=2.0,
-                  linestyle="--" if year == "y6" and role == "source" else "-",
-                  label=label,
-                  zorder=20,
-              )
-
-          ax.axhline(0.0, color="k", linewidth=2.0, zorder=1000)
-          ax.set_title(f"{role.capitalize()} populations")
-          ax.set_xlabel("Redshift $z$")
-          ax.set_ylabel(r"Normalized $n(z)$")
-          ax.set_xlim(left=0.0)
-
-          legend = ax.legend(
-              loc="upper right",
-              frameon=True,
-              framealpha=1.0,
-              facecolor="white",
-              fontsize=9,
-          )
-          legend.set_zorder(10000)
-
-      plt.tight_layout()
+   .. literalinclude:: ../../scripts/survey_examples/des/parent_distributions.py
+      :language: python
 
 
 Custom tomographic binning
 --------------------------
 
-Binny supports flexible tomographic binning of DES galaxy
-populations using parent distributions reconstructed from the
-released tomographic redshift distributions.
-
-Users can choose the number of bins, binning scheme, explicit
-bin boundaries and redshift uncertainty model independently
-of the original DES tomographic configuration.
+Override the original binning configuration to construct new
+tomographic selections from the reconstructed parent.
 
 Deterministic binning
 ~~~~~~~~~~~~~~~~~~~~~
-
-Deterministic binning assigns galaxies according to their true
-redshifts, without introducing additional redshift uncertainties.
 
 .. code-block:: python
 
@@ -553,11 +196,6 @@ through ``bins.edges``.
 Photometric binning
 ~~~~~~~~~~~~~~~~~~~
 
-Photometric redshift binning is supported by supplying a
-redshift uncertainty model. Binny computes the resulting
-tomographic distributions by accounting for the probability
-of galaxies being assigned to each photometric redshift bin.
-
 .. code-block:: python
 
    result = build_survey_tomography(
@@ -577,260 +215,25 @@ of galaxies being assigned to each photometric redshift bin.
        },
    )
 
-The redshift uncertainty parameters are user-configurable.
-The scatter value used here demonstrates the interface and
-does not represent an official DES calibration.
+The scatter parameter is illustrative, not an official DES calibration.
 
-The following figure compares deterministic equidistant,
-deterministic equipopulated and photometric equidistant selections.
-The individual distributions retain their relative population
-normalizations so that their contributions can be compared
-directly with the parent distribution.
+The figure compares three binning configurations using
+``normalize_bins=False`` to retain relative population normalizations.
 
-.. plot::
+See :doc:`/theory/binning/binning_schemes` and
+:doc:`/theory/binning/uncertainties/photoz` for the underlying models.
+
+.. plot:: scripts/survey_examples/des/custom_tomography.py
    :include-source: False
    :width: 900
-
-   import matplotlib.pyplot as plt
-   import numpy as np
-
-   from binny.style import get_colors
-   from binny.surveys import build_survey_tomography
-
-   examples = (
-       ("Deterministic equidistant", "deterministic", "equidistant", {}),
-       ("Deterministic equipopulated", "deterministic", "equipopulated", {}),
-       (
-           "Photometric equidistant",
-           "photoz",
-           "equidistant",
-           {"scatter_scale": 0.05, "mean_offset": 0.0},
-       ),
-   )
-
-   roles = ("lens", "source")
-
-   fig, axes = plt.subplots(
-       len(examples),
-       len(roles),
-       figsize=(11.5, 12.0),
-       sharex="col",
-       sharey="col",
-       squeeze=False,
-   )
-
-   for i, role in enumerate(roles):
-       for j, (title, kind, scheme, uncertainties) in enumerate(examples):
-           ax = axes[j, i]
-
-           result = build_survey_tomography(
-               "des",
-               year="y3",
-               role=role,
-               overrides={
-                   "kind": kind,
-                   "bins": {
-                       "scheme": scheme,
-                       "n_bins": 5,
-                   },
-                   "uncertainties": uncertainties,
-                   "normalize_bins": False,
-               },
-           )
-
-           colors = get_colors(result.n_bins)
-
-           for (index, curve), color in zip(
-               result.bins.items(), colors, strict=True
-           ):
-               ax.fill_between(
-                   result.z,
-                   0.0,
-                   curve,
-                   color=color,
-                   alpha=0.65,
-                   linewidth=0.0,
-                   label=f"Bin {index + 1}",
-                   zorder=10,
-               )
-
-               ax.plot(
-                   result.z,
-                   curve,
-                   color="k",
-                   linewidth=1.8,
-                   zorder=20,
-               )
-
-           ax.plot(
-               result.z,
-               result.nz,
-               color="k",
-               linestyle="--",
-               linewidth=1.5,
-               label=r"$n(z)$",
-               zorder=30,
-           )
-
-           ax.plot(
-               result.z,
-               np.zeros_like(result.z),
-               color="k",
-               linewidth=2.0,
-               zorder=1000,
-           )
-           ax.set_title(f"{role.capitalize()}: {title}")
-           if j == len(examples) - 1:
-               ax.set_xlabel("Redshift $z$")
-           z_min, z_max = result.z[0], result.z[-1]
-           padding = 0.05 * (z_max - z_min)
-           ax.set_xlim(z_min - padding, z_max + padding)
-           ax.set_ylim(bottom=0.0)
-
-           if i == 0:
-               ax.set_ylabel(r"$n_i(z)$")
-
-           legend = ax.legend(
-               loc="upper right",
-               frameon=True,
-               framealpha=1.0,
-               facecolor="white",
-               fontsize=9,
-           )
-           legend.set_zorder(10000)
-
-   plt.tight_layout()
 
 .. dropdown:: Show custom tomography plotting code
    :icon: code
    :animate: fade-in-slide-down
 
-   .. code-block:: python
+   .. literalinclude:: ../../scripts/survey_examples/des/custom_tomography.py
+      :language: python
 
-      import matplotlib.pyplot as plt
-      import numpy as np
-
-      from binny.style import get_colors
-      from binny.surveys import build_survey_tomography
-
-      examples = (
-          ("Deterministic equidistant", "deterministic", "equidistant", {}),
-          ("Deterministic equipopulated", "deterministic", "equipopulated", {}),
-          (
-              "Photometric equidistant",
-              "photoz",
-              "equidistant",
-              {"scatter_scale": 0.05, "mean_offset": 0.0},
-          ),
-      )
-
-      roles = ("lens", "source")
-
-      fig, axes = plt.subplots(
-          len(examples),
-          len(roles),
-          figsize=(11.5, 12.0),
-          sharex="col",
-          sharey="col",
-          squeeze=False,
-      )
-
-      for i, role in enumerate(roles):
-          for j, (title, kind, scheme, uncertainties) in enumerate(examples):
-              ax = axes[j, i]
-
-              result = build_survey_tomography(
-                  "des",
-                  year="y3",
-                  role=role,
-                  overrides={
-                      "kind": kind,
-                      "bins": {
-                          "scheme": scheme,
-                          "n_bins": 5,
-                      },
-                      "uncertainties": uncertainties,
-                      "normalize_bins": False,
-                  },
-              )
-
-              colors = get_colors(result.n_bins)
-
-              for (index, curve), color in zip(
-                  result.bins.items(), colors, strict=True
-              ):
-                  ax.fill_between(
-                      result.z,
-                      0.0,
-                      curve,
-                      color=color,
-                      alpha=0.65,
-                      linewidth=0.0,
-                      label=f"Bin {index + 1}",
-                      zorder=10,
-                  )
-
-                  ax.plot(
-                      result.z,
-                      curve,
-                      color="k",
-                      linewidth=1.8,
-                      zorder=20,
-                  )
-
-              ax.plot(
-                  result.z,
-                  result.nz,
-                  color="k",
-                  linestyle="--",
-                  linewidth=1.5,
-                  label=r"$n(z)$",
-                  zorder=30,
-              )
-
-              ax.plot(
-                  result.z,
-                  np.zeros_like(result.z),
-                  color="k",
-                  linewidth=2.0,
-                  zorder=1000,
-              )
-              ax.set_title(f"{role.capitalize()}: {title}")
-              if j == len(examples) - 1:
-                  ax.set_xlabel("Redshift $z$")
-              z_min, z_max = result.z[0], result.z[-1]
-              padding = 0.05 * (z_max - z_min)
-              ax.set_xlim(z_min - padding, z_max + padding)
-              ax.set_ylim(bottom=0.0)
-
-              if i == 0:
-                  ax.set_ylabel(r"$n_i(z)$")
-
-              legend = ax.legend(
-                  loc="upper right",
-                  frameon=True,
-                  framealpha=1.0,
-                  facecolor="white",
-                  fontsize=9,
-              )
-              legend.set_zorder(10000)
-
-      plt.tight_layout()
-
-
-Population conservation
-~~~~~~~~~~~~~~~~~~~~~~~
-
-For deterministic bins covering the entire sampled redshift
-range, the unnormalized bin distributions satisfy
-
-.. math::
-
-   \sum_i n_i(z) = n(z).
-
-With photometric redshift uncertainties, galaxies may scatter
-outside the requested observed-redshift interval. Consequently,
-the selected population need not equal the full parent population.
 
 Supplying population weights
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -856,26 +259,18 @@ explicit parent redshift model.
            },
        )
 
-The ``weights`` mapping must contain one non-negative weight
-for every original released bin, using zero-based bin indices.
-At least one weight must be positive.
+Supply one non-negative weight per original released bin, using
+zero-based indices, with at least one positive weight.
+These weights may also replace the default Y1 and Y3 weights.
 
-These weights refer to the original released bins, not the
-newly constructed bins. Their overall normalization is irrelevant.
-
-User-supplied weights can also replace the default relative
-``NGAL`` weights for Y1 and Y3.
-
-The provenance of the reconstructed parent is retained in
-the resolved tomography specification:
+Inspect the parent reconstruction provenance:
 
 .. code-block:: python
 
    provenance = result.spec["sample_properties"]["parent_distribution"]
 
-An explicit parent model may alternatively be supplied through
-the ``nz`` override. Population weights and an explicit parent
-model cannot be supplied simultaneously.
+Alternatively, supply an explicit parent model through ``nz``,
+without ``parent_bin_weights``.
 
 Survey properties
 -----------------
@@ -926,28 +321,24 @@ Table 3 and equations (11)--(14).
      - 8.22
      - 0.289
 
-The effective number density in the Heymans et al. (2012) convention
-is calculated from galaxy weights:
+Use effective densities and ellipticity dispersions from the same
+statistical convention. Catalogue-level statistics do not determine
+individual tomographic-bin properties.
 
-.. math::
+The metadata distinguishes between:
 
-   n_{\mathrm{eff}} =
-   \frac{(\sum_g w_g)^2}{A\sum_g w_g^2},
+* ``released_number_density``: FITS ``NGAL`` values.
+* ``released_ellipticity_dispersion``: FITS ``SIG_E`` values.
+* ``published_shape_statistics``: sample-wide statistics.
+* ``published_tomographic_statistics``: tomographic statistics.
+* ``catalogue_properties``: full shape catalogue statistics.
 
-where :math:`A` is the catalogue area.
+Released FITS quantities retain their original precision, but their
+statistical definitions remain unverified. Effective densities are
+not raw galaxy counts or exact population weights.
 
-The density and ellipticity dispersion must be used consistently
-within the same convention. For per-component ellipticity
-dispersion, the corresponding white shape-noise contribution is
-
-.. math::
-
-   N_\ell = \frac{\sigma_e^2}{n_{\mathrm{eff}}},
-
-with the effective density expressed per steradian.
-
-The catalogue-level values do not determine individual
-tomographic-bin densities.
+For Y6, the tomographic statistics describe the cosmology sample,
+whereas ``catalogue_properties`` describes the full shape catalogue.
 
 Survey footprint
 ~~~~~~~~~~~~~~~~
@@ -964,16 +355,9 @@ be used interchangeably.
 Analysis metadata
 -----------------
 
-The released distributions do not themselves specify the
-complete cosmological analysis configuration.
-
-The fiducial Y6 analysis excludes the second lens bin,
-but the Binny preset retains all six released lens bins.
-
-Angular scale cuts, multipole ranges, galaxy bias,
-intrinsic alignment prescriptions and nuisance parameter
-priors are separate analysis choices.
-
+The fiducial Y6 analysis excludes the second lens bin, but Binny
+retains all six released bins. Analysis-specific cuts are applied
+separately by the user.
 
 Observational metadata and references
 -------------------------------------
@@ -1035,55 +419,6 @@ The released tomographic redshift distributions and available
 FITS header quantities are extracted directly from the data
 products rather than reconstructed from published figures
 or rounded tabulated values.
-
-Source ellipticity dispersion and effective number density
-----------------------------------------------------------
-
-The Dark Energy Survey (DES) source presets include published effective
-galaxy number densities and ellipticity dispersions for weak-lensing
-covariance calculations and forecasts.
-
-The metadata distinguishes between:
-
-* ``released_number_density``: original FITS ``NGAL`` values.
-* ``released_ellipticity_dispersion``: original FITS ``SIG_E`` values.
-* ``published_shape_statistics``: published sample-wide statistics.
-* ``published_tomographic_statistics``: published tomographic statistics.
-* ``catalogue_properties``: full shape catalogue statistics, where available.
-
-The original FITS values are preserved at their released numerical
-precision. Published statistics are stored separately because the
-sample selection, weighting and statistical definitions may differ.
-
-For a per-component ellipticity dispersion, the angular shear
-shape-noise power spectrum is
-
-.. math::
-
-   N_\ell^{ij} =
-   \delta_{ij}\frac{\sigma_{e,i}^{2}}{n_{\mathrm{eff},i}},
-
-where the effective number density is expressed in galaxies per
-steradian.
-
-The effective number density and ellipticity dispersion must be taken
-from compatible statistical conventions. In particular, the definitions
-of Heymans et al. (2012) and Chang et al. (2013) should not be mixed.
-
-The published total effective number density is not necessarily the
-sum of the tomographic effective number densities. Similarly, the
-total ellipticity dispersion is not the arithmetic mean of the
-tomographic dispersions.
-
-Effective number densities should not be interpreted as raw galaxy
-counts or exact population weights.
-
-The DES Y6 tomographic statistics refer to the cosmology sample,
-whereas ``catalogue_properties`` describes the full Metadetection
-shape catalogue.
-
-The statistical definitions of the original FITS header quantities
-remain unverified.
 
 Data provenance and licensing
 -----------------------------
