@@ -7,6 +7,8 @@
 
 A luminosity function-dependent redshift distribution builds the parent
 redshift distribution directly from a luminosity function.
+Applications of luminosity-function-based galaxy population
+modelling include :cite:t:`sarcevic2025` and :cite:t:`vandaalen2018`.
 
 The model converts an apparent magnitude grid into absolute magnitude,
 evaluates the luminosity function, integrates over magnitude, and weights the
@@ -27,7 +29,8 @@ The resulting parent distribution has the form
 
 where :math:`W_V(z)` is the redshift-dependent volume weight. Apparent
 magnitudes are converted to absolute magnitudes using the luminosity
-distance and optional K-correction.
+distance :cite:p:`hogg1999` and optional K-correction
+:cite:p:`hogg2002`.
 
 
 Why use an LF-weighted n(z)?
@@ -432,7 +435,8 @@ Connection to LFKit
 -------------------
 
 LFKit luminosity functions can be passed directly to the model. This allows
-Binny to use the LFKit interface for Schechter, evolving Schechter,
+Binny to use the LFKit interface for Schechter :cite:p:`schechter1976`,
+evolving Schechter,
 double Schechter, power-law, Gaussian, lognormal, composite, or conditional
 luminosity function models.
 

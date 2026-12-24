@@ -41,7 +41,8 @@ We begin with the simplest direct call to the registered
 ``"luminosity_function"`` model. The user supplies a redshift grid,
 an LFKit luminosity function object, a PyCCL cosmology, and magnitude-limit
 settings. Binny then passes CCL-backed luminosity-distance and volume-weight
-helpers into LFKit.
+helpers into LFKit. The examples below use the Schechter
+luminosity function :cite:p:`schechter1976`.
 
 .. plot::
    :include-source: True

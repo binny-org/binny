@@ -80,6 +80,12 @@ redshift scale :math:`z_0` and two shape parameters, usually written as
    n(z) \propto \left(\frac{z}{z_0}\right)^{\alpha}
    \exp\!\left[-\left(\frac{z}{z_0}\right)^{\beta}\right].
 
+Mathematically, this is a generalized gamma shape :cite:p:`wiki_generalized_gamma`.
+For an integrable probability density on the full positive redshift domain,
+the parameters must satisfy :math:`z_0>0`, :math:`\alpha>-1` and :math:`\beta>0`.
+The gamma and Weibull distributions :cite:p:`wiki_gamma,wiki_weibull`
+are special cases of this family.
+
 The role of these parameters is intuitive:
 
 - :math:`z_0` sets the characteristic redshift scale,
@@ -126,8 +132,8 @@ survey-like decline, while larger values lead to a steeper cutoff.
 
 The parameter :math:`z_0` sets the characteristic redshift scale at
 which the distribution transitions from the low-redshift power-law rise
-to the high-redshift exponential suppression. The actual peak of the
-distribution occurs at
+to the high-redshift exponential suppression. For positive
+:math:`\alpha` and :math:`\beta`, the peak occurs at
 
 .. math::
 
@@ -169,44 +175,55 @@ important purposes.
    nonzero redshift, or when one wants a survey-like shape with a
    delayed onset.
 
-**Gaussian**
+**Gaussian** :cite:p:`wiki_normal`
    A simple single-peaked toy model. It is not usually intended as a
    realistic description of a magnitude-limited galaxy sample, but it is
    extremely useful for controlled tests because its width and center are
    easy to interpret.
 
-**Gaussian mixture**
+**Gaussian mixture** :cite:p:`wiki_mixture`
    A flexible extension that allows more than one component. This is
    useful for studying multimodality, secondary structure, or
    population mixtures that a single-peaked model cannot represent.
+   In Binny, the Gaussian mixture weights multiply unnormalized
+   Gaussian components and therefore represent relative amplitudes,
+   not integrated population fractions. Use the population-weighted
+   ``mixture`` model when the weights should represent fractions.
 
 **Gamma**
    A positive-support distribution with a survey-like asymmetry. It can
    resemble a smooth galaxy population while offering a slightly
-   different parameterization from Smail.
+   different parameterization from Smail. It is equivalent to
+   a Smail shape with :math:`\beta=1`, :math:`\alpha=k-1`
+   and :math:`z_0=\theta`, up to an overall amplitude.
 
 **Schechter-like**
    A phenomenological form inspired by shapes that combine a low-redshift
    rise with an exponential suppression. It can be useful when one wants
    a smooth asymmetric profile with behavior different from the standard
-   Smail parameterization.
+   Smail parameterization. The implemented shape is exactly the
+   Smail model with :math:`\beta=1`. Its name reflects the
+   functional form of the Schechter luminosity function
+   :cite:p:`schechter1976`, rather than a direct luminosity-function
+   calculation.
 
-**Lognormal**
+**Lognormal** :cite:p:`wiki_lognormal`
    Useful for positively supported, skewed distributions. It can provide
    broader asymmetric shapes and is sometimes a convenient alternative
    when one wants stronger skewness.
 
-**Skew-normal**
+**Skew-normal** :cite:p:`wiki_skew_normal`
    A generalization of the Gaussian that introduces asymmetry in a more
    direct way. It is useful when a single peak is still appropriate but
    symmetric Gaussian behavior is too restrictive.
 
-**Student-t**
+**Student-t** :cite:p:`wiki_student_t`
    Useful when one wants heavier tails than a Gaussian. This can be
    helpful for stress tests in which broad wings or outlying structure
-   are intentionally emphasized.
+   are intentionally emphasized. Its scale parameter is not
+   generally equal to the standard deviation.
 
-**Top-hat**
+**Top-hat** :cite:p:`wiki_uniform`
    A compact-support toy model that is nonzero only over a finite
    interval. This is not intended as a realistic survey population, but
    it is very useful for debugging, pedagogy, and clean demonstrations
@@ -222,7 +239,8 @@ Population-weighted mixtures
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The ``mixture`` model combines registered redshift distributions
-using relative population weights:
+using relative population weights, following the usual
+probability-mixture construction:
 
 .. math::
 
@@ -235,9 +253,9 @@ is always normalized to unit integral on the supplied grid.
 Tabulated distributions
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-The ``tabulated`` model supports linear, cubic and log-cubic
-interpolation. Log-cubic interpolation requires strictly positive
-input values.
+The ``tabulated`` model supports linear :cite:p:`wiki_linear_interpolation`,
+cubic spline :cite:p:`wiki_spline` and log-cubic interpolation.
+Log-cubic interpolation requires strictly positive input values.
 
 Outside the native support, the distribution is zero by default.
 Linear extrapolation requires an explicit finite ``z_range`` and
@@ -247,7 +265,8 @@ Cosmology-dependent distributions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 A comoving number density is converted to an angular redshift
-distribution through
+distribution through the cosmological comoving volume element
+:cite:p:`hogg1999`,
 
 .. math::
 
