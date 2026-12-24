@@ -1,44 +1,17 @@
 # Changelog
 
-## Unreleased
-
-### Documentation and animations
-
-- Update tomographic pair animations to use the functional bin selection API.
-- Reuse shared PSF geometry utilities in animation scripts.
-- Preserve full numerical precision in overlap-based selection visualizations.
-- Regenerate the lens-source pair selection animation.
-- Resolve linting issues across documentation scripts.
-- Centralize scientific references in a shared BibTeX bibliography.
-- Add a dedicated references page with author-year citations.
-- Expand scientific references and survey data attribution throughout
-  the documentation, prioritizing arXiv links where available.
-- Clarify mathematical foundations and statistical conventions.
-- Link mathematical terminology directly to external resources.
-- Connect practical examples to their corresponding theory pages.
-- Simplify bibliography author lists and collaboration attribution.
-- Remove redundant citations and plotting layout warnings.
-- Correct the skew-normal model docstring.
-- Audit all scientific theory pages for mathematical correctness and clarity.
-- Clarify redshift distribution conventions, tomographic boundaries,
-  population normalization, purity, contamination and completeness.
-- Consolidate survey preset documentation into the survey overview.
-- Simplify all nine survey examples while retaining survey-specific
-  modelling assumptions, usage examples and data provenance.
-- Extract 30 standalone survey plotting scripts to eliminate duplicated code.
-- Restrict the LSST example page to analytical forecast configurations.
+## 2.6.0 - 2026-12-24
 
 ### Bin combinations and selection (breaking changes)
 
 - Replace the class-based correlation filtering API with the functional
   `bin_pairs` and `bin_combinations` interfaces in `binny.analysis`.
-- Remove the `binny.correlations` subpackage, `BinComboFilter`,
-  `make_bin_combo_filter` and associated legacy utilities without
-  backward compatibility aliases.
+- Remove `binny.correlations`, `BinComboFilter`, `make_bin_combo_filter`
+  and associated legacy utilities without backward compatibility aliases.
 - Support arbitrary-order bin combinations across one or multiple
   tomographic samples.
-- Provide explicit Cartesian, diagonal, triangular, off-diagonal
-  and nondecreasing topologies.
+- Provide Cartesian, diagonal, triangular, off-diagonal and
+  nondecreasing topologies.
 - Use Cartesian combinations by default without assuming symmetry
   or physical ordering.
 - Support mathematical selection expressions involving bin indices,
@@ -47,11 +20,42 @@
   unnormalized overlap conventions.
 - Generalize redshift grid alignment across multiple tomographic samples.
 - Simplify optional survey analysis metadata for explicit bin selection.
-- Expand mathematical documentation, topology illustrations and
-  practical selection examples, including higher-order combinations.
-- Provide collapsible plotting sources for reproducible visual diagnostics.
 - Replace legacy correlation tests with regression tests for the
   functional selection API and overlap mathematics.
+
+### Scientific documentation and conventions
+
+- Audit all scientific theory pages for mathematical correctness and clarity.
+- Clarify redshift distribution conventions, tomographic boundaries,
+  population normalization, purity, contamination and completeness.
+- Expand mathematical documentation, topology illustrations and
+  practical selection examples, including higher-order combinations.
+- Link mathematical terminology directly to external resources.
+- Connect practical examples to their corresponding theory pages.
+- Correct the skew-normal model docstring.
+
+### Survey documentation
+
+- Consolidate survey preset documentation into the survey overview.
+- Simplify all nine survey examples while retaining survey-specific
+  modelling assumptions, usage examples and data provenance.
+- Extract 30 standalone survey plotting scripts to eliminate duplicated code.
+- Provide collapsible plotting sources for reproducible visual diagnostics.
+- Restrict the LSST example page to analytical forecast configurations.
+
+### References and animations
+
+- Centralize scientific references in a shared BibTeX bibliography.
+- Add a dedicated references page with author-year citations.
+- Expand scientific references and survey data attribution, prioritizing
+  arXiv links where available.
+- Simplify bibliography author lists and collaboration attribution.
+- Remove redundant citations and plotting layout warnings.
+- Update tomographic pair animations to use the functional selection API.
+- Reuse shared PSF geometry utilities in animation scripts.
+- Preserve full numerical precision in overlap-based visualizations.
+- Regenerate the lens-source pair selection animation.
+- Resolve linting issues across documentation scripts.
 
 ## 2.5.0 - 2026-12-24
 
