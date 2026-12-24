@@ -100,7 +100,8 @@ Redshift calibration
 The Kilo-Degree Survey (KiDS) combines optical photometry with
 near-infrared observations from the VISTA Kilo-Degree Infrared
 Galaxy Survey (VIKING), where VISTA stands for Visible and
-Infrared Survey Telescope for Astronomy.
+Infrared Survey Telescope for Astronomy. The original survey
+archive products are documented in :cite:p:`eso_kids,eso_viking`.
 
 The released redshift distributions included in Binny use
 two principal calibration approaches.
@@ -124,17 +125,14 @@ two principal calibration approaches.
        unsupervised learning. Reference redshifts are used
        to calibrate the corresponding galaxy populations.
 
-The DIR methodology is described in
-:cite:t:`hildebrandt2017`.
+The DIR methodology is described in Hildebrandt et al. (2017).
 
 The SOM calibration methodology is described in
 :cite:t:`wright2020`
-and its application to KiDS-1000 in
-:cite:t:`hildebrandt2021`.
+and its application to KiDS-1000 in Hildebrandt et al. (2021).
 
 The ``1000_vdb22`` preset represents the enhanced KiDS-1000
-redshift calibration of
-:cite:t:`vandenbusch2022`,
+redshift calibration of van den Busch et al. (2022),
 which extends the reference sample and improves its coverage
 of the source photometric population.
 
@@ -1164,18 +1162,16 @@ describe compatible statistical conventions and galaxy samples.
 
 The original FITS ``NGAL`` and ``SIG_E`` quantities are retained at
 their released precision. Their interpretation should follow the
-corresponding data product conventions.
+corresponding data product conventions. The KiDS-1000 and
+KiDS-Legacy metadata use the effective number density convention
+of :cite:t:`joachimi2021` (equation C.12), with the KiDS-Legacy
+ellipticity dispersion following equation C.9.
 
 References
 ----------
 
 
-* KiDS-450 :cite:p:`hildebrandt2017`.
-* KiDS+VIKING-450 :cite:p:`hildebrandt2020`.
-* KiDS-1000 :cite:p:`hildebrandt2021`.
-* KiDS-1000 vdB22 :cite:p:`vandenbusch2022`.
 * KiDS-Legacy redshift calibration :cite:p:`wright2025_redshifts`.
-* KiDS-Legacy cosmic shear :cite:p:`wright2025_cosmology`.
 * `Official KiDS science data releases
   <https://kids.strw.leidenuniv.nl/sciencedata.php>`_.
 

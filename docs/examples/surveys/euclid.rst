@@ -7,7 +7,8 @@ simulation benchmarks.
 
 The simulation-based presets are derived from data products associated
 with Cosmology Likelihood for Observables in Euclid (CLOE),
-``cloelib`` and ``cloelike``.
+``cloelib`` and ``cloelike``. For related Euclid galaxy mock
+catalogue methodology, see :cite:t:`euclid2025_flagship`.
 
 Available presets
 -----------------
@@ -1155,7 +1156,8 @@ Data provenance and licensing
 -----------------------------
 
 The Euclid simulation benchmarks originate from public CLOE,
-cloelib and cloelike research data products. The original data
+cloelib and cloelike research data products
+:cite:p:`cloe_data2023,cloe_profiling2026`. The original data
 are licensed under CC BY 4.0. These benchmarks are not
 observational Euclid data releases.
 

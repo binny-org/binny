@@ -918,15 +918,15 @@ Table 3 and equations (11)--(14).
      - 5.59
      - 0.261
    * - Y6
-     - :cite:t:`chang2013`
+     - Chang et al. (2013)
      - 7.97
      - 0.270
    * - Y6
-     - :cite:t:`heymans2012`
+     - Heymans et al. (2012)
      - 8.22
      - 0.289
 
-The effective number density in the convention of :cite:t:`heymans2012`
+The effective number density in the Heymans et al. (2012) convention
 is calculated from galaxy weights:
 
 .. math::
@@ -996,6 +996,8 @@ DES Year 1
 DES Year 3
 ~~~~~~~~~~
 
+* :cite:t:`amon2022`:
+  tomographic source population statistics and shape noise.
 * :cite:t:`porredon2022`:
   MagLim cosmology analysis, survey footprint and galaxy
   sample properties.
@@ -1005,17 +1007,19 @@ DES Year 3
 DES Year 6
 ~~~~~~~~~~
 
+* :cite:t:`giannini2026_ggl`:
+  shear-response-weighted source population statistics.
 * :cite:t:`giannini2026_redshifts`:
   MagLim++ lens sample selection and redshift calibration.
 * :cite:t:`weaverdyck2026`:
   lens galaxy population statistics used for the count-weighted
   parent reconstruction.
-* :cite:t:`rodriguezmonroy2026`:
+* Rodríguez-Monroy et al. (2026):
   joint cosmology analysis footprint.
-* :cite:t:`yamamoto2025`:
+* Yamamoto et al. (2025):
   source shape catalogue properties, effective number density
   and shape noise conventions, including the comparison with Y3.
-* :cite:t:`yin2026`:
+* Yin et al. (2026):
   source sample selection, population statistics, redshift
   calibration and shear-response weighting.
 
@@ -1064,7 +1068,7 @@ steradian.
 
 The effective number density and ellipticity dispersion must be taken
 from compatible statistical conventions. In particular, the definitions
-of :cite:t:`heymans2012` and :cite:t:`chang2013` should not be mixed.
+of Heymans et al. (2012) and Chang et al. (2013) should not be mixed.
 
 The published total effective number density is not necessarily the
 sum of the tomographic effective number densities. Similarly, the
@@ -1086,7 +1090,8 @@ Data provenance and licensing
 
 The DES distributions originate from the public Y1, Y3 and Y6
 cosmology data products of the Dark Energy Survey Collaboration.
-The Y6 product is obtained through the CosmoSIS Standard Library.
+The Y6 product is obtained through the CosmoSIS Standard Library
+:cite:p:`zuntz2015`.
 Explicit redistribution permission has not been independently
 verified.
 

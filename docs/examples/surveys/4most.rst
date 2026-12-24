@@ -138,7 +138,7 @@ distributions:
 
 The relative population weights are obtained from proxy galaxy
 counts from the Dark Energy Spectroscopic Instrument (DESI)
-Data Release 1 (DR1), reported in Table 3 of :cite:t:`bandi2026`.
+Data Release 1 (DR1), reported in Table 3 of Bandi et al. (2026).
 
 The combined distribution covers the magnitude intervals for
 which analytical fits are available.
@@ -169,7 +169,7 @@ redshift uncertainty,
 
 where the effective scatter is obtained by averaging the
 redshift-equivalent velocity-smearing values reported by
-:cite:t:`bandi2026`.
+Bandi et al. (2026).
 
 The original bin-dependent values are retained in the
 configuration metadata. The effective Gaussian model is
@@ -189,7 +189,7 @@ The spectroscopic forecast boundaries follow :cite:t:`verdier2025`.
    z_{\mathrm{LRG}} = \{0.4, 0.6, 0.8, 1.0\}.
 
 The photometric LRG selection follows the six redshift
-intervals considered by :cite:t:`bandi2026`.
+intervals considered by Bandi et al. (2026).
 
 .. math::
 
@@ -1285,7 +1285,7 @@ Spectroscopic completeness
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The five-year spectroscopic completeness assumptions
-follow the survey simulations reported by :cite:t:`verdier2025`.
+follow the survey simulations reported by Verdier et al. (2025).
 
 .. list-table:: CRS forecast properties.
    :header-rows: 1
@@ -1383,8 +1383,6 @@ impose cosmological analysis cuts or correlation selections.
 References
 ----------
 
-* :cite:t:`bandi2026`.
-* :cite:t:`verdier2025`.
 * `4MOST official website <https://www.4most.eu/>`_.
 * `CRS clustering analysis repository
   <https://github.com/BehnoodBandi/crs_clustering>`_.

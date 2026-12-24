@@ -99,7 +99,7 @@ disjoint redshift-precision populations.
      - 0.1–0.2
      - 0.2
 
-Following the v28 forecast specifications :cite:p:`spherex_v28`,
+Following the v28 forecast specifications,
 each population uses its upper precision bound as the
 Gaussian redshift scatter amplitude, with scatter proportional
 to ``1 + z``.
@@ -147,8 +147,9 @@ The original comoving densities are converted from
 :math:`\mathrm{Mpc}^{-3}`.
 
 The v28 configuration assumes constant comoving density within
-each native redshift interval :cite:p:`spherex_v28`. Motivated by the smooth radial selection functions used in
-:cite:t:`khek2024` and :cite:t:`lukens2026`, Binny uses
+each native redshift interval. Motivated by the smooth radial
+selection functions used by Khek et al. (2024) and
+Lukens et al. (2026), Binny uses
 cubic interpolation in log density at the interval midpoints,
 with bounded linear extrapolation in log density.
 
@@ -709,7 +710,7 @@ distributions and increases their overlap.
 PowerFull tomography
 ~~~~~~~~~~~~~~~~~~~~
 
-Following :cite:t:`lukens2026`, the PowerFull configuration uses
+Following Lukens et al. (2026), the PowerFull configuration uses
 logarithmically spaced observed-redshift boundaries between
 0.05 and 4.6.
 
@@ -1272,8 +1273,8 @@ redshift precision, number density and selection assumptions.
      - 0.75
 
 The v28 footprint adopts the forecast sky fraction of
-:cite:t:`dore2014`. The remaining footprints follow :cite:t:`khek2024`
-and :cite:t:`lukens2026`, respectively.
+Doré et al. (2014). The remaining footprints follow
+Khek et al. (2024) and Lukens et al. (2026), respectively.
 
 Population statistics
 ---------------------

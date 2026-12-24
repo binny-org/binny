@@ -175,7 +175,7 @@ The HSC Year 3 source and lens distributions are extracted from
 the publicly accessible
 `HSC Year 3 tomographic data-sharing repository
 <https://github.com/ztq1996/hscy3-data-sharing>`_
-associated with :cite:t:`zhang2025_cosmology`.
+associated with Zhang et al. (2025).
 
 The original products can be downloaded through Binny:
 
@@ -1522,11 +1522,8 @@ bins or exclude correlation combinations.
 References
 ----------
 
-* HSC Year 1 cosmic shear :cite:p:`hamana2020`.
-* HSC Year 3 real-space cosmic shear :cite:p:`li2023`.
 * HSC Year 3 Fourier-space cosmic shear :cite:p:`dalal2023`.
 * HSC Year 3 tomographic 2x2pt analysis :cite:p:`zhang2025_modelling`.
-* HSC Year 3 tomographic 3x2pt analysis :cite:p:`zhang2025_cosmology`.
 * `HSC Year 3 official data release
   <https://hsc-release.mtk.nao.ac.jp/doc/index.php/s19a-shape-catalog-pdr3/>`_.
 * `HSC Year 3 tomographic data-sharing repository
@@ -1540,7 +1537,7 @@ Data provenance and licensing
 The HSC distributions originate from the publicly available
 HSC cosmology data products. The Y3 source distributions were
 independently cross-validated against the CosmoSIS Standard
-Library and found to be numerically identical.
+Library :cite:p:`zuntz2015` and found to be numerically identical.
 Explicit redistribution permission has not been independently
 established.
 
