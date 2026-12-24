@@ -620,7 +620,7 @@ Chebyshev binning
 ~~~~~~~~~~~~~~~~~
 
 Chebyshev binning constructs boundaries using mapped
-Chebyshev--Lobatto nodes :cite:p:`wiki_chebyshev_nodes`.
+`Chebyshev--Lobatto nodes <https://en.wikipedia.org/wiki/Chebyshev_nodes>`_.
 
 The boundaries are given by
 

@@ -514,7 +514,7 @@ The Bayesian information criterion :cite:p:`schwarz1978` is
 
 For the four-parameter Gaussian mixture, :math:`k=4`.
 
-The Kolmogorov--Smirnov statistic :cite:p:`wiki_ks_test`
+The `Kolmogorov--Smirnov statistic <https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test>`_
 compares the empirical cumulative
 distribution function of the residuals with the fitted mixture,
 

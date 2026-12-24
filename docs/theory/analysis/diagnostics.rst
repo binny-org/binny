@@ -80,7 +80,7 @@ Two commonly used examples are:
 
 **Min overlap**
 
-The min-overlap metric :cite:p:`wiki_overlap_coefficient` measures the integral of the pointwise minimum
+The min-overlap metric measures the integral of the pointwise minimum
 of the two curves:
 
 .. math::
@@ -104,7 +104,7 @@ the same redshift region.
 
 **Cosine similarity**
 
-Cosine similarity :cite:p:`wiki_cosine_similarity` compares two curves as vectors sampled on the same
+`Cosine similarity <https://en.wikipedia.org/wiki/Cosine_similarity>`_ compares two curves as vectors sampled on the same
 redshift grid:
 
 .. math::
@@ -140,7 +140,7 @@ Several probability-distance measures are commonly used.
 
 **Jensen–Shannon distance**
 
-The Jensen–Shannon distance :cite:p:`wiki_jensen_shannon` compares two probability distributions
+The `Jensen–Shannon distance <https://en.wikipedia.org/wiki/Jensen%E2%80%93Shannon_divergence>`_ compares two probability distributions
 derived from the bin curves. It is based on the symmetrized
 Kullback–Leibler divergence.
 
@@ -166,7 +166,7 @@ Properties:
 
 **Hellinger distance**
 
-The Hellinger distance :cite:p:`wiki_hellinger` measures geometric separation between two
+The `Hellinger distance <https://en.wikipedia.org/wiki/Hellinger_distance>`_ measures geometric separation between two
 probability distributions:
 
 .. math::
@@ -183,7 +183,7 @@ Values lie between 0 and 1.
 
 **Total variation distance**
 
-Total variation distance :cite:p:`wiki_total_variation` measures the maximum discrepancy between two
+`Total variation distance <https://en.wikipedia.org/wiki/Total_variation_distance_of_probability_measures>`_ measures the maximum discrepancy between two
 probability distributions:
 
 .. math::
@@ -238,7 +238,7 @@ Leakage matrices are therefore **directional**: the amount of bin
 Pearson correlation
 -------------------
 
-Pearson correlation :cite:p:`wiki_pearson` measures similarity between two curves in terms of
+`Pearson correlation <https://en.wikipedia.org/wiki/Pearson_correlation_coefficient>`_ measures similarity between two curves in terms of
 their fluctuations across the redshift grid.
 
 For curves :math:`f(z)` and :math:`g(z)`, the Pearson correlation is

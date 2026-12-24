@@ -80,10 +80,10 @@ redshift scale :math:`z_0` and two shape parameters, usually written as
    n(z) \propto \left(\frac{z}{z_0}\right)^{\alpha}
    \exp\!\left[-\left(\frac{z}{z_0}\right)^{\beta}\right].
 
-Mathematically, this is a generalized gamma shape :cite:p:`wiki_generalized_gamma`.
+Mathematically, this is a `generalized gamma shape <https://en.wikipedia.org/wiki/Generalized_gamma_distribution>`_.
 For an integrable probability density on the full positive redshift domain,
 the parameters must satisfy :math:`z_0>0`, :math:`\alpha>-1` and :math:`\beta>0`.
-The gamma and Weibull distributions :cite:p:`wiki_gamma,wiki_weibull`
+The `gamma <https://en.wikipedia.org/wiki/Gamma_distribution>`_ and `Weibull distributions <https://en.wikipedia.org/wiki/Weibull_distribution>`_
 are special cases of this family.
 
 The role of these parameters is intuitive:
@@ -175,13 +175,13 @@ important purposes.
    nonzero redshift, or when one wants a survey-like shape with a
    delayed onset.
 
-**Gaussian** :cite:p:`wiki_normal`
+`Gaussian <https://en.wikipedia.org/wiki/Normal_distribution>`_
    A simple single-peaked toy model. It is not usually intended as a
    realistic description of a magnitude-limited galaxy sample, but it is
    extremely useful for controlled tests because its width and center are
    easy to interpret.
 
-**Gaussian mixture** :cite:p:`wiki_mixture`
+`Gaussian mixture <https://en.wikipedia.org/wiki/Mixture_distribution>`_
    A flexible extension that allows more than one component. This is
    useful for studying multimodality, secondary structure, or
    population mixtures that a single-peaked model cannot represent.
@@ -207,23 +207,23 @@ important purposes.
    :cite:p:`schechter1976`, rather than a direct luminosity-function
    calculation.
 
-**Lognormal** :cite:p:`wiki_lognormal`
+`Lognormal <https://en.wikipedia.org/wiki/Log-normal_distribution>`_
    Useful for positively supported, skewed distributions. It can provide
    broader asymmetric shapes and is sometimes a convenient alternative
    when one wants stronger skewness.
 
-**Skew-normal** :cite:p:`wiki_skew_normal`
+`Skew-normal <https://en.wikipedia.org/wiki/Skew_normal_distribution>`_
    A generalization of the Gaussian that introduces asymmetry in a more
    direct way. It is useful when a single peak is still appropriate but
    symmetric Gaussian behavior is too restrictive.
 
-**Student-t** :cite:p:`wiki_student_t`
+`Student-t <https://en.wikipedia.org/wiki/Student%27s_t-distribution>`_
    Useful when one wants heavier tails than a Gaussian. This can be
    helpful for stress tests in which broad wings or outlying structure
    are intentionally emphasized. Its scale parameter is not
    generally equal to the standard deviation.
 
-**Top-hat** :cite:p:`wiki_uniform`
+`Top-hat <https://en.wikipedia.org/wiki/Continuous_uniform_distribution>`_
    A compact-support toy model that is nonzero only over a finite
    interval. This is not intended as a realistic survey population, but
    it is very useful for debugging, pedagogy, and clean demonstrations
@@ -253,8 +253,8 @@ is always normalized to unit integral on the supplied grid.
 Tabulated distributions
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-The ``tabulated`` model supports linear :cite:p:`wiki_linear_interpolation`,
-cubic spline :cite:p:`wiki_spline` and log-cubic interpolation.
+The ``tabulated`` model supports `linear <https://en.wikipedia.org/wiki/Linear_interpolation>`_,
+`cubic spline <https://en.wikipedia.org/wiki/Spline_interpolation>`_ and log-cubic interpolation.
 Log-cubic interpolation requires strictly positive input values.
 
 Outside the native support, the distribution is zero by default.
