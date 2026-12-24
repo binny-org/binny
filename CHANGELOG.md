@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+### Bin combinations and selection (breaking changes)
+
+- Replace the class-based correlation filtering API with the functional
+  `bin_pairs` and `bin_combinations` interfaces in `binny.analysis`.
+- Remove the `binny.correlations` subpackage, `BinComboFilter`,
+  `make_bin_combo_filter` and associated legacy utilities without
+  backward compatibility aliases.
+- Support arbitrary-order bin combinations across one or multiple
+  tomographic samples.
+- Provide explicit Cartesian, diagonal, triangular, off-diagonal
+  and nondecreasing topologies.
+- Use Cartesian combinations by default without assuming symmetry
+  or physical ordering.
+- Support mathematical selection expressions involving bin indices,
+  redshift statistics, distribution overlaps and user-defined metrics.
+- Correct overlap normalization and provide PDF, minimum-area and
+  unnormalized overlap conventions.
+- Generalize redshift grid alignment across multiple tomographic samples.
+- Simplify optional survey analysis metadata for explicit bin selection.
+- Expand mathematical documentation, topology illustrations and
+  practical selection examples, including higher-order combinations.
+- Provide collapsible plotting sources for reproducible visual diagnostics.
+- Replace legacy correlation tests with regression tests for the
+  functional selection API and overlap mathematics.
+
 ## 2.5.0 - 2026-12-24
 
 ### Metadata and preset compatibility changes
