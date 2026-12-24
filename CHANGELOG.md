@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### 4MOST survey support
+
+- Add ten analytical 4MOST Cosmology Redshift Survey (CRS) presets
+  covering bright galaxies and luminous red galaxies.
+- Include published magnitude-dependent bright galaxy redshift
+  distributions and population-weighted parent reconstruction.
+- Add generic population-weighted mixtures and cosmology-dependent
+  volume-limited redshift distribution models.
+- Support spectroscopic and photometric tomography, including
+  spectroscopic completeness and effective photo-z uncertainties.
+- Include published survey footprints, galaxy number densities,
+  galaxy bias and calibration metadata where available.
+- Document analytical assumptions, scientific references and
+  data provenance.
+- Add redshift and comoving-distance tomography examples,
+  population statistics and regression tests.
+
 ### Euclid survey support
 
 - Add Euclid DR1-like and DR3-like simulation benchmark presets
