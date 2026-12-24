@@ -224,7 +224,7 @@ bin :math:`j` is
 
 Interpretation:
 
-- :math:`L_{ii}` measures **completeness** — the fraction of bin
+- :math:`L_{ii}` measures **purity** — the fraction of bin
   :math:`i` that remains inside its own interval.
 - :math:`1 - L_{ii}` measures **contamination** — the fraction that
   falls outside the intended interval.
@@ -233,6 +233,49 @@ Interpretation:
 
 Leakage matrices are therefore **directional**: the amount of bin
 :math:`i` leaking into bin :math:`j` need not equal the reverse.
+
+Purity, contamination, and completeness
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+These quantities describe different aspects of bin assignment.
+Let :math:`N_{ij}` denote the population assigned to bin :math:`i`
+whose true redshifts lie within nominal interval :math:`j`.
+Let :math:`N_i^{\mathrm{assigned}}` denote the total assigned
+population and :math:`N_i^{\mathrm{true}}` the underlying true
+population within interval :math:`i`.
+
+Purity is the fraction of the assigned population that belongs
+to the intended true-redshift interval:
+
+.. math::
+
+   P_i = \frac{N_{ii}}{N_i^{\mathrm{assigned}}} = L_{ii}.
+
+Contamination is the fraction of the assigned population outside
+that interval:
+
+.. math::
+
+   C_i = 1 - P_i.
+
+Completeness is the fraction of the underlying true population
+that is correctly recovered:
+
+.. math::
+
+   R_i = \frac{N_{ii}}{N_i^{\mathrm{true}}}.
+
+Purity and completeness need not be equal. A highly pure bin may
+recover only a small fraction of its intended population, while
+a highly complete bin may also contain substantial contamination.
+
+The leakage matrix directly provides purity and contamination.
+Completeness additionally requires information about the underlying
+true population and the absolute assigned population. It cannot
+be inferred from independently normalized bin curves alone.
+
+Contamination includes all assigned galaxies outside the intended
+interval, including those outside the full nominal binning range.
 
 
 Pearson correlation

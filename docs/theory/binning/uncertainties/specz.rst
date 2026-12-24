@@ -28,6 +28,8 @@ where
 - :math:`e_j` and :math:`e_{j+1}` are the lower and upper edges of true bin
   :math:`j`.
 
+The upper edge of the final bin is also included.
+
 The corresponding raw true-bin distribution is
 
 .. math::

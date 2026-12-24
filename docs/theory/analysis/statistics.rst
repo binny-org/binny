@@ -12,7 +12,7 @@ they partition the galaxy sample.
 
 In Binny, these summaries are separated into two broad families:
 
-- **shape statistics**, which depend only on the shape of each bin curve,
+- **shape statistics**, which primarily describe the shape of each bin curve,
 - **population statistics**, which depend on how galaxies are distributed
   across bins.
 
@@ -171,10 +171,10 @@ representative bin center:
 - **percentile-based centers** such as :math:`p50`, :math:`p16`, or
   :math:`p84`.
 
-These choices are not interchangeable. If the mean, median, and mode all
-lie close together, the bin is usually fairly compact and symmetric. If
-they differ significantly, the bin likely has skewness, leakage, or
-secondary structure.
+These choices are not interchangeable. Agreement between the mean,
+median, and mode is consistent with a symmetric, unimodal distribution,
+but does not imply a narrow distribution. Significant differences may
+indicate asymmetry or secondary structure.
 
 This distinction matters in cosmology because many nuisance or
 astrophysical ingredients are defined per tomographic bin and evaluated
@@ -195,6 +195,7 @@ curve. The main quantities are:
 
 - the **mode**, i.e. the location of the global maximum,
 - the **mode height**, i.e. the value of the curve at that maximum,
+  which depends on the normalization of the curve,
 - the **number of peaks** above a chosen relative threshold,
 - the **second-peak ratio**, defined as the height of the
   second-highest peak divided by the height of the highest one.
@@ -202,7 +203,8 @@ curve. The main quantities are:
 The second-peak ratio is particularly useful as a compact indicator of
 multimodality:
 
-- a value near **0** indicates weak or absent secondary structure,
+- a value near **0** indicates weak secondary structure,
+- ``None`` indicates that no second qualifying peak was detected,
 - a larger value indicates that a secondary feature is more prominent.
 
 This should be interpreted as a structural diagnostic, not as a direct

@@ -20,7 +20,7 @@ The calibration tools implemented in Binny perform three related tasks:
    from a representative mock sample,
 2. calibrate how the Smail redshift scale :math:`z_0` changes with
    limiting magnitude,
-3. calibrate how the effective galaxy surface density
+3. calibrate how the galaxy surface density
    :math:`n_{\rm gal}` changes with limiting magnitude.
 
 This is exposed through
@@ -31,7 +31,7 @@ redshifts and magnitudes, one considers a sequence of magnitude cuts
 representing surveys of different depth. For each magnitude limit, one
 selects the galaxies that would be observed and fits a smooth analytic
 description to the resulting redshift distribution. One also counts how
-many galaxies remain, converting this to an effective surface density.
+many galaxies remain, converting this to a surface density.
 
 The output is therefore not only a fitted parent :math:`n(z)`, but also
 a set of depth-scaling relations that describe how the population shifts
@@ -53,7 +53,7 @@ fitting
 - a relation :math:`z_0(m_{\rm lim})`, describing how the characteristic
   redshift scale varies with limiting magnitude,
 - and a relation :math:`n_{\rm gal}(m_{\rm lim})`, describing how the
-  effective number density varies with limiting magnitude.
+  galaxy number density varies with limiting magnitude.
 
 This provides a compact analytic summary of the mock catalog that can be
 reused in later forecasting calculations. Instead of storing or
