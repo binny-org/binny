@@ -9,6 +9,7 @@ from scipy import stats
 from scipy.optimize import brentq
 
 from binny.axes.grids import linear_grid
+from binny.nz.models import _validate_tabulated_inputs
 from binny.nz.registry import _mixture_weights, get_model, nz_model
 from binny.utils.normalization import (
     cdf_from_curve,
@@ -16,7 +17,6 @@ from binny.utils.normalization import (
 )
 from binny.utils.types import FloatArray
 from binny.utils.validators import (
-    validate_axis_and_weights,
     validate_finite_float,
     validate_grid_spec,
     validate_n_bins,
@@ -236,16 +236,23 @@ def nz_upper_bound(
 
         return upper
 
-    elif model == "tabulated":
-        z, nz = validate_axis_and_weights(
+    elif model in {"tabulated", "comoving_density"}:
+        comoving = model == "comoving_density"
+        density_key = "density_input" if comoving else "nz_input"
+
+        _, nz, _, upper = _validate_tabulated_inputs(
             params["z_input"],
-            params["nz_input"],
+            params[density_key],
+            params.get("interpolation", "linear"),
+            params.get("extrapolation", "zero"),
+            params.get("z_range"),
+            comoving=comoving,
         )
 
-        if np.any(nz < 0.0) or not np.any(nz > 0.0):
+        if not np.any(nz > 0.0):
             raise ValueError("Invalid tabulated redshift distribution.")
 
-        return validate_positive_float(z[-1], "Upper tabulated redshift")
+        return validate_positive_float(upper, "Upper tabulated redshift")
 
     elif model in {"lumfunc", "lf_nz", "luminosity_function"}:
         if reference_z_max is None:

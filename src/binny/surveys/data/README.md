@@ -14,6 +14,7 @@ conditions.
 | Euclid | [README](euclid/README.md) | [Licensing](euclid/LICENSING.md) |
 | HSC | [README](hsc/README.md) | [Licensing](hsc/LICENSING.md) |
 | KiDS | [README](kids/README.md) | [Licensing](kids/LICENSING.md) |
+| SPHEREx | [README](spherex/README.md) | [Licensing](spherex/LICENSING.md) |
 
 ## LSST DP2
 

@@ -1,0 +1,1221 @@
+name: spherex
+survey_meta:
+  references:
+    v28:
+      url: https://github.com/SPHEREx/Public-products
+      commit: 05a640c7fd9640696eb02b39f54d14c1a1127bf7
+      product: galaxy_density_v28_base_cbe.txt
+    dore14:
+      arxiv: '1412.4872'
+    khek24:
+      arxiv: '2212.05760'
+      doi: 10.1103/PhysRevD.110.063524
+    powerfull26:
+      arxiv: '2608.18334'
+      code: https://github.com/greglukens/PowerFull.jl
+      code_commit: aecfb5d
+  notes:
+  - Forecast populations, not observed SPHEREx catalogues.
+  - Five disjoint redshift-precision populations follow the v28 forecast.
+  - Gaussian scatter uses the upper precision bound of each population.
+  - Zero redshift bias and catastrophic outlier fraction are assumed.
+  - The v28 footprint adopts the Dore14 sky fraction.
+  - Native v28 intervals are adopted as observed-redshift bins.
+  - Khek24 tomography is a Binny convenience configuration.
+  - Log-cubic interpolation uses native interval midpoints.
+  - Linear extrapolation in log density is bounded by the native redshift support.
+  - PowerFull parent densities are reconstructed, not recovered from the original HDF5 calibration.
+  - All reconstructions use the PowerFull reference cosmology.
+  - Number densities refer to the full parent population before observed-redshift selection.
+  footprint:
+    scenarios:
+      v28:
+        f_sky: 0.75
+        description: Native SPHEREx v28 forecast reconstruction.
+        survey_area: 30939.720937064456
+      khek24:
+        f_sky: 0.8
+        description: Khek24-inspired best-precision sample.
+        survey_area: 33002.36899953542
+      powerfull26:
+        f_sky: 0.75
+        description: PowerFull-inspired exclusive observed-redshift tomography.
+        survey_area: 30939.720937064456
+  analysis:
+    powerfull26:
+      reference: powerfull26
+      cosmology: &id001
+        Omega_c: 0.26066675992680977
+        Omega_b: 0.04897468161869667
+        h: 0.6766
+        A_s: 2.105e-09
+        n_s: 0.9665
+        Omega_k: 0.0
+        w0: -1.0
+        wa: 0.0
+        transfer_function: eisenstein_hu
+z_grid:
+  start: 0.0
+  stop: 4.6
+  n: 16385
+tomography:
+- role: lens
+  scenario: v28
+  sample: sample_1
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_precision_range:
+      - 0.0
+      - 0.003
+      precision_definition: sigma_z / (1 + z)
+      observed_redshift_range:
+      - 0.0
+      - 4.6
+    number_density:
+      n_gal_arcmin2: 0.23769399009184866
+      fraction_mode: parent
+    redshift_distribution:
+      reference: v28
+      interpolation: step
+      density_unit: Mpc^-3
+      reference_cosmology: powerfull26
+  nz:
+    model: comoving_density
+    params:
+      z_input:
+      - 0.0
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      - 1.6
+      - 2.2
+      - 2.8
+      - 3.4
+      - 4.0
+      - 4.6
+      density_input:
+      - 0.0030880984590671194
+      - 0.00127302754932456
+      - 0.000155179270611096
+      - 2.1836603948268e-05
+      - 9.7877543938336e-06
+      - 5.079720634774399e-06
+      - 1.1119632365146398e-06
+      - 2.4995942391847194e-07
+      - 5.699198760966399e-07
+      - 4.6460859464399995e-07
+      - 3.5000514129847996e-07
+      cosmology: *id001
+      interpolation: step
+      normalize: true
+  bins:
+    edges:
+    - 0.0
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.6
+    - 2.2
+    - 2.8
+    - 3.4
+    - 4.0
+    - 4.6
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.003
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0
+- role: lens
+  scenario: v28
+  sample: sample_2
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_precision_range:
+      - 0.003
+      - 0.01
+      precision_definition: sigma_z / (1 + z)
+      observed_redshift_range:
+      - 0.0
+      - 4.6
+    number_density:
+      n_gal_arcmin2: 0.7089550492868983
+      fraction_mode: parent
+    redshift_distribution:
+      reference: v28
+      interpolation: step
+      density_unit: Mpc^-3
+      reference_cosmology: powerfull26
+  nz:
+    model: comoving_density
+    params:
+      z_input:
+      - 0.0
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      - 1.6
+      - 2.2
+      - 2.8
+      - 3.4
+      - 4.0
+      - 4.6
+      density_input:
+      - 0.0038097904760807997
+      - 0.0026513663801017596
+      - 0.0008734641579307199
+      - 0.000290225502120952
+      - 0.00013318779713127998
+      - 1.5486953154799998e-05
+      - 2.4872046766608794e-06
+      - 1.1863006116576798e-06
+      - 1.0159441269548798e-06
+      - 3.314207975127199e-07
+      - 2.1031282384218398e-07
+      cosmology: *id001
+      interpolation: step
+      normalize: true
+  bins:
+    edges:
+    - 0.0
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.6
+    - 2.2
+    - 2.8
+    - 3.4
+    - 4.0
+    - 4.6
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.01
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0
+- role: lens
+  scenario: v28
+  sample: sample_3
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_precision_range:
+      - 0.01
+      - 0.03
+      precision_definition: sigma_z / (1 + z)
+      observed_redshift_range:
+      - 0.0
+      - 4.6
+    number_density:
+      n_gal_arcmin2: 1.2815295687628951
+      fraction_mode: parent
+    redshift_distribution:
+      reference: v28
+      interpolation: step
+      density_unit: Mpc^-3
+      reference_cosmology: powerfull26
+  nz:
+    model: comoving_density
+    params:
+      z_input:
+      - 0.0
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      - 1.6
+      - 2.2
+      - 2.8
+      - 3.4
+      - 4.0
+      - 4.6
+      density_input:
+      - 0.004150503445486399
+      - 0.0026544637707327195
+      - 0.0011212554084075199
+      - 0.0009106328455022399
+      - 0.0006318676887158399
+      - 6.566468137635199e-05
+      - 2.15888126977912e-06
+      - 6.2567290745392e-07
+      - 4.4292686022727996e-07
+      - 5.9779639177528e-07
+      - 2.1031282384218398e-07
+      cosmology: *id001
+      interpolation: step
+      normalize: true
+  bins:
+    edges:
+    - 0.0
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.6
+    - 2.2
+    - 2.8
+    - 3.4
+    - 4.0
+    - 4.6
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.03
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0
+- role: lens
+  scenario: v28
+  sample: sample_4
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_precision_range:
+      - 0.03
+      - 0.1
+      precision_definition: sigma_z / (1 + z)
+      observed_redshift_range:
+      - 0.0
+      - 4.6
+    number_density:
+      n_gal_arcmin2: 2.4439649221322015
+      fraction_mode: parent
+    redshift_distribution:
+      reference: v28
+      interpolation: step
+      density_unit: Mpc^-3
+      reference_cosmology: powerfull26
+  nz:
+    model: comoving_density
+    params:
+      z_input:
+      - 0.0
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      - 1.6
+      - 2.2
+      - 2.8
+      - 3.4
+      - 4.0
+      - 4.6
+      density_input:
+      - 0.0070930245448984
+      - 0.0039956339139384
+      - 0.0016571039875635997
+      - 0.0015332083623251999
+      - 0.0012854171118484
+      - 0.00024655229422441597
+      - 2.4004777389939998e-05
+      - 2.4376464265655197e-06
+      - 7.6195809521616e-07
+      - 5.9779639177528e-07
+      - 4.212451258105599e-07
+      cosmology: *id001
+      interpolation: step
+      normalize: true
+  bins:
+    edges:
+    - 0.0
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.6
+    - 2.2
+    - 2.8
+    - 3.4
+    - 4.0
+    - 4.6
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.1
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0
+- role: lens
+  scenario: v28
+  sample: sample_5
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_precision_range:
+      - 0.1
+      - 0.2
+      precision_definition: sigma_z / (1 + z)
+      observed_redshift_range:
+      - 0.0
+      - 4.6
+    number_density:
+      n_gal_arcmin2: 1.6604441515440065
+      fraction_mode: parent
+    redshift_distribution:
+      reference: v28
+      interpolation: step
+      density_unit: Mpc^-3
+      reference_cosmology: powerfull26
+  nz:
+    model: comoving_density
+    params:
+      z_input:
+      - 0.0
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      - 1.6
+      - 2.2
+      - 2.8
+      - 3.4
+      - 4.0
+      - 4.6
+      density_input:
+      - 0.004615112040130399
+      - 0.0023292377544819197
+      - 0.0010128467363239198
+      - 0.0007743476577399999
+      - 0.00056682248546568
+      - 0.00022734847231246395
+      - 7.8363982963288e-05
+      - 1.6756883313493598e-05
+      - 9.2611979865704e-06
+      - 2.9146445837333595e-06
+      - 6.3186768871584e-07
+      cosmology: *id001
+      interpolation: step
+      normalize: true
+  bins:
+    edges:
+    - 0.0
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.6
+    - 2.2
+    - 2.8
+    - 3.4
+    - 4.0
+    - 4.6
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.2
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0
+- role: lens
+  scenario: khek24
+  sample: sample_1
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_precision_range:
+      - 0.0
+      - 0.003
+      precision_definition: sigma_z / (1 + z)
+      observed_redshift_range:
+      - 0.0
+      - 4.6
+    number_density:
+      n_gal_arcmin2: 0.22817183109582326
+      fraction_mode: parent
+    redshift_distribution:
+      reference: v28
+      interpolation: log_cubic
+      density_unit: Mpc^-3
+      reference_cosmology: powerfull26
+  nz:
+    model: comoving_density
+    params:
+      z_input:
+      - 0.1
+      - 0.30000000000000004
+      - 0.5
+      - 0.7
+      - 0.9
+      - 1.3
+      - 1.9000000000000001
+      - 2.5
+      - 3.0999999999999996
+      - 3.7
+      - 4.3
+      density_input:
+      - 0.0030880984590671194
+      - 0.00127302754932456
+      - 0.000155179270611096
+      - 2.1836603948268e-05
+      - 9.7877543938336e-06
+      - 5.079720634774399e-06
+      - 1.1119632365146398e-06
+      - 2.4995942391847194e-07
+      - 5.699198760966399e-07
+      - 4.6460859464399995e-07
+      - 3.5000514129847996e-07
+      cosmology: *id001
+      interpolation: log_cubic
+      extrapolation: linear
+      z_range:
+      - 0.0
+      - 4.6
+      normalize: true
+  bins:
+    edges:
+    - 0.0
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.6
+    - 2.2
+    - 2.8
+    - 3.4
+    - 4.0
+    - 4.6
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.003
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0
+- role: lens
+  scenario: powerfull26
+  sample: sample_1
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_precision_range:
+      - 0.0
+      - 0.003
+      precision_definition: sigma_z / (1 + z)
+      observed_redshift_range:
+      - 0.05
+      - 4.6
+    number_density:
+      n_gal_arcmin2: 0.22817183109582326
+      fraction_mode: parent
+    redshift_distribution:
+      reference: v28
+      interpolation: log_cubic
+      density_unit: Mpc^-3
+      reference_cosmology: powerfull26
+  nz:
+    model: comoving_density
+    params:
+      z_input:
+      - 0.1
+      - 0.30000000000000004
+      - 0.5
+      - 0.7
+      - 0.9
+      - 1.3
+      - 1.9000000000000001
+      - 2.5
+      - 3.0999999999999996
+      - 3.7
+      - 4.3
+      density_input:
+      - 0.0030880984590671194
+      - 0.00127302754932456
+      - 0.000155179270611096
+      - 2.1836603948268e-05
+      - 9.7877543938336e-06
+      - 5.079720634774399e-06
+      - 1.1119632365146398e-06
+      - 2.4995942391847194e-07
+      - 5.699198760966399e-07
+      - 4.6460859464399995e-07
+      - 3.5000514129847996e-07
+      cosmology: *id001
+      interpolation: log_cubic
+      extrapolation: linear
+      z_range:
+      - 0.0
+      - 4.6
+      normalize: true
+  bins:
+    edges:
+    - 0.05
+    - 0.05631884863216774
+    - 0.06267572378627495
+    - 0.0690708543040699
+    - 0.07550447040446007
+    - 0.08197680369179872
+    - 0.08848808716422285
+    - 0.09503855522204052
+    - 0.10162844367616986
+    - 0.10825798975662715
+    - 0.11492743212106782
+    - 0.12163701086337708
+    - 0.12838696752231304
+    - 0.13517754509020286
+    - 0.14200898802168926
+    - 0.14888154224253136
+    - 0.15579545515845705
+    - 0.16275097566407015
+    - 0.1697483541518099
+    - 0.1767878425209648
+    - 0.18386969418674126
+    - 0.19099416408938596
+    - 0.19816150870336302
+    - 0.20537198604658813
+    - 0.2126258556897156
+    - 0.2199233787654835
+    - 0.22726481797811382
+    - 0.2346504376127696
+    - 0.2420805035450695
+    - 0.249555283250658
+    - 0.25707504581483565
+    - 0.26464006194224443
+    - 0.2722506039666144
+    - 0.27990694586056586
+    - 0.2876093632454735
+    - 0.29535813340138795
+    - 0.30315353527701716
+    - 0.31099584949976933
+    - 0.3188853583858544
+    - 0.32682234595044735
+    - 0.33480709791791274
+    - 0.3428399017320902
+    - 0.3509210465666428
+    - 0.3590508233354659
+    - 0.36722952470316095
+    - 0.37545744509557055
+    - 0.3837348807103773
+    - 0.39206212952776753
+    - 0.4004394913211571
+    - 0.4088672676679843
+    - 0.41734576196056494
+    - 0.42587527941701575
+    - 0.43445612709224046
+    - 0.4430886138889849
+    - 0.45177305056895567
+    - 0.4605097497640085
+    - 0.4692990259874028
+    - 0.4781411956451229
+    - 0.48703657704726866
+    - 0.4959854904195151
+    - 0.504988257914639
+    - 0.5140452036241174
+    - 0.5231566535897942
+    - 0.5323229358156163
+    - 0.5415443802794428
+    - 0.5508213189449234
+    - 0.5601540857734488
+    - 0.5695430167361732
+    - 0.5789884498261082
+    - 0.5884907250702915
+    - 0.5980501845420265
+    - 0.6076671723731968
+    - 0.6173420347666552
+    - 0.6270751200086864
+    - 0.6368667784815447
+    - 0.6467173626760676
+    - 0.6566272272043654
+    - 0.6665967288125865
+    - 0.6766262263937604
+    - 0.6867160810007176
+    - 0.6968666558590859
+    - 0.7070783163803682
+    - 0.717351430175095
+    - 0.72768636706606
+    - 0.7380834991016318
+    - 0.7485432005691477
+    - 0.7590658480083885
+    - 0.7696518202251319
+    - 0.7803014983047918
+    - 0.7910152656261342
+    - 0.8017935078750804
+    - 0.81263661305859
+    - 0.8235449715186307
+    - 0.8345189759462275
+    - 0.8455590213956026
+    - 0.8566655052983936
+    - 0.8678388274779629
+    - 0.8790793901637906
+    - 0.8903875980059537
+    - 0.9017638580896934
+    - 0.9132085799500707
+    - 0.9247221755867081
+    - 0.9363050594786215
+    - 0.9479576485991417
+    - 0.9596803624309238
+    - 0.9714736229810503
+    - 0.9833378547962204
+    - 0.9952734849780354
+    - 1.007280943198373
+    - 1.0193606617148543
+    - 1.0315130753864068
+    - 1.0437386216889175
+    - 1.0560377407309818
+    - 1.068410875269747
+    - 1.080858470726851
+    - 1.0933809752044574
+    - 1.1059788395013879
+    - 1.1186525171293478
+    - 1.1314024643292542
+    - 1.1442291400876599
+    - 1.157133006153276
+    - 1.1701145270535958
+    - 1.1831741701116147
+    - 1.1963124054626566
+    - 1.2095297060712955
+    - 1.222826547748384
+    - 1.23620340916818
+    - 1.2496607718855812
+    - 1.263199120353458
+    - 1.2768189419400953
+    - 1.2905207269467351
+    - 1.3043049686252295
+    - 1.318172163195796
+    - 1.332122809864881
+    - 1.3461574108431305
+    - 1.3602764713634703
+    - 1.3744804996992919
+    - 1.3887700071827527
+    - 1.4031455082231816
+    - 1.4176075203255971
+    - 1.432156564109338
+    - 1.446793163326805
+    - 1.461517844882314
+    - 1.4763311388510676
+    - 1.4912335784982331
+    - 1.5062257002981418
+    - 1.5213080439536015
+    - 1.536481152415325
+    - 1.5517455719014763
+    - 1.5671018519173336
+    - 1.5825505452750699
+    - 1.5980922081136564
+    - 1.6137273999188797
+    - 1.629456683543486
+    - 1.6452806252274415
+    - 1.6611997946183163
+    - 1.6772147647917919
+    - 1.693326112272291
+    - 1.709534417053732
+    - 1.7258402626204097
+    - 1.7422442359679975
+    - 1.7587469276246797
+    - 1.7753489316724114
+    - 1.792050845768303
+    - 1.8088532711661376
+    - 1.8257568127380117
+    - 1.842762078996115
+    - 1.8598696821146325
+    - 1.8770802379517826
+    - 1.894394366071991
+    - 1.9118126897681895
+    - 1.9293358360842565
+    - 1.9469644358375908
+    - 1.964699123641819
+    - 1.982540537929641
+    - 2.000489320975814
+    - 2.0185461189202734
+    - 2.036711581791392
+    - 2.054986363529383
+    - 2.073371122009839
+    - 2.091866519067416
+    - 2.1104732205196584
+    - 2.129191896190968
+    - 2.1480232199367175
+    - 2.1669678696675074
+    - 2.186026527373572
+    - 2.2051998791493292
+    - 2.2244886152180787
+    - 2.243893429956852
+    - 2.263415021921405
+    - 2.2830540938713697
+    - 2.3028113527955525
+    - 2.322687509937382
+    - 2.342683280820514
+    - 2.362799385274593
+    - 2.3830365474611614
+    - 2.4033954958997317
+    - 2.42387696349401
+    - 2.4444816875582807
+    - 2.4652104098439516
+    - 2.4860638765662526
+    - 2.5070428384311008
+    - 2.5281480506621237
+    - 2.5493802730278494
+    - 2.5707402698690545
+    - 2.592228810126282
+    - 2.61384666736752
+    - 2.635594619816053
+    - 2.6574734503784723
+    - 2.6794839466728666
+    - 2.701626901057169
+    - 2.723903110657684
+    - 2.7463133773977835
+    - 2.768858508026776
+    - 2.7915393141489466
+    - 2.8143566122527757
+    - 2.8373112237403313
+    - 2.86040397495684
+    - 2.8836356972204316
+    - 2.907007226852068
+    - 2.930519405205653
+    - 2.9541730786983127
+    - 2.9779690988408722
+    - 3.0019083222685072
+    - 3.0259916107715803
+    - 3.050219831326669
+    - 3.0745938561277715
+    - 3.0991145626177072
+    - 3.1237828335197033
+    - 3.148599556869173
+    - 3.173565626045681
+    - 3.1986819398051107
+    - 3.2239494023120114
+    - 3.24936892317215
+    - 3.274941417465257
+    - 3.3006678057779695
+    - 3.326549014236967
+    - 3.3525859745423183
+    - 3.3787796240010133
+    - 3.4051309055607115
+    - 3.4316407678436853
+    - 3.4583101651809676
+    - 3.4851400576467144
+    - 3.5121314110927537
+    - 3.539285197183368
+    - 3.566602393430265
+    - 3.5940839832277707
+    - 3.621730955888231
+    - 3.6495443066776234
+    - 3.6775250368513888
+    - 3.705674153690473
+    - 3.7339926705375905
+    - 3.7624816068337035
+    - 3.7911419881547186
+    - 3.8199748462484076
+    - 3.8489812190715504
+    - 3.8781621508273005
+    - 3.9075186920027747
+    - 3.9370518994068693
+    - 3.9667628362083063
+    - 3.996652571973903
+    - 4.026722182707079
+    - 4.0569727508865885
+    - 4.087405365505493
+    - 4.118021122110358
+    - 4.148821122840694
+    - 4.179806476468635
+    - 4.210978298438852
+    - 4.242337710908706
+    - 4.273885842788647
+    - 4.30562382978285
+    - 4.337552814430108
+    - 4.36967394614495
+    - 4.401988381259031
+    - 4.43449728306275
+    - 4.467201821847131
+    - 4.500103174945954
+    - 4.533202526778134
+    - 4.5665010688903624
+    - 4.6
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.003
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0
+- role: lens
+  scenario: powerfull26
+  sample: sample_2
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_precision_range:
+      - 0.003
+      - 0.01
+      precision_definition: sigma_z / (1 + z)
+      observed_redshift_range:
+      - 0.05
+      - 4.6
+    number_density:
+      n_gal_arcmin2: 0.7055771747085553
+      fraction_mode: parent
+    redshift_distribution:
+      reference: v28
+      interpolation: log_cubic
+      density_unit: Mpc^-3
+      reference_cosmology: powerfull26
+  nz:
+    model: comoving_density
+    params:
+      z_input:
+      - 0.1
+      - 0.30000000000000004
+      - 0.5
+      - 0.7
+      - 0.9
+      - 1.3
+      - 1.9000000000000001
+      - 2.5
+      - 3.0999999999999996
+      - 3.7
+      - 4.3
+      density_input:
+      - 0.0038097904760807997
+      - 0.0026513663801017596
+      - 0.0008734641579307199
+      - 0.000290225502120952
+      - 0.00013318779713127998
+      - 1.5486953154799998e-05
+      - 2.4872046766608794e-06
+      - 1.1863006116576798e-06
+      - 1.0159441269548798e-06
+      - 3.314207975127199e-07
+      - 2.1031282384218398e-07
+      cosmology: *id001
+      interpolation: log_cubic
+      extrapolation: linear
+      z_range:
+      - 0.0
+      - 4.6
+      normalize: true
+  bins:
+    edges:
+    - 0.05
+    - 0.07113459415044465
+    - 0.09269458931984542
+    - 0.11468854805857087
+    - 0.13712520526558625
+    - 0.16001347165751878
+    - 0.1833624373075473
+    - 0.2071813752555245
+    - 0.23147974519076353
+    - 0.25626719720895363
+    - 0.2815535756446945
+    - 0.30734892298117233
+    - 0.33366348383853217
+    - 0.36050770904252794
+    - 0.38789225977506603
+    - 0.415828011808294
+    - 0.44432605982391205
+    - 0.47339772181942563
+    - 0.503054543603086
+    - 0.5333083033793078
+    - 0.5641710164263825
+    - 0.5956549398683444
+    - 0.6277725775428866
+    - 0.66053668496726
+    - 0.6939602744041247
+    - 0.7280566200293694
+    - 0.76283926320395
+    - 0.7983220178518398
+    - 0.8345189759462275
+    - 0.8714445131061446
+    - 0.9091132943057396
+    - 0.9475402796984731
+    - 0.9867407305585401
+    - 1.0267302153418854
+    - 1.067524615869213
+    - 1.1091401336334505
+    - 1.1515932962341724
+    - 1.1949009639415307
+    - 1.2390803363923153
+    - 1.2841489594207847
+    - 1.3301247320269924
+    - 1.3770259134853773
+    - 1.4248711305964283
+    - 1.4736793850843188
+    - 1.523470061143441
+    - 1.5742629331368359
+    - 1.6260781734495784
+    - 1.6789363605002428
+    - 1.7328584869136163
+    - 1.7878659678579187
+    - 1.8439806495498363
+    - 1.901224817930744
+    - 1.959621207517567
+    - 2.0191930104317883
+    - 2.0799638856102023
+    - 2.141957968201058
+    - 2.2051998791493292
+    - 2.2697147349749245
+    - 2.3355281577477087
+    - 2.4026662852633067
+    - 2.4711557814237266
+    - 2.5410238468269264
+    - 2.612298229569529
+    - 2.685007236266978
+    - 2.7591797432955056
+    - 2.834845208260385
+    - 2.912033681695014
+    - 2.9907758189954836
+    - 3.071102892595367
+    - 3.1530468043855615
+    - 3.2366400983841226
+    - 3.321915973661122
+    - 3.408908297523647
+    - 3.4976516189662092
+    - 3.5881811823918666
+    - 3.680532941609542
+    - 3.77474357411307
+    - 3.8708504956476633
+    - 3.9688918750695725
+    - 4.068906649504846
+    - 4.170934539813203
+    - 4.275016066363173
+    - 4.381192565124754
+    - 4.489506204085993
+    - 4.6
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.01
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0
+- role: lens
+  scenario: powerfull26
+  sample: sample_3
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_precision_range:
+      - 0.01
+      - 0.03
+      precision_definition: sigma_z / (1 + z)
+      observed_redshift_range:
+      - 0.05
+      - 4.6
+    number_density:
+      n_gal_arcmin2: 1.331004316497176
+      fraction_mode: parent
+    redshift_distribution:
+      reference: v28
+      interpolation: log_cubic
+      density_unit: Mpc^-3
+      reference_cosmology: powerfull26
+  nz:
+    model: comoving_density
+    params:
+      z_input:
+      - 0.1
+      - 0.30000000000000004
+      - 0.5
+      - 0.7
+      - 0.9
+      - 1.3
+      - 1.9000000000000001
+      - 2.5
+      - 3.0999999999999996
+      - 3.7
+      - 4.3
+      density_input:
+      - 0.004150503445486399
+      - 0.0026544637707327195
+      - 0.0011212554084075199
+      - 0.0009106328455022399
+      - 0.0006318676887158399
+      - 6.566468137635199e-05
+      - 2.15888126977912e-06
+      - 6.2567290745392e-07
+      - 4.4292686022727996e-07
+      - 5.9779639177528e-07
+      - 2.1031282384218398e-07
+      cosmology: *id001
+      interpolation: log_cubic
+      extrapolation: linear
+      z_range:
+      - 0.0
+      - 4.6
+      normalize: true
+  bins:
+    edges:
+    - 0.05
+    - 0.11468854805857087
+    - 0.1833624373075473
+    - 0.25626719720895363
+    - 0.33366348383853217
+    - 0.415828011808294
+    - 0.503054543603086
+    - 0.5956549398683444
+    - 0.6939602744041247
+    - 0.7983220178518398
+    - 0.9091132943057396
+    - 1.0267302153418858
+    - 1.1515932962341724
+    - 1.2841489594207847
+    - 1.4248711305964283
+    - 1.5742629331368359
+    - 1.7328584869136163
+    - 1.901224817930744
+    - 2.0799638856102027
+    - 2.2697147349749245
+    - 2.4711557814237266
+    - 2.685007236266978
+    - 2.9120336816950148
+    - 3.1530468043855624
+    - 3.408908297523647
+    - 3.680532941609542
+    - 3.9688918750695725
+    - 4.2750160663631736
+    - 4.6
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.03
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0
+- role: lens
+  scenario: powerfull26
+  sample: sample_4
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_precision_range:
+      - 0.03
+      - 0.1
+      precision_definition: sigma_z / (1 + z)
+      observed_redshift_range:
+      - 0.05
+      - 4.6
+    number_density:
+      n_gal_arcmin2: 2.543610947533294
+      fraction_mode: parent
+    redshift_distribution:
+      reference: v28
+      interpolation: log_cubic
+      density_unit: Mpc^-3
+      reference_cosmology: powerfull26
+  nz:
+    model: comoving_density
+    params:
+      z_input:
+      - 0.1
+      - 0.30000000000000004
+      - 0.5
+      - 0.7
+      - 0.9
+      - 1.3
+      - 1.9000000000000001
+      - 2.5
+      - 3.0999999999999996
+      - 3.7
+      - 4.3
+      density_input:
+      - 0.0070930245448984
+      - 0.0039956339139384
+      - 0.0016571039875635997
+      - 0.0015332083623251999
+      - 0.0012854171118484
+      - 0.00024655229422441597
+      - 2.4004777389939998e-05
+      - 2.4376464265655197e-06
+      - 7.6195809521616e-07
+      - 5.9779639177528e-07
+      - 4.212451258105599e-07
+      cosmology: *id001
+      interpolation: log_cubic
+      extrapolation: linear
+      z_range:
+      - 0.0
+      - 4.6
+      normalize: true
+  bins:
+    edges:
+    - 0.05
+    - 0.26464006194224443
+    - 0.5231566535897942
+    - 0.8345189759462277
+    - 1.2095297060712955
+    - 1.6611997946183163
+    - 2.2051998791493292
+    - 2.86040397495684
+    - 3.6495443066776234
+    - 4.6
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.1
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0
+- role: lens
+  scenario: powerfull26
+  sample: sample_5
+  kind: photoz
+  sample_properties:
+    selection:
+      redshift_precision_range:
+      - 0.1
+      - 0.2
+      precision_definition: sigma_z / (1 + z)
+      observed_redshift_range:
+      - 0.05
+      - 4.6
+    number_density:
+      n_gal_arcmin2: 1.6758389460044
+      fraction_mode: parent
+    redshift_distribution:
+      reference: v28
+      interpolation: log_cubic
+      density_unit: Mpc^-3
+      reference_cosmology: powerfull26
+  nz:
+    model: comoving_density
+    params:
+      z_input:
+      - 0.1
+      - 0.30000000000000004
+      - 0.5
+      - 0.7
+      - 0.9
+      - 1.3
+      - 1.9000000000000001
+      - 2.5
+      - 3.0999999999999996
+      - 3.7
+      - 4.3
+      density_input:
+      - 0.004615112040130399
+      - 0.0023292377544819197
+      - 0.0010128467363239198
+      - 0.0007743476577399999
+      - 0.00056682248546568
+      - 0.00022734847231246395
+      - 7.8363982963288e-05
+      - 1.6756883313493598e-05
+      - 9.2611979865704e-06
+      - 2.9146445837333595e-06
+      - 6.3186768871584e-07
+      cosmology: *id001
+      interpolation: log_cubic
+      extrapolation: linear
+      z_range:
+      - 0.0
+      - 4.6
+      normalize: true
+  bins:
+    edges:
+    - 0.05
+    - 0.4675369494203163
+    - 1.051109236108465
+    - 1.8667415155109075
+    - 3.0067134270947147
+    - 4.6
+  normalize_bins: true
+  uncertainties:
+    scatter_scale: 0.2
+    mean_offset: 0.0
+    mean_scale: 1.0
+    outlier_frac: 0.0

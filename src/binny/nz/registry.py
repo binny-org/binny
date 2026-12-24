@@ -16,6 +16,7 @@ from typing import Any
 import numpy as np
 
 from binny.nz.models import (
+    comoving_density_distribution,
     gamma_distribution,
     gaussian_distribution,
     gaussian_mixture_distribution,
@@ -98,6 +99,7 @@ _MODELS: dict[str, DistFunc] = {
     "lognormal": lognormal_distribution,
     "tophat": tophat_distribution,
     "volume_limited": volume_limited_distribution,
+    "comoving_density": comoving_density_distribution,
     "shifted_smail": shifted_smail_distribution,
     "skew_normal": skew_normal_distribution,
     "student_t": student_t_distribution,

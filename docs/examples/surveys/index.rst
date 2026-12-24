@@ -20,7 +20,7 @@ List all available surveys:
 
 .. code-block:: text
 
-   ['4most', 'des', 'desi', 'euclid', 'hsc', 'kids', 'lsst', 'roman']
+   ['4most', 'des', 'desi', 'euclid', 'hsc', 'kids', 'lsst', 'roman', 'spherex']
 
 Inspect the available presets for any survey:
 
@@ -74,6 +74,7 @@ Survey examples
    kids
    lsst
    roman
+   spherex
 
 
 Optional analysis metadata

@@ -2,6 +2,7 @@
 
 from binny.nz.extent import nz_grid, nz_upper_bound
 from binny.nz.models import (
+    comoving_density_distribution,
     gamma_distribution,
     gaussian_distribution,
     gaussian_mixture_distribution,
@@ -30,6 +31,7 @@ from binny.utils.io import load_nz
 
 __all__ = [
     "available_models",
+    "comoving_density_distribution",
     "gamma_distribution",
     "gaussian_distribution",
     "gaussian_mixture_distribution",

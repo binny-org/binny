@@ -45,6 +45,10 @@ At present, the following models are implemented:
 - ``skew_normal``
 - ``student_t``
 - ``tophat``
+- ``mixture``
+- ``tabulated``
+- ``volume_limited``
+- ``comoving_density``
 - ``luminosity_function``
 
 These models are exposed through the parent-distribution registry and
@@ -217,6 +221,57 @@ Taken together, these models allow Binny to cover three broad use cases:
 - survey-like baseline populations,
 - flexible alternatives with skewness or multiple components,
 - and deliberately simple toy models for controlled tests.
+
+
+Population-weighted mixtures
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The ``mixture`` model combines registered redshift distributions
+using relative population weights:
+
+.. math::
+
+   n(z)=\sum_i \frac{w_i}{\sum_j w_j}
+   \frac{n_i(z)}{\int n_i(z')\,\mathrm{d}z'}.
+
+Each component is normalized independently. The resulting mixture
+is always normalized to unit integral on the supplied grid.
+
+
+Tabulated distributions
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The ``tabulated`` model supports linear, cubic and log-cubic
+interpolation. Log-cubic interpolation requires strictly positive
+input values.
+
+Outside the native support, the distribution is zero by default.
+Linear extrapolation requires an explicit finite ``z_range`` and
+uses endpoint slopes in the interpolation space.
+
+
+Cosmology-dependent distributions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A comoving number density is converted to an angular redshift
+distribution through
+
+.. math::
+
+   \frac{\mathrm{d}N}{\mathrm{d}z\,\mathrm{d}\Omega}
+   =
+   \bar{n}_{\mathrm{com}}(z)
+   \frac{c D_M^2(z)}{H(z)}.
+
+The ``volume_limited`` model assumes constant comoving density
+within a finite redshift interval.
+
+The ``comoving_density`` model accepts redshift-dependent
+densities in :math:`\mathrm{Mpc}^{-3}`, supporting step, linear,
+cubic and log-cubic interpolation.
+
+Both models accept a cosmology object, cosmological parameters
+or a custom volume-weight function.
 
 
 Choosing a model in practice

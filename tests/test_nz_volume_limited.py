@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from binny.nz import (
+    comoving_density_distribution,
     nz_model,
     nz_upper_bound,
     volume_limited_distribution,
@@ -141,3 +142,153 @@ def test_volume_limited_cosmology_mapping():
 def test_volume_limited_invalid_extent():
     with pytest.raises(ValueError):
         nz_upper_bound("volume_limited", zmin=-0.1, zmax=1.0)
+
+
+@pytest.mark.parametrize("interpolation", ["linear", "cubic", "log_cubic"])
+def test_comoving_density_constant_matches_volume_limited(interpolation):
+    z = np.linspace(0.0, 3.0, 1001)
+
+    def backend(x):
+        return x**2
+
+    expected = volume_limited_distribution(z, 0.5, 2.0, volume_weight_fn=backend)
+
+    result = comoving_density_distribution(
+        z,
+        [0.5, 1.0, 1.5, 2.0],
+        [1.0, 1.0, 1.0, 1.0],
+        interpolation=interpolation,
+        volume_weight_fn=backend,
+    )
+
+    np.testing.assert_allclose(result, expected)
+
+
+def test_comoving_density_step():
+    result = comoving_density_distribution(
+        [-1.0, 0.0, 0.5, 1.0, 1.5, 2.0, 3.0],
+        [0.0, 1.0, 2.0],
+        [2.0, 3.0],
+        interpolation="step",
+        volume_weight_fn=lambda z: z**2,
+    )
+
+    np.testing.assert_allclose(result, [0.0, 0.0, 0.5, 3.0, 6.75, 12.0, 0.0])
+
+
+def test_comoving_density_linear():
+    z = np.linspace(0.0, 2.0, 101)
+
+    result = comoving_density_distribution(
+        z,
+        [0.0, 1.0, 2.0],
+        [1.0, 2.0, 3.0],
+        volume_weight_fn=lambda x: x**2,
+    )
+
+    np.testing.assert_allclose(result, (1.0 + z) * z**2)
+
+
+@pytest.mark.parametrize("interpolation", ["linear", "cubic", "log_cubic", "step"])
+def test_comoving_density_normalization(interpolation):
+    z = np.linspace(0.0, 2.0, 1001)
+    nodes = [0.0, 1.0, 2.0]
+    densities = [1.0, 2.0] if interpolation == "step" else [1.0, 2.0, 3.0]
+
+    result = comoving_density_distribution(
+        z,
+        nodes,
+        densities,
+        interpolation=interpolation,
+        volume_weight_fn=lambda x: x**2,
+        normalize=True,
+    )
+
+    assert np.trapezoid(result, z) == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize(
+    "nodes,densities",
+    [
+        ([0.0, 1.0, 2.0], [1.0]),
+        ([0.0, 1.0, 1.0], [1.0, 2.0]),
+        ([0.0, 1.0, 2.0], [-1.0, 2.0]),
+        ([0.0, 1.0, 2.0], [np.nan, 2.0]),
+        ([-1.0, 0.0, 1.0], [1.0, 2.0]),
+    ],
+)
+def test_comoving_density_invalid_step_inputs(nodes, densities):
+    with pytest.raises(ValueError):
+        comoving_density_distribution(
+            [0.5],
+            nodes,
+            densities,
+            interpolation="step",
+            volume_weight_fn=lambda z: z**2,
+        )
+
+
+def test_comoving_density_registry():
+    result = nz_model(
+        "comoving_density",
+        [0.5, 1.0],
+        z_input=[0.0, 1.0],
+        density_input=[2.0, 2.0],
+        volume_weight_fn=lambda z: z**2,
+    )
+
+    np.testing.assert_allclose(result, [0.5, 2.0])
+
+
+def test_comoving_density_ccl_volume_element():
+    ccl = pytest.importorskip("pyccl")
+
+    cosmo = ccl.CosmologyVanillaLCDM()
+    z = np.linspace(0.1, 4.6, 1001)
+    a = 1.0 / (1.0 + z)
+
+    density = 1.0e-3 * np.exp(-z)
+
+    result = comoving_density_distribution(
+        z,
+        z,
+        density,
+        cosmo=cosmo,
+    )
+
+    distance = ccl.comoving_angular_distance(cosmo, a)
+    expansion = ccl.h_over_h0(cosmo, a)
+    hubble_distance = ccl.physical_constants.CLIGHT_HMPC / cosmo["h"]
+
+    expected = density * hubble_distance * distance**2 / expansion
+
+    np.testing.assert_allclose(result, expected, rtol=1.0e-5)
+
+
+def test_comoving_density_extrapolation():
+    z = np.linspace(0.0, 4.0, 1001)
+    nodes = np.array([1.0, 2.0, 3.0])
+
+    result = comoving_density_distribution(
+        z,
+        nodes,
+        np.exp(-nodes),
+        interpolation="log_cubic",
+        extrapolation="linear",
+        z_range=(0.0, 4.0),
+        volume_weight_fn=lambda x: x**2,
+    )
+
+    np.testing.assert_allclose(result, np.exp(-z) * z**2)
+
+
+def test_comoving_density_scalar():
+    result = comoving_density_distribution(
+        0.5,
+        [0.0, 1.0],
+        [2.0, 2.0],
+        volume_weight_fn=lambda x: x**2,
+    )
+
+    assert np.shape(result) == ()
+    assert result == pytest.approx(0.5)
