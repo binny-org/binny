@@ -1,9 +1,32 @@
 LSST survey
 ===========
 
-The example below shows the LSST survey preset included with Binny.
-It defines tomographic configurations for **lens** and **source**
-samples for both **year 1** and **year 10**.
+Binny provides analytical LSST forecast configurations for lens
+and source galaxy samples in Year 1 and Year 10, together with
+a catalogue-derived source population from Data Preview 2 (DP2).
+
+The analytical configurations are intended for forecasting and
+do not represent calibrated observational redshift distributions.
+
+Available presets
+-----------------
+
+.. list-table:: Available LSST galaxy samples
+   :header-rows: 1
+   :class: binny-table compact-table
+
+   * - Configuration
+     - Role
+     - Origin
+   * - Year 1
+     - Lens and source
+     - Analytical forecast
+   * - Year 10
+     - Lens and source
+     - Analytical forecast
+   * - ``dp2_r24p5``
+     - Source
+     - Catalogue-derived parent distribution
 
 .. dropdown:: Show LSST YAML preset
    :icon: code
@@ -14,8 +37,33 @@ samples for both **year 1** and **year 10**.
       :caption: LSST survey configuration
 
 
-Visualizing the preset
-----------------------
+Loading a preset
+----------------
+
+The analytical presets are selected using the survey year and role.
+
+.. code-block:: python
+
+   from binny.surveys import build_survey_tomography
+
+   source = build_survey_tomography(
+       "lsst",
+       year="1",
+       role="source",
+   )
+
+The catalogue-derived DP2 population is selected separately:
+
+.. code-block:: python
+
+   source_dp2 = build_survey_tomography(
+       "lsst",
+       sample="dp2_r24p5",
+       role="source",
+   )
+
+Tomographic redshift distributions
+----------------------------------
 
 The figure below loads the LSST preset directly through Binny, constructs
 the corresponding tomographic bins, and plots the resulting redshift
@@ -194,8 +242,8 @@ distributions for lens and source samples in years 1 and 10.
 Population statistics
 ---------------------
 
-Angular number densities: LSST
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Analytical forecast populations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Angular number densities can be allocated using either the parent
 population or selected population convention.
@@ -270,3 +318,13 @@ in the survey configuration.
    print(population["fraction_mode"])
    print(population["angular_density_total"])
    print(population["angular_density_per_bin"])
+
+Data provenance and licensing
+-----------------------------
+
+The LSST DP2 redshift distribution is derived from a
+magnitude-selected and masked sample. Its provenance
+and redistribution permissions remain under review.
+
+See the :download:`survey data provenance and licensing documentation
+<../../../src/binny/surveys/data/README.md>` for further information.

@@ -2,6 +2,33 @@
 
 ## Unreleased
 
+### Euclid survey support
+
+- Add Euclid DR1-like and DR3-like simulation benchmark presets
+  while retaining the nominal analytical forecast configurations.
+- Include six-bin and thirteen-bin photometric redshift distributions,
+  preserving original numerical values.
+- Support the shared DR3-like photometric lens and source population.
+- Add reproducible data download, checksum verification, extraction
+  and preset generation tools.
+- Include published galaxy number densities, galaxy bias and
+  nuisance parameter metadata.
+- Support population-weighted parent reconstruction and custom
+  tomographic binning.
+- Document simulation provenance, CC BY 4.0 licensing, grid
+  conventions and scientific references.
+- Add Euclid tomography examples and population statistics
+  regression tests.
+
+### Survey documentation
+
+- Harmonize the structure and terminology of all seven survey
+  example pages.
+- Standardize survey-specific data provenance, licensing and
+  acknowledgment documentation.
+- Distinguish analytical forecasts, simulation benchmarks and
+  observational redshift distributions.
+
 ### HSC survey support
 
 - Add HSC Y1 and Y3 source galaxy presets and the HSC Y3 SDSS/BOSS

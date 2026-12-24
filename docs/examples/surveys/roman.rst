@@ -1,11 +1,32 @@
 Roman survey
 ============
 
-Binny also includes a Roman-inspired survey preset based on the
-Wenzl22 HLS and wide survey configurations.
+Binny provides analytical Roman forecast configurations based on
+the Wenzl22 High Latitude Survey (HLS) and wide survey scenarios.
 
-The preset contains photometric **lens** and **source** samples for
-the optimistic HLS, conservative HLS, and wide Roman scenarios.
+These configurations describe photometric lens and source
+populations for forecasting rather than calibrated observational
+redshift distributions.
+
+Available presets
+-----------------
+
+.. list-table:: Available Roman galaxy samples
+   :header-rows: 1
+   :class: binny-table compact-table
+
+   * - Scenario
+     - Role
+     - Origin
+   * - ``hls_optimistic``
+     - Lens and source
+     - Analytical forecast
+   * - ``hls_conservative``
+     - Lens and source
+     - Analytical forecast
+   * - ``wide``
+     - Lens and source
+     - Analytical forecast
 
 .. dropdown:: Show Roman YAML preset
    :icon: code
@@ -16,8 +37,27 @@ the optimistic HLS, conservative HLS, and wide Roman scenarios.
       :caption: Roman survey configuration
 
 
-Visualizing the preset
-----------------------
+Loading a preset
+----------------
+
+The Roman forecast configurations are selected using the scenario
+and galaxy sample role.
+
+.. code-block:: python
+
+   from binny.surveys import build_survey_tomography
+
+   source = build_survey_tomography(
+       "roman",
+       scenario="hls_optimistic",
+       role="source",
+   )
+
+The same interface supports ``hls_conservative`` and ``wide``,
+with either ``role="lens"`` or ``role="source"``.
+
+Tomographic redshift distributions
+----------------------------------
 
 The figure below loads the Roman preset directly through Binny and
 visualizes the resulting photometric lens and source tomographic bins.

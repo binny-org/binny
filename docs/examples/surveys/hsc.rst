@@ -1,5 +1,5 @@
-HSC
-===
+HSC survey
+==========
 
 Binny provides the released tomographic redshift distributions
 from the Hyper Suprime-Cam Subaru Strategic Program (HSC-SSP),
@@ -44,6 +44,42 @@ separately by Binny.
 The quoted source survey areas correspond to the respective
 cosmic shear analyses. The HSC source footprint should not
 be interpreted as the footprint of the SDSS/BOSS lens sample.
+
+Available presets
+-----------------
+
+.. code-block:: python
+
+   from pprint import pprint
+   from binny.surveys import list_survey_presets
+
+   pprint(list_survey_presets("hsc"))
+
+Loading a preset
+----------------
+
+The released distributions can be loaded directly without
+specifying a parametric redshift distribution or photometric
+redshift uncertainty model.
+
+.. code-block:: python
+
+   from binny.surveys import build_survey_tomography
+
+   result = build_survey_tomography(
+       "hsc",
+       year="y3",
+       role="source",
+       include_tomo_metadata=True,
+       include_survey_metadata=True,
+   )
+
+   z = result.z
+   nz = result.nz
+   bins = result.bins
+
+Each tomographic distribution is normalized independently
+by default.
 
 Redshift calibration
 --------------------
@@ -167,44 +203,8 @@ selected FITS extensions are retained in the survey metadata.
 The full cosmological data vectors, covariance matrices and
 original FITS products are not distributed with Binny.
 
-Available presets
------------------
-
-.. code-block:: python
-
-   from pprint import pprint
-   from binny.surveys import list_survey_presets
-
-   pprint(list_survey_presets("hsc"))
-
-Loading the released tomography
--------------------------------
-
-The released distributions can be loaded directly without
-specifying a parametric redshift distribution or photometric
-redshift uncertainty model.
-
-.. code-block:: python
-
-   from binny.surveys import build_survey_tomography
-
-   result = build_survey_tomography(
-       "hsc",
-       year="y3",
-       role="source",
-       include_tomo_metadata=True,
-       include_survey_metadata=True,
-   )
-
-   z = result.z
-   nz = result.nz
-   bins = result.bins
-
-Each tomographic distribution is normalized independently
-by default.
-
-Released tomographic redshift distributions
--------------------------------------------
+Tomographic redshift distributions
+----------------------------------
 
 .. plot::
    :include-source: False
@@ -1519,60 +1519,6 @@ These quantities are descriptive metadata. Binny does not
 automatically apply analysis scale cuts, remove tomographic
 bins or exclude correlation combinations.
 
-Data provenance and CosmoSIS validation
----------------------------------------
-
-The HSC Year 3 source distributions were independently
-cross-validated against the HSC cosmic shear data distributed
-through the
-`CosmoSIS Standard Library
-<https://github.com/joezuntz/cosmosis-standard-library>`_.
-
-The comparison used the file
-
-``likelihood/hsc_cosmic_shear/hsc_y3_fourier_shear.sacc``
-
-from repository commit
-``a51c641cbd028f6d71629bd4072d2d0f6c6901c7``.
-
-All four source redshift grids and distribution arrays were
-found to be numerically identical to those extracted from
-the Zhang et al. tomographic data product.
-
-The CosmoSIS product is an independent validation source,
-rather than the primary extraction source.
-
-The exact upstream repository commits, file names and
-SHA-256 checksums are retained in the packaged provenance
-metadata.
-
-Acknowledgments and usage
--------------------------
-
-Binny is an open-source scientific software project developed
-for non-commercial research, education, reproducibility and
-cosmological forecasting.
-
-We gratefully acknowledge the HSC Collaboration, the Subaru
-Telescope, the SDSS/BOSS collaborations, the authors of the
-original cosmological analyses, and the CosmoSIS developers
-and maintainers for making these scientific products and
-software available.
-
-Binny does not claim ownership or authorship of the original
-scientific data.
-
-Users should cite the original scientific publications and
-include the acknowledgments appropriate to the corresponding
-data releases.
-
-The original data remain subject to their respective upstream
-terms. Binny's software license applies separately to its
-software and does not supersede those terms.
-
-Explicit redistribution permission for the extracted numerical
-products has not been independently established.
-
 References
 ----------
 
@@ -1592,3 +1538,16 @@ References
   <https://github.com/ztq1996/hscy3-data-sharing>`_.
 * `CosmoSIS Standard Library
   <https://github.com/joezuntz/cosmosis-standard-library>`_.
+
+Data provenance and licensing
+-----------------------------
+
+The HSC distributions originate from the publicly available
+HSC cosmology data products. The Y3 source distributions were
+independently cross-validated against the CosmoSIS Standard
+Library and found to be numerically identical.
+Explicit redistribution permission has not been independently
+established.
+
+* :download:`Detailed data provenance <../../../src/binny/surveys/data/hsc/README.md>`.
+* :download:`Data licensing and redistribution <../../../src/binny/surveys/data/hsc/LICENSING.md>`.

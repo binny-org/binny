@@ -8,34 +8,7 @@ Year 6 (Y6) cosmology data products.
 The presets use the released lens and source distributions directly,
 rather than approximating them with analytical redshift models.
 
-Data provenance
----------------
-
-The Y1 and Y3 data products are retrieved directly from the DES
-public data server. The nominal Y6 cosmology data product is
-retrieved from a pinned revision of the CosmoSIS standard library.
-
-Only the extracted redshift distributions and their provenance
-metadata are included in the local preset data directory.
-The original Flexible Image Transport System (FITS) files,
-covariance matrices and measured correlation functions are
-not included.
-
-* `DES Y1 data <https://desdr-server.ncsa.illinois.edu/despublic/y1a1_files/>`_
-* `DES Y3 data <https://desdr-server.ncsa.illinois.edu/despublic/y3a2_files/>`_
-* `DES Y6 key products <https://des.ncsa.illinois.edu/releases/y6a2/Y6key-products>`_
-* `Y6 FITS download source <https://github.com/joezuntz/cosmosis-standard-library/blob/a51c641cbd028f6d71629bd4072d2d0f6c6901c7/likelihood/des-y6/3x2pt/3x2pt_2025-07-28-20h_UNBLINDED_wmask_nob2.fits>`_
-* `DES acknowledgments <https://des.ncsa.illinois.edu/thanks>`_
-* `DES data access <https://www.darkenergysurvey.org/the-des-project/data-access/>`_
-
-Data credit: DES Collaboration.
-
-Users should consult the official DES release information for
-data-use, citation, acknowledgment and redistribution conditions.
-Redistribution permissions for the extracted tables have not
-yet been independently verified.
-
-Available samples
+Available presets
 -----------------
 
 .. list-table:: DES tomographic samples
@@ -110,8 +83,8 @@ The distributions describe calibrated true redshifts for galaxies
 assigned to the corresponding tomographic selections.
 No additional photometric redshift convolution is applied.
 
-Downloading the original data
------------------------------
+Data access and reproducibility
+-------------------------------
 
 The public downloader retrieves the original FITS products
 and verifies their SHA-256 checksums.
@@ -145,8 +118,8 @@ The extraction preserves the original redshift coordinates
 and distribution values. Normalization is performed separately
 when constructing the tomography.
 
-Visualizing the redshift distributions
---------------------------------------
+Tomographic redshift distributions
+----------------------------------
 
 The following figure shows all 29 released DES tomographic
 distributions across the three releases.
@@ -331,8 +304,8 @@ distributions across the three releases.
 
       plt.tight_layout()
 
-Parent distributions
---------------------
+Parent redshift distributions
+-----------------------------
 
 The Y1 and Y3 FITS products provide per-bin ``NGAL`` values.
 Binny uses these as relative weights when constructing the
@@ -541,8 +514,8 @@ calibrated population-weighted parent distribution.
       plt.tight_layout()
 
 
-Custom tomography
------------------
+Custom tomographic binning
+--------------------------
 
 Binny supports flexible tomographic binning of DES galaxy
 populations using parent distributions reconstructed from the
@@ -904,8 +877,8 @@ An explicit parent model may alternatively be supplied through
 the ``nz`` override. Population weights and an explicit parent
 model cannot be supplied simultaneously.
 
-Survey metadata
----------------
+Survey properties
+-----------------
 
 The observational metadata and its provenance are available
 from the tomography specification.
@@ -988,8 +961,8 @@ Section 3.4 and Table 2.
 These areas describe different selections and must not
 be used interchangeably.
 
-Analysis choices
-----------------
+Analysis metadata
+-----------------
 
 The released distributions do not themselves specify the
 complete cosmological analysis configuration.
@@ -1107,3 +1080,16 @@ shape catalogue.
 
 The statistical definitions of the original FITS header quantities
 remain unverified.
+
+Data provenance and licensing
+-----------------------------
+
+The DES distributions originate from the public Y1, Y3 and Y6
+cosmology data products of the Dark Energy Survey Collaboration.
+The Y6 product is obtained through the CosmoSIS Standard Library.
+Explicit redistribution permission has not been independently
+verified.
+
+* :download:`Detailed data provenance <../../../src/binny/surveys/data/des/README.md>`.
+* :download:`Data licensing and redistribution <../../../src/binny/surveys/data/des/LICENSING.md>`.
+* :download:`Required acknowledgments <../../../src/binny/surveys/data/des/ACKNOWLEDGMENTS.md>`.

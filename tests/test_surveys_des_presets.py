@@ -184,6 +184,7 @@ def test_des_packaged_data_inventory():
     attribution = {
         DATA / "ACKNOWLEDGMENTS.md",
         DATA / "LICENSING.md",
+        DATA / "README.md",
     }
 
     assert attribution <= paths

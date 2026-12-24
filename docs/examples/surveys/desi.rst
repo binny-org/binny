@@ -9,19 +9,7 @@ version v1.5.
 The distributions cover six tracer selections in both the North
 Galactic Cap (NGC) and South Galactic Cap (SGC).
 
-Data provenance
----------------
-
-The original tables are distributed under the Creative Commons
-Attribution 4.0 International (CC BY 4.0) licence.
-
-The files retain their original DESI filenames and contents.
-
-* `DESI DR1 documentation <https://data.desi.lbl.gov/doc/releases/dr1/>`_
-* `Official catalogue directory <https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/>`_
-* `DESI acknowledgements <https://data.desi.lbl.gov/doc/acknowledgments/>`_
-
-Available samples
+Available presets
 -----------------
 
 .. list-table:: DESI DR1 (catalogue v1.5)
@@ -120,8 +108,8 @@ tabulated weighted counts at their redshift centres and normalizing
 the resulting curve. The native tables have uniform redshift-bin
 widths within each sample.
 
-Downloading the original data
------------------------------
+Data access and reproducibility
+-------------------------------
 
 The public downloader retrieves the original DESI table and verifies
 its SHA-256 checksum.
@@ -145,8 +133,8 @@ All supported tables can also be downloaded from the command line:
    python -m binny.surveys.scripts.download_desi \
        --all --output-dir data
 
-Visualizing the redshift distributions
---------------------------------------
+Parent redshift distributions
+-----------------------------
 
 The following figure shows the interpolated, normalized redshift
 distributions for all twelve DESI DR1 samples using the Binny
@@ -324,39 +312,8 @@ survey presets.
       plt.suptitle("DESI DR1 redshift distributions", fontsize=16)
       plt.tight_layout(rect=(0, 0, 1, 0.97))
 
-Survey metadata
----------------
-
-The sample properties are available directly from the tomography result.
-
-.. code-block:: python
-
-   properties = lens.spec["sample_properties"]
-
-   print(properties["survey_area_deg2"])
-   print(properties["effective_area_deg2"])
-   print(properties["f_sky"])
-   print(properties["f_sky_effective"])
-   print(properties["total_weighted_count"])
-   print(properties["mean_comoving_density_h3_mpc3"])
-
-The nominal and effective survey areas are taken directly from the
-original DESI table headers.
-
-The sky fractions are calculated from the corresponding areas.
-Total weighted counts and comoving volumes are obtained by summing
-the native table columns. The mean comoving number density is their
-ratio.
-
-The weighted angular densities are calculated using the nominal
-survey area. They should not be interpreted as independently
-measured effective shot-noise densities.
-
-Binny does not impose a galaxy bias, shot-noise prescription,
-multipole range or analysis-specific scale cuts on these presets.
-
-Spectroscopic tomography
-------------------------
+Custom tomographic binning
+--------------------------
 
 The DESI spectroscopic redshift distributions can be divided into
 tomographic bins defined in redshift :math:`z` or comoving radial
@@ -934,6 +891,37 @@ tomographic distributions. However, exact aggregation of the
 original weighted counts and comoving volumes requires
 native-aligned boundaries.
 
+Survey properties
+-----------------
+
+The sample properties are available directly from the tomography result.
+
+.. code-block:: python
+
+   properties = lens.spec["sample_properties"]
+
+   print(properties["survey_area_deg2"])
+   print(properties["effective_area_deg2"])
+   print(properties["f_sky"])
+   print(properties["f_sky_effective"])
+   print(properties["total_weighted_count"])
+   print(properties["mean_comoving_density_h3_mpc3"])
+
+The nominal and effective survey areas are taken directly from the
+original DESI table headers.
+
+The sky fractions are calculated from the corresponding areas.
+Total weighted counts and comoving volumes are obtained by summing
+the native table columns. The mean comoving number density is their
+ratio.
+
+The weighted angular densities are calculated using the nominal
+survey area. They should not be interpreted as independently
+measured effective shot-noise densities.
+
+Binny does not impose a galaxy bias, shot-noise prescription,
+multipole range or analysis-specific scale cuts on these presets.
+
 Population statistics
 ---------------------
 
@@ -959,3 +947,13 @@ selection.
 
 Population statistics are obtained from the original tables rather
 than from numerical integration of the interpolated redshift curves.
+
+Data provenance and licensing
+-----------------------------
+
+The DESI distributions retain the original DR1 LSS catalogue
+filenames and numerical contents. The data are licensed under
+CC BY 4.0 and should be attributed to the DESI Collaboration.
+
+* :download:`Detailed data provenance <../../../src/binny/surveys/data/desi/README.md>`.
+* :download:`Data licensing and redistribution <../../../src/binny/surveys/data/desi/LICENSING.md>`.
