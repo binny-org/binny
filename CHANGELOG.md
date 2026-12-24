@@ -9,6 +9,16 @@
 - Preserve full numerical precision in overlap-based selection visualizations.
 - Regenerate the lens-source pair selection animation.
 - Resolve linting issues across documentation scripts.
+- Centralize scientific references in a shared BibTeX bibliography.
+- Add a dedicated references page with author-year citations.
+- Expand scientific references and survey data attribution throughout
+  the documentation, prioritizing arXiv links where available.
+- Clarify mathematical foundations and statistical conventions.
+- Link mathematical terminology directly to external resources.
+- Connect practical examples to their corresponding theory pages.
+- Simplify bibliography author lists and collaboration attribution.
+- Remove redundant citations and plotting layout warnings.
+- Correct the skew-normal model docstring.
 
 ### Bin combinations and selection (breaking changes)
 
