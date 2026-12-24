@@ -15,7 +15,12 @@ from binny.nz.models import (
     tabulated_distribution,
     tophat_distribution,
 )
-from binny.nz.registry import available_models, get_model, nz_model
+from binny.nz.registry import (
+    available_models,
+    get_model,
+    mixture_distribution,
+    nz_model,
+)
 from binny.nz.sampling import (
     sample_mock_catalog_from_nz,
     sample_redshifts_from_nz,
@@ -31,6 +36,7 @@ __all__ = [
     "load_nz",
     "lognormal_distribution",
     "luminosity_function_distribution",
+    "mixture_distribution",
     "nz_grid",
     "nz_model",
     "nz_upper_bound",
