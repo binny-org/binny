@@ -6,11 +6,11 @@ import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.patches import Polygon, Rectangle
 
-from binny.nz import nz_model
 from binny.analysis import (
     between_bin_overlap,
-    make_bin_combo_filter,
+    bin_pairs,
 )
+from binny.nz import nz_model
 from binny.tomography import build_tomography_from_spec
 
 DEFAULT_FONTSIZE = 19
@@ -271,18 +271,13 @@ def nested_rect_dict_to_matrix(nested_dict):
 
 
 def get_selected_pairs(lens_result, source_result, threshold):
-    spec = {
-        "topology": {"name": "pairs_cartesian"},
-        "filters": [
-            {
-                "name": "overlap_fraction",
-                "threshold": threshold,
-                "compare": "le",
-            }
-        ],
-    }
-    selected_pairs_raw = make_bin_combo_filter(lens_result, source_result).select(spec).values()
-    return set(tuple(pair) for pair in selected_pairs_raw)
+    return set(
+        bin_pairs(
+            lens_result,
+            source_result,
+            where=f"overlap() <= {threshold}",
+        )
+    )
 
 
 # Output path
@@ -375,7 +370,7 @@ lens_keys, source_keys, overlap_matrix = nested_rect_dict_to_matrix(between_over
 n_lens = len(lens_keys)
 n_source = len(source_keys)
 
-candidate_pairs = [(i_key, j_key) for i_key in lens_keys for j_key in source_keys]
+candidate_pairs = bin_pairs(lens_result, source_result)
 
 lens_pos = {key: idx for idx, key in enumerate(lens_keys)}
 source_pos = {key: idx for idx, key in enumerate(source_keys)}
