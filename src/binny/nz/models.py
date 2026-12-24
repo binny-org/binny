@@ -14,12 +14,14 @@ from __future__ import annotations
 
 import numpy as np
 from numpy import exp
+from scipy.interpolate import CubicSpline
 from scipy.special import erf
 
 from binny.cosmology.ccl_wrappers import comoving_volume_weight
 from binny.nz.luminosity_function_distribution import luminosity_function_distribution
 from binny.utils.normalization import normalize_1d
 from binny.utils.types import FloatArray
+from binny.utils.validators import validate_axis_and_weights
 
 __all__ = [
     "smail_like_distribution",
@@ -536,42 +538,59 @@ def tabulated_distribution(
     z_input: FloatArray,
     nz_input: FloatArray,
     *,
+    interpolation: str = "linear",
     normalize: bool = False,
 ) -> FloatArray:
-    """Returns a tabulated redshift distribution interpolated onto ``z``.
+    """Return a tabulated redshift distribution interpolated onto ``z``.
 
-    This function linearly interpolates a tabulated redshift distribution
-    onto the requested redshift grid. Values outside the tabulated redshift
-    range are set to zero.
+    Values outside the tabulated redshift range are set to zero.
 
     Args:
-        z: Redshift or array of redshifts where the distribution is evaluated.
-        z_input: Tabulated redshift values. Must be 1D and strictly increasing.
-        nz_input: Tabulated distribution values. Must have the same shape as
-            ``z_input``.
-        normalize: If ``True``, normalizes the interpolated curve to have
-            integral 1 over ``z``.
+        z: Redshift or array of redshifts.
+        z_input: Strictly increasing tabulated redshift values.
+        nz_input: Finite, non-negative tabulated distribution values.
+        interpolation: Interpolation method: ``linear``, ``cubic``,
+            or ``log_cubic``. Logarithmic interpolation requires
+            strictly positive distribution values.
+        normalize: Whether to normalize the distribution to unit integral.
 
     Returns:
-        Tabulated distribution interpolated onto ``z``.
+        Interpolated redshift distribution.
 
     Raises:
-        ValueError: If ``z_table`` and ``nz_table`` are not valid 1D arrays,
-            have different shapes, contain fewer than two points, or if
-            ``z_table`` is not strictly increasing.
+        ValueError: If the inputs, interpolation method, or interpolated
+            distribution values are invalid.
     """
     z_arr = np.asarray(z, dtype=np.float64)
-    z_tab = np.asarray(z_input, dtype=np.float64)
-    nz_tab = np.asarray(nz_input, dtype=np.float64)
+    z_tab, nz_tab = validate_axis_and_weights(z_input, nz_input)
 
-    if z_tab.ndim != 1 or nz_tab.ndim != 1:
-        raise ValueError("z_table and nz_table must be 1D arrays.")
-    if z_tab.shape != nz_tab.shape:
-        raise ValueError("z_table and nz_table must have the same shape.")
-    if z_tab.size < 2:
-        raise ValueError("z_table and nz_table must contain at least two points.")
-    if np.any(np.diff(z_tab) <= 0.0):
-        raise ValueError("z_table must be strictly increasing.")
+    if np.any(nz_tab < 0.0):
+        raise ValueError("Distribution values must be non-negative.")
 
-    nz = np.interp(z_arr, z_tab, nz_tab, left=0.0, right=0.0)
-    return _maybe_normalize(z_arr, np.asarray(nz, dtype=np.float64), normalize)
+    if interpolation == "linear":
+        nz = np.interp(z_arr, z_tab, nz_tab, left=0.0, right=0.0)
+
+    elif interpolation in {"cubic", "log_cubic"}:
+        log_space = interpolation == "log_cubic"
+
+        if log_space and np.any(nz_tab <= 0.0):
+            raise ValueError("Logarithmic interpolation requires strictly positive values.")
+
+        values = np.log(nz_tab) if log_space else nz_tab
+        spline = CubicSpline(z_tab, values, extrapolate=False)
+
+        nz = np.zeros_like(z_arr)
+        mask = (z_arr >= z_tab[0]) & (z_arr <= z_tab[-1])
+
+        interpolated = spline(z_arr[mask])
+        nz[mask] = np.exp(interpolated) if log_space else interpolated
+
+    else:
+        raise ValueError(f"Unknown interpolation method {interpolation!r}.")
+
+    nz = np.asarray(nz, dtype=np.float64)
+
+    if not np.all(np.isfinite(nz)) or np.any(nz < 0.0):
+        raise ValueError("Interpolated distribution must be finite and non-negative.")
+
+    return _maybe_normalize(z_arr, nz, normalize)

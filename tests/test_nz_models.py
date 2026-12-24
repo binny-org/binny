@@ -377,7 +377,7 @@ def test_tabulated_distribution_raises_for_non_1d_input_arrays():
     z_input = np.array([[0.0, 1.0, 2.0]])
     nz_input = np.array([0.0, 1.0, 0.0])
 
-    with pytest.raises(ValueError, match="z_table and nz_table must be 1D arrays"):
+    with pytest.raises(ValueError, match="must be 1D"):
         tabulated_distribution(z, z_input=z_input, nz_input=nz_input)
 
 
@@ -387,7 +387,7 @@ def test_tabulated_distribution_raises_for_shape_mismatch():
     z_input = np.array([0.0, 1.0, 2.0])
     nz_input = np.array([0.0, 1.0])
 
-    with pytest.raises(ValueError, match="z_table and nz_table must have the same shape"):
+    with pytest.raises(ValueError, match="must have the same shape"):
         tabulated_distribution(z, z_input=z_input, nz_input=nz_input)
 
 
@@ -413,7 +413,7 @@ def test_tabulated_distribution_raises_for_non_increasing_z_input(z_input):
     z = np.linspace(0.0, 2.0, 5)
     nz_input = np.array([0.0, 1.0, 0.0])
 
-    with pytest.raises(ValueError, match="z_table must be strictly increasing"):
+    with pytest.raises(ValueError, match="must be strictly increasing"):
         tabulated_distribution(z, z_input=z_input, nz_input=nz_input)
 
 
@@ -463,3 +463,118 @@ def test_luminosity_function_distribution_from_models_works_like_direct_import()
     expected = np.full_like(z, 8.0)
 
     _assert_allclose(nz, expected)
+
+
+@pytest.mark.parametrize("interpolation", ["linear", "cubic", "log_cubic"])
+def test_tabulated_interpolation_recovers_nodes(interpolation):
+    z = np.linspace(0.1, 2.0, 11)
+    values = np.exp(-z)
+
+    result = tabulated_distribution(z, z, values, interpolation=interpolation)
+
+    np.testing.assert_allclose(result, values)
+
+
+def test_tabulated_cubic_recovers_polynomial():
+    z_input = np.linspace(0.0, 2.0, 5)
+    z = np.linspace(0.0, 2.0, 101)
+
+    result = tabulated_distribution(
+        z,
+        z_input,
+        1.0 + z_input**3,
+        interpolation="cubic",
+    )
+
+    np.testing.assert_allclose(result, 1.0 + z**3)
+
+
+def test_tabulated_log_cubic_recovers_exponential():
+    z_input = np.linspace(0.0, 2.0, 5)
+    z = np.linspace(0.0, 2.0, 101)
+
+    result = tabulated_distribution(
+        z,
+        z_input,
+        np.exp(-2.0 * z_input),
+        interpolation="log_cubic",
+    )
+
+    np.testing.assert_allclose(result, np.exp(-2.0 * z))
+
+
+@pytest.mark.parametrize("interpolation", ["linear", "cubic", "log_cubic"])
+def test_tabulated_interpolation_outside_domain(interpolation):
+    result = tabulated_distribution(
+        [0.0, 3.0],
+        [1.0, 2.0],
+        [2.0, 1.0],
+        interpolation=interpolation,
+    )
+
+    np.testing.assert_array_equal(result, [0.0, 0.0])
+
+
+@pytest.mark.parametrize("interpolation", ["linear", "cubic", "log_cubic"])
+def test_tabulated_interpolation_normalization(interpolation):
+    z_input = np.linspace(0.0, 2.0, 11)
+    z = np.linspace(0.0, 2.0, 1001)
+
+    result = tabulated_distribution(
+        z,
+        z_input,
+        np.exp(-z_input),
+        interpolation=interpolation,
+        normalize=True,
+    )
+
+    assert np.trapezoid(result, z) == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize("interpolation", ["cubic", "log_cubic"])
+def test_tabulated_spline_scalar_input(interpolation):
+    result = tabulated_distribution(
+        0.5,
+        [0.0, 1.0],
+        [1.0, 1.0],
+        interpolation=interpolation,
+    )
+
+    assert np.shape(result) == ()
+    assert result == pytest.approx(1.0)
+
+
+def test_tabulated_log_cubic_rejects_zero():
+    with pytest.raises(ValueError, match="strictly positive"):
+        tabulated_distribution(
+            [0.5],
+            [0.0, 1.0],
+            [0.0, 1.0],
+            interpolation="log_cubic",
+        )
+
+
+def test_tabulated_rejects_unknown_interpolation():
+    with pytest.raises(ValueError, match="Unknown interpolation"):
+        tabulated_distribution(
+            [0.5],
+            [0.0, 1.0],
+            [1.0, 1.0],
+            interpolation="unknown",
+        )
+
+
+@pytest.mark.parametrize("value", [-1.0, np.nan, np.inf])
+def test_tabulated_rejects_invalid_values(value):
+    with pytest.raises(ValueError):
+        tabulated_distribution([0.5], [0.0, 1.0], [1.0, value])
+
+
+def test_tabulated_cubic_rejects_negative_interpolation():
+    with pytest.raises(ValueError, match="non-negative"):
+        tabulated_distribution(
+            np.linspace(0.0, 3.0, 301),
+            [0.0, 1.0, 2.0, 3.0],
+            [1.0, 0.0, 0.0, 1.0],
+            interpolation="cubic",
+        )
