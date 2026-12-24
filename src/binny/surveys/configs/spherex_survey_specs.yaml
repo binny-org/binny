@@ -80,36 +80,6 @@ tomography:
       interpolation: step
       density_unit: Mpc^-3
       reference_cosmology: powerfull26
-    galaxy_bias:
-      model: tabulated
-      reference: v28
-      redshift_edges:
-      - 0.0
-      - 0.2
-      - 0.4
-      - 0.6
-      - 0.8
-      - 1.0
-      - 1.6
-      - 2.2
-      - 2.8
-      - 3.4
-      - 4.0
-      - 4.6
-      values:
-      - 1.3
-      - 1.5
-      - 1.8
-      - 2.3
-      - 2.1
-      - 2.7
-      - 3.6
-      - 2.3
-      - 3.2
-      - 2.7
-      - 3.8
-    shot_noise:
-      model: poisson
   nz:
     model: comoving_density
     params:
@@ -182,36 +152,6 @@ tomography:
       interpolation: step
       density_unit: Mpc^-3
       reference_cosmology: powerfull26
-    galaxy_bias:
-      model: tabulated
-      reference: v28
-      redshift_edges:
-      - 0.0
-      - 0.2
-      - 0.4
-      - 0.6
-      - 0.8
-      - 1.0
-      - 1.6
-      - 2.2
-      - 2.8
-      - 3.4
-      - 4.0
-      - 4.6
-      values:
-      - 1.2
-      - 1.4
-      - 1.6
-      - 1.9
-      - 2.3
-      - 2.6
-      - 3.4
-      - 4.2
-      - 4.3
-      - 3.7
-      - 4.6
-    shot_noise:
-      model: poisson
   nz:
     model: comoving_density
     params:
@@ -284,36 +224,6 @@ tomography:
       interpolation: step
       density_unit: Mpc^-3
       reference_cosmology: powerfull26
-    galaxy_bias:
-      model: tabulated
-      reference: v28
-      redshift_edges:
-      - 0.0
-      - 0.2
-      - 0.4
-      - 0.6
-      - 0.8
-      - 1.0
-      - 1.6
-      - 2.2
-      - 2.8
-      - 3.4
-      - 4.0
-      - 4.6
-      values:
-      - 1.0
-      - 1.3
-      - 1.5
-      - 1.7
-      - 1.9
-      - 2.6
-      - 3.0
-      - 3.2
-      - 3.5
-      - 4.1
-      - 5.0
-    shot_noise:
-      model: poisson
   nz:
     model: comoving_density
     params:
@@ -386,36 +296,6 @@ tomography:
       interpolation: step
       density_unit: Mpc^-3
       reference_cosmology: powerfull26
-    galaxy_bias:
-      model: tabulated
-      reference: v28
-      redshift_edges:
-      - 0.0
-      - 0.2
-      - 0.4
-      - 0.6
-      - 0.8
-      - 1.0
-      - 1.6
-      - 2.2
-      - 2.8
-      - 3.4
-      - 4.0
-      - 4.6
-      values:
-      - 0.98
-      - 1.3
-      - 1.4
-      - 1.5
-      - 1.7
-      - 2.2
-      - 3.6
-      - 3.7
-      - 2.7
-      - 2.9
-      - 5.0
-    shot_noise:
-      model: poisson
   nz:
     model: comoving_density
     params:
@@ -488,36 +368,6 @@ tomography:
       interpolation: step
       density_unit: Mpc^-3
       reference_cosmology: powerfull26
-    galaxy_bias:
-      model: tabulated
-      reference: v28
-      redshift_edges:
-      - 0.0
-      - 0.2
-      - 0.4
-      - 0.6
-      - 0.8
-      - 1.0
-      - 1.6
-      - 2.2
-      - 2.8
-      - 3.4
-      - 4.0
-      - 4.6
-      values:
-      - 0.83
-      - 1.2
-      - 1.3
-      - 1.4
-      - 1.6
-      - 2.1
-      - 3.2
-      - 4.2
-      - 4.1
-      - 4.5
-      - 5.0
-    shot_noise:
-      model: poisson
   nz:
     model: comoving_density
     params:
@@ -590,14 +440,6 @@ tomography:
       interpolation: log_cubic
       density_unit: Mpc^-3
       reference_cosmology: powerfull26
-    galaxy_bias:
-      model: linear
-      reference: khek24
-      intercept: 1.6986144578313254
-      slope: 0.4463855421686747
-      calibration: unweighted_fit_to_v28_interval_midpoints
-    shot_noise:
-      model: poisson
   nz:
     model: comoving_density
     params:
@@ -673,15 +515,6 @@ tomography:
       interpolation: log_cubic
       density_unit: Mpc^-3
       reference_cosmology: powerfull26
-    galaxy_bias:
-      model: power_law
-      reference: powerfull26
-      formula: A_b * (1 + beta_b * z)**gamma_b
-      A_b: 0.13
-      beta_b: 69000.0
-      gamma_b: 0.26
-    shot_noise:
-      model: poisson
   nz:
     model: comoving_density
     params:
@@ -1025,15 +858,6 @@ tomography:
       interpolation: log_cubic
       density_unit: Mpc^-3
       reference_cosmology: powerfull26
-    galaxy_bias:
-      model: power_law
-      reference: powerfull26
-      formula: A_b * (1 + beta_b * z)**gamma_b
-      A_b: 0.69
-      beta_b: 14.0
-      gamma_b: 0.46
-    shot_noise:
-      model: poisson
   nz:
     model: comoving_density
     params:
@@ -1182,15 +1006,6 @@ tomography:
       interpolation: log_cubic
       density_unit: Mpc^-3
       reference_cosmology: powerfull26
-    galaxy_bias:
-      model: power_law
-      reference: powerfull26
-      formula: A_b * (1 + beta_b * z)**gamma_b
-      A_b: 0.93
-      beta_b: 2.0
-      gamma_b: 0.72
-    shot_noise:
-      model: poisson
   nz:
     model: comoving_density
     params:
@@ -1283,15 +1098,6 @@ tomography:
       interpolation: log_cubic
       density_unit: Mpc^-3
       reference_cosmology: powerfull26
-    galaxy_bias:
-      model: power_law
-      reference: powerfull26
-      formula: A_b * (1 + beta_b * z)**gamma_b
-      A_b: 0.72
-      beta_b: 5.6
-      gamma_b: 0.55
-    shot_noise:
-      model: poisson
   nz:
     model: comoving_density
     params:
@@ -1365,15 +1171,6 @@ tomography:
       interpolation: log_cubic
       density_unit: Mpc^-3
       reference_cosmology: powerfull26
-    galaxy_bias:
-      model: power_law
-      reference: powerfull26
-      formula: A_b * (1 + beta_b * z)**gamma_b
-      A_b: 0.52
-      beta_b: 5.6
-      gamma_b: 0.71
-    shot_noise:
-      model: poisson
   nz:
     model: comoving_density
     params:
