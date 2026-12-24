@@ -5,415 +5,575 @@
 |logo| Bin-index combinations
 =============================
 
-In many tomographic analyses, not every possible combination of bins is used.
-Instead, a set of candidate bin-index tuples is first constructed and then
-filtered to retain only those that satisfy some structural or statistical
-criterion.
+Tomographic analyses often operate on combinations of redshift
+distributions rather than individual bins.
 
-Examples include:
+Binny separates the construction of these combinations into two
+operations:
 
-- keeping only auto-correlations or only cross-correlations,
-- selecting pairs whose peaks are sufficiently separated,
-- excluding combinations with strong overlap,
-- requiring a consistent ordering between bins across different summary
-  statistics,
-- retaining only tuples built from sufficiently populated curves.
+* Defining the candidate index combinations through a topology.
+* Selecting combinations that satisfy a mathematical condition.
 
-Binny provides this functionality through
-:class:`binny.BinComboFilter`, which combines two ideas:
-
-- **topology builders**, which generate collections of index tuples,
-- **filters**, which remove tuples according to score-based or
-  curve-based criteria.
-
-This page describes the mathematical and conceptual structure behind that
-workflow.
+The functions :func:`binny.analysis.bin_pairs` and
+:func:`binny.analysis.bin_combinations` implement these operations
+without modifying the underlying tomographic distributions.
 
 
-Motivation
-----------
-
-Suppose a tomographic construction produces a family of bin curves
-:math:`n_i(z)` indexed by :math:`i`. In practice, it is often useful to work
-not only with individual bins, but with ordered tuples of bin indices such as
-
-.. math::
-
-   (i, j), \qquad (i, j, k), \qquad \text{or more generally} \qquad
-   (i_1, i_2, \dots, i_r).
-
-These tuples can represent, for example, pairs of bins to be correlated,
-triplets to be compared, or more general multi-slot index combinations.
-
-The main task is therefore not only to build tuples, but also to decide which
-tuples are meaningful for a given analysis. That decision may depend on:
-
-- the tuple topology itself,
-- scalar summaries of the selected curves,
-- direct comparisons between the curves,
-- or combinations of these conditions.
-
-:class:`binny.BinComboFilter` is designed to make these selections explicit,
-reproducible, and easy to configure.
-
+.. _bin-combination-topologies:
 
 Tuple topologies
 ----------------
 
-A **topology** is a rule for generating tuples from one or more index sets.
+Consider :math:`r` slots with corresponding bin-index sets
+:math:`K_1,\ldots,K_r`.
 
-For bin pairs built from a single index set :math:`K`, common examples are:
-
-.. math::
-
-   \{(i,j) : i,j \in K\},
-
-for all ordered pairs, or restricted variants such as
+The complete set of ordered combinations is the Cartesian product
 
 .. math::
 
-   \{(i,j) : i \le j\}, \qquad
-   \{(i,j) : i < j\}, \qquad
-   \{(i,i)\}.
+   \mathcal{C} = K_1 \times \cdots \times K_r.
 
-These correspond, respectively, to all pairs, upper-triangular pairs,
-off-diagonal pairs, and diagonal pairs.
+A topology restricts this set using mathematical relations between
+the bin indices.
 
-When two tuple positions draw from different index sets
-:math:`K_0` and :math:`K_1`, a Cartesian product can be formed instead,
+
+Pair topologies
+~~~~~~~~~~~~~~~~
+
+For pairs :math:`(i,j)`, Binny supports the following topologies.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 40 30
+   :class: binny-table compact-table
+
+   * - Topology
+     - Condition
+     - Number for :math:`N` bins
+   * - ``cartesian``
+     - No restriction
+     - :math:`N^2`
+   * - ``diagonal``
+     - :math:`i=j`
+     - :math:`N`
+   * - ``off_diagonal``
+     - :math:`i\ne j`
+     - :math:`N(N-1)`
+   * - ``upper``
+     - :math:`i\le j`
+     - :math:`N(N+1)/2`
+   * - ``lower``
+     - :math:`i\ge j`
+     - :math:`N(N+1)/2`
+   * - ``strict_upper``
+     - :math:`i<j`
+     - :math:`N(N-1)/2`
+   * - ``strict_lower``
+     - :math:`i>j`
+     - :math:`N(N-1)/2`
+   * - ``nondecreasing``
+     - :math:`i\le j`
+     - :math:`N(N+1)/2`
+
+The counts above assume a common index domain containing
+:math:`N` bins.
+
+The following figure illustrates every topology for five bins.
+Rows correspond to the first index :math:`i`, and columns
+correspond to the second index :math:`j`.
+
+Colored cells represent included combinations.
+
+.. plot::
+   :include-source: False
+
+   import matplotlib.pyplot as plt
+   import numpy as np
+   from matplotlib.colors import ListedColormap, to_hex
+
+   from binny.analysis import bin_pairs
+   from binny.style import cmap, pastelize
+   from binny.tomography import build_tomography
+
+   z = np.linspace(0.0, 3.0, 501)
+   nz = z**2 * np.exp(-2.0 * z)
+
+   tomo = build_tomography(
+       z,
+       nz,
+       np.linspace(0.0, 3.0, 6),
+       method="deterministic",
+   )
+
+   keys = list(tomo.bin_indices)
+   n = len(keys)
+
+   topologies = {
+       "cartesian": r"\mathrm{all}",
+       "diagonal": r"i=j",
+       "off_diagonal": r"i\ne j",
+       "upper": r"i\leq j",
+       "lower": r"i\geq j",
+       "strict_upper": r"i<j",
+       "strict_lower": r"i>j",
+       "nondecreasing": r"i\leq j",
+   }
+
+   colors = ListedColormap(["#f1eff3", pastelize(to_hex(cmap(0.0)), 0.35)])
+
+   fig, axes = plt.subplots(
+       2, 4,
+       figsize=(12, 6.5),
+       layout="constrained",
+   )
+
+   for ax, (name, condition) in zip(
+       axes.flat, topologies.items(), strict=True
+   ):
+       pairs = set(bin_pairs(tomo, topology=name))
+
+       mask = np.array(
+           [[(i, j) in pairs for j in keys] for i in keys],
+           dtype=int,
+       )
+
+       ax.imshow(
+           mask,
+           origin="upper",
+           cmap=colors,
+           vmin=0,
+           vmax=1,
+       )
+
+       ax.set_title(
+           f"{name}\n${condition}$ ({len(pairs)} pairs)",
+           fontsize=12,
+       )
+
+       ax.set_xticks(range(n), keys)
+       ax.set_yticks(range(n), keys)
+
+       ax.set_xlabel("$j$")
+       ax.set_ylabel("$i$")
+
+       ax.set_xticks(np.arange(n + 1) - 0.5, minor=True)
+       ax.set_yticks(np.arange(n + 1) - 0.5, minor=True)
+
+       ax.grid(False)
+       ax.grid(which="minor", color="white", linewidth=1.5)
+
+       ax.tick_params(
+           which="minor",
+           bottom=False,
+           left=False,
+       )
+
+   plt.show()
+
+
+Symmetric and independent samples
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The default topology is ``cartesian``. Binny does not assume
+symmetry, even when both slots refer to the same tomography.
+
+For an observable satisfying
 
 .. math::
 
-   \{(i,j) : i \in K_0,\; j \in K_1\}.
+   C^{ij} = C^{ji},
 
-More generally, for :math:`r` tuple positions, tuples of length :math:`r`
-can be constructed using either a shared key set or one key set per slot.
+both the upper and lower triangular topologies provide one
+representative of each unordered pair.
 
-In Binny, these constructions are handled by named topology builders such as
+The inclusive triangles retain diagonal combinations, whereas
+the strict triangles exclude them.
 
-- ``pairs_all``,
-- ``pairs_upper_triangle``,
-- ``pairs_lower_triangle``,
-- ``pairs_diagonal``,
-- ``pairs_off_diagonal``,
-- ``pairs_cartesian``,
-- ``tuples_all``,
-- ``tuples_nondecreasing``,
-- ``tuples_diagonal``,
-- ``tuples_cartesian``.
+In contrast, ``off_diagonal`` retains both orientations of every
+pair with unequal indices.
 
-Conceptually, topology answers the question:
-
-**Which tuples are even allowed before any filtering is applied?**
-
-
-Tuple slots and stored curves
------------------------------
-
-A tuple of length :math:`r` has :math:`r` positions, or **slots**.
-For a tuple
+For distinct samples, the natural unrestricted topology is
 
 .. math::
 
-   (i_0, i_1, \dots, i_{r-1}),
+   \mathcal{C} = K_1 \times K_2,
 
-slot :math:`p` stores the index :math:`i_p`.
-
-In :class:`binny.BinComboFilter`, each slot is associated with a mapping from
-index to curve. If the tuple has :math:`r` slots, the filter stores
-:math:`r` such mappings,
+with
 
 .. math::
 
-   \mathcal{C}_0,\; \mathcal{C}_1,\; \dots,\; \mathcal{C}_{r-1},
+   |\mathcal{C}| = N_1N_2.
 
-where :math:`\mathcal{C}_p(i)` denotes the curve associated with index
-:math:`i` in slot :math:`p`.
+This need not form a square matrix.
 
-All curves are evaluated on a shared coordinate grid :math:`z`.
+For example, a lens sample containing five bins and a source
+sample containing eight bins produces forty Cartesian pairs.
 
-This means that a tuple does not merely specify indices. It also selects
-one concrete curve per slot, which can then be summarized or compared.
+Equal numerical indices in distinct samples do not imply
+equivalent redshift distributions or physical symmetry.
+
+Restricted topologies require matching index domains. Their
+physical appropriateness must be determined by the user.
 
 
-Score-based summaries
+Higher-order topologies
+~~~~~~~~~~~~~~~~~~~~~~~
+
+For combinations of arbitrary order, Binny supports
+
+* ``cartesian``;
+* ``diagonal``;
+* ``nondecreasing``.
+
+For a common index domain containing :math:`N` bins, these are
+defined as follows.
+
+Cartesian:
+
+.. math::
+
+   (i_1,\ldots,i_r)\in K^r,
+
+with
+
+.. math::
+
+   |\mathcal{C}|=N^r.
+
+Diagonal:
+
+.. math::
+
+   i_1=i_2=\cdots=i_r,
+
+with
+
+.. math::
+
+   |\mathcal{C}|=N.
+
+Nondecreasing:
+
+.. math::
+
+   i_1\le i_2\le\cdots\le i_r,
+
+with
+
+.. math::
+
+   |\mathcal{C}|=\binom{N+r-1}{r}.
+
+Nondecreasing combinations allow repeated indices and remove
+permutation redundancy when all slots are interchangeable.
+
+For pairs, ``nondecreasing`` is equivalent to ``upper``.
+
+When the slots represent physically distinct quantities,
+the Cartesian topology preserves their ordering.
+
+
+.. _bin-combination-expressions:
+
+Selection expressions
 ---------------------
 
-Many filters operate not directly on the full curves, but on scalar
-**scores** derived from each curve.
-
-If :math:`c(z)` is a curve, a score is a map
+A selection expression restricts the candidate set further:
 
 .. math::
 
-   s[c] \in \mathbb{R}.
+   \mathcal{S}
+   =
+   \left\{
+       \boldsymbol{i}\in\mathcal{C}
+       : P(\boldsymbol{i})
+   \right\},
 
-Binny includes several score definitions:
+where :math:`P` is a Boolean predicate.
 
-- **peak location**, the coordinate where the curve reaches its maximum,
-- **mean location**, the first moment of the normalized curve,
-- **median location**, the coordinate dividing the integrated mass in half,
-- **credible width**, the width of a chosen credible-mass interval.
+In Binny, this predicate is supplied through the ``where``
+argument.
 
-For a family of curves :math:`c_i(z)`, these define scalar maps
+For example,
 
-.. math::
+.. code-block:: python
 
-   i \mapsto s_i.
+   where="mean_z[1] - mean_z[0] > 0.2"
 
-Once scores have been computed for each slot, tuples can be filtered by
-relations between slot values.
+requires the mean redshift of the second selected distribution
+to exceed that of the first by more than 0.2.
 
-For example, a pair :math:`(i,j)` may be kept if
-
-.. math::
-
-   s_j > s_i,
-
-or if the absolute separation satisfies
-
-.. math::
-
-   |s_j - s_i| \ge \Delta_{\min}.
-
-In plain terms, score-based filters reduce each curve to a simple number and
-then compare those numbers across tuple positions.
+The indices in square brackets refer to tuple slots, not to
+fixed tomographic bin identifiers.
 
 
-Score relations, differences, and consistency
----------------------------------------------
+Distribution properties
+~~~~~~~~~~~~~~~~~~~~~~~
 
-Several useful tuple selections can be expressed in terms of score
-comparisons.
-
-A **score relation** imposes an ordering such as
+For a distribution :math:`n_i(z)`, define its integrated
+amplitude as
 
 .. math::
 
-   s(i_{p_b}) < s(i_{p_a}),
-   \qquad
-   s(i_{p_b}) \le s(i_{p_a}),
-   \qquad
-   s(i_{p_b}) > s(i_{p_a}),
-   \qquad
-   s(i_{p_b}) \ge s(i_{p_a}).
+   A_i = \int n_i(z)\,\mathrm{d}z.
 
-A **score difference** keeps tuples whose signed difference lies within a
-window,
+For a nonzero distribution, the corresponding normalized PDF is
 
 .. math::
 
-   d = s(i_{p_b}) - s(i_{p_a}),
-   \qquad
-   d_{\min} \le d \le d_{\max}.
+   p_i(z)=\frac{n_i(z)}{A_i}.
 
-A **score separation** uses the same idea but often emphasizes magnitude,
-for example through
+Its cumulative distribution is
 
 .. math::
 
-   |s(i_{p_b}) - s(i_{p_a})|.
+   F_i(z)=\int_{z_{\min}}^z p_i(t)\,\mathrm{d}t.
 
-A **score consistency** condition requires that the same ordering hold under
-two different score definitions. For example, one may require both the peak
-and the mean location of slot :math:`p_b` to lie above those of slot
-:math:`p_a`.
+The following quantities are available within selection
+expressions.
 
-This is useful when the goal is to define selections that are not sensitive
-to the choice of summary statistic.
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+   :class: binny-table compact-table
 
+   * - Expression
+     - Definition for slot :math:`s`
+   * - ``indices[s]``
+     - Bin identifier :math:`i_s`
+   * - ``mean_z[s]``
+     - :math:`\int z p_{i_s}(z)\,\mathrm{d}z`
+   * - ``median_z[s]``
+     - :math:`F_{i_s}^{-1}(0.5)`
+   * - ``peak_z[s]``
+     - Redshift of the maximum sampled distribution
+   * - ``width[s]``
+     - Central 68% interval width:
+       :math:`F_{i_s}^{-1}(0.84)-F_{i_s}^{-1}(0.16)`
+   * - ``norm[s]``
+     - Integrated amplitude :math:`A_{i_s}`
 
-Width compatibility
--------------------
+The integrated amplitude depends on the normalization of
+the supplied distributions.
 
-A special case of score-based filtering compares the widths of curves across
-different tuple positions.
+For independently normalized PDFs, ``norm[s]`` is approximately
+one and does not represent the fraction of galaxies assigned
+to a bin.
 
-If :math:`w_i` denotes a width summary for index :math:`i`, one can require
-that two slots satisfy a ratio bound such as
-
-.. math::
-
-   \frac{w(i_{p_a})}{w(i_{p_b})} \le R_{\max},
-
-or, in symmetric form, that neither width exceeds the other by more than a
-factor :math:`R_{\max}`.
-
-This is useful when comparing bins that should have broadly similar
-effective spread, even if their central locations differ.
-
-
-Curve-based metrics
--------------------
-
-Other filters operate on the selected curves directly.
-
-A curve-based metric is a function
-
-.. math::
-
-   M(c_1, c_2, \dots, c_r) \in \mathbb{R},
-
-evaluated on the curves chosen by a tuple.
-
-For a tuple :math:`(i_0, \dots, i_{r-1})`, this becomes
-
-.. math::
-
-   M\bigl(\mathcal{C}_0(i_0), \mathcal{C}_1(i_1), \dots,
-   \mathcal{C}_{r-1}(i_{r-1})\bigr).
-
-The tuple is then kept if the metric satisfies a threshold relation such as
-
-.. math::
-
-   M \ge t
-   \qquad \text{or} \qquad
-   M \le t.
-
-This is the most general filtering mode, since it allows arbitrary
-curve-level comparisons.
+Population fractions should instead be obtained from the
+corresponding population statistics.
 
 
-Overlap-based metrics
----------------------
+Mathematical operators
+~~~~~~~~~~~~~~~~~~~~~~
 
-Two built-in curve-based metrics are especially useful for tomography.
+Selection expressions support:
 
-The first is a **minimum-overlap fraction**, which measures how much shared
-area exists between selected curves relative to a chosen normalization.
+* Arithmetic: ``+``, ``-``, ``*``, ``/`` and ``**``.
+* Absolute differences through ``abs()``.
+* Comparisons and chained comparisons.
+* Boolean operators: ``and``, ``or`` and ``not``.
 
-The second is the **overlap coefficient**, which quantifies the degree to
-which one curve lies inside another in terms of common integrated support.
+For example,
 
-These metrics are useful when deciding whether two bins are well separated
-or substantially mixed.
+.. code-block:: python
 
-In plain terms:
+   where="mean_z[0] < mean_z[1]"
 
-- a **small overlap metric** indicates that the selected curves are well
-  separated,
-- a **large overlap metric** indicates that the curves trace similar
-  redshift support and may be difficult to distinguish cleanly.
+   where="abs(width[1] - width[0]) < 0.1"
 
-This makes overlap-based filters particularly natural for selecting
-cross-bin combinations or excluding strongly redundant tuples.
+   where="indices[0] < indices[1] < indices[2]"
+
+Multiple conditions may be combined directly:
+
+.. code-block:: python
+
+   where="mean_z[1] - mean_z[0] > 0.2 and overlap() < 0.1"
+
+Undefined numerical conditions do not retain the corresponding
+combination.
 
 
-Curve norm thresholds
----------------------
+.. _bin-combination-overlap:
 
-Some selections should exclude tuples containing curves with very small total
-weight. For a curve :math:`c(z)`, define its norm as
+Distribution overlap
+--------------------
+
+Overlap can provide a useful measure of similarities between
+tomographic redshift distributions.
+
+Binny implements a pointwise-minimum overlap with three
+normalization choices.
+
+These definitions apply to combinations of arbitrary order.
+
+
+PDF normalization
+~~~~~~~~~~~~~~~~~
+
+The default definition independently normalizes each selected
+distribution before calculating its overlap:
 
 .. math::
 
-   N[c] = \int c(z)\,dz.
+   O_{\mathrm{pdf}}
+   =
+   \int
+   \min_{1\le s\le r}
+   \left[
+       \frac{n_{i_s}(z)}{A_{i_s}}
+   \right]
+   \mathrm{d}z.
 
-A tuple can then be filtered by requiring that these norms satisfy a
-threshold condition, either for all slots or for at least one slot.
+This measures the common support of the normalized probability
+densities independently of their original amplitudes.
 
-This is useful because a tuple involving nearly empty curves may be
-mathematically valid but practically uninformative.
+.. code-block:: python
 
-If the curves are individually normalized, these norms may all be similar.
-If they are not, norm-based filtering can act as a simple population-aware
-screen.
+   where="overlap(normalization='pdf') < 0.2"
 
+Since ``pdf`` is the default, this is equivalent to
 
-Custom metrics
---------------
+.. code-block:: python
 
-Binny also supports user-defined metric kernels.
-Conceptually, this makes it possible to define a custom scalar function of
-the selected curves and then apply threshold-based filtering to that derived
-quantity.
-
-This is useful when a problem requires a specialized notion of similarity,
-distance, asymmetry, or alignment that is not captured by the built-in
-overlap summaries.
+   where="overlap() < 0.2"
 
 
-Selection as a two-stage procedure
-----------------------------------
+Minimum-area normalization
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The overall filtering workflow can be viewed as a two-stage map:
-
-1. build an initial tuple set using a topology,
-2. apply one or more filters to retain only the desired tuples.
-
-Schematically,
+Under minimum-area normalization, the integrated pointwise
+minimum is divided by the smallest individual integrated
+amplitude:
 
 .. math::
 
-   \mathcal{T}_{\mathrm{raw}}
-   \xrightarrow{\text{filters}}
-   \mathcal{T}_{\mathrm{selected}}.
+   O_{\mathrm{min\,area}}
+   =
+   \frac{
+       \int
+       \min_{1\le s\le r}
+       n_{i_s}(z)\,\mathrm{d}z
+   }{
+       \min_{1\le s\le r} A_{i_s}
+   }.
 
-The order of filters matters in practice because each filter acts on the
-current working tuple list. This makes the filtering process naturally
-compositional.
+Unlike PDF normalization, the relative amplitudes of the
+original curves are retained when computing the pointwise
+minimum.
 
-In Binny, this sequence can be expressed either through explicit method
-calls or through a YAML-friendly selection specification.
+.. code-block:: python
 
-
-YAML-friendly selection specifications
---------------------------------------
-
-For reproducible workflows, Binny allows tuple selections to be written as a
-structured specification containing
-
-- an optional topology block,
-- an ordered list of filter blocks.
-
-This allows tuple construction and filtering logic to be moved out of
-ad hoc analysis code and into configuration.
-
-Conceptually, this is useful because it makes tuple selection part of the
-documented analysis setup rather than an implicit coding choice.
+   where="overlap(normalization='min_area') < 0.2"
 
 
-Use in cosmological analyses
-----------------------------
+Without normalization
+~~~~~~~~~~~~~~~~~~~~~~
 
-In cosmological tomography, the tomographic bin curves themselves are only one
-part of the construction. A further step is deciding which bin-index
-combinations will actually be carried forward into forecasts or measured data
-vectors.
+The unnormalized overlap is
 
-For example, a tomographic observable may involve pairs such as
-:math:`(i,j)` between source bins, lens bins, or between distinct lens and
-source samples. In some cases all formally allowed combinations are used, but
-in many practical workflows only a subset is retained.
+.. math::
 
-This selection can reflect the structure of the observable itself, such as
-keeping only symmetric pairs or only cross-sample pairs, but it can also be
-guided by statistical properties of the bins. For instance, it may be useful
-to exclude combinations with very strong overlap, require a minimum separation
-in peak or mean redshift, or retain only tuples whose widths are sufficiently
-compatible.
+   O_{\mathrm{none}}
+   =
+   \int
+   \min_{1\le s\le r}
+   n_{i_s}(z)\,\mathrm{d}z.
 
-In that sense, bin-combination filtering sits between tomographic
-construction and downstream inference. The bins define the available building
-blocks, while the tuple filter defines which combinations of those blocks are
-considered useful, stable, or relevant for forecasting and later analysis.
+.. code-block:: python
+
+   where="overlap(normalization='none') < 0.2"
+
+This quantity retains the units of the integrated distributions.
 
 
 Interpretation
---------------
+~~~~~~~~~~~~~~
 
-Bin-index combination filtering is not a separate tomographic model.
-Rather, it is a way of selecting which bin combinations are considered
-relevant once curves already exist.
+For nonnegative, nonzero distributions, the PDF and minimum-area
+definitions satisfy
 
-Its role is therefore organizational and diagnostic:
+.. math::
 
-- it makes tuple construction explicit,
-- it provides transparent selection criteria,
-- it helps remove redundant or poorly separated combinations,
-- and it supports reproducible downstream analyses.
+   0\le O_{\mathrm{pdf}}\le 1,
 
-In practice, this is most useful whenever a workflow needs more structure
-than "use all pairs" but less bespoke code than writing manual tuple filters
-for every case.
+and
+
+.. math::
+
+   0\le O_{\mathrm{min\,area}}\le 1.
+
+When all selected distributions have equal integrated amplitudes,
+
+.. math::
+
+   O_{\mathrm{pdf}}=O_{\mathrm{min\,area}}.
+
+When all distributions are independently normalized to unit area,
+all three definitions coincide.
+
+A zero-area distribution produces zero overlap.
+
+Distributions defined on different redshift grids are aligned
+before the overlap is evaluated. The integral is computed
+numerically using the trapezoidal rule.
+
+Distribution overlap describes shared redshift support. It does
+not directly measure shared galaxy identities, physical
+correlations, or lensing efficiency.
+
+
+User-defined metrics
+--------------------
+
+The built-in overlap definition is not intended to cover every
+scientific application.
+
+Users can provide arbitrary scalar metrics of the form
+
+.. math::
+
+   M(z,n_{i_1},\ldots,n_{i_r})\longrightarrow\mathbb{R}.
+
+A metric receives a common redshift grid followed by the selected
+distributions in tuple-slot order.
+
+For example, a distance between two distributions may be
+defined as
+
+.. math::
+
+   D(n_i,n_j)
+   =
+   \int |n_i(z)-n_j(z)|\,\mathrm{d}z.
+
+The corresponding callable can be supplied directly:
+
+.. code-block:: python
+
+   import numpy as np
+   from binny.analysis import bin_pairs
+
+   def distance(z, a, b):
+       return np.trapezoid(np.abs(a - b), z)
+
+   pairs = bin_pairs(
+       tomo,
+       topology="upper",
+       where="distance() > 0.1",
+       metrics={"distance": distance},
+   )
+
+Custom metrics receive the supplied curve amplitudes without
+automatic normalization.
+
+Their definition, normalization, units and interpretation
+are determined entirely by the user.
+
+
+Further reading
+---------------
+
+See :doc:`/examples/analysis/selections` for practical
+examples of topology construction, mathematical selections,
+overlap diagnostics and custom metrics.

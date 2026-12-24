@@ -11,7 +11,6 @@ from binny import (
     axes,
     binning,
     calibration,
-    correlations,
     cosmology,
     nz,
     style,
@@ -33,7 +32,6 @@ PUBLIC_NAMESPACES = (
     binny,
     *PRIMARY_NAMESPACES,
     axes,
-    correlations,
     cosmology,
 )
 
@@ -111,17 +109,12 @@ def test_relocated_implementation_exports(namespace, module_name):
         "binny.tomography.composition",
         "binny.tomography.stats",
         "binny.utils.colors",
+        "binny.correlations",
     ],
 )
 def test_legacy_modules_removed(module_name):
     """Tests that obsolete implementation modules no longer exist."""
     assert find_spec(module_name) is None
-
-
-@pytest.mark.parametrize("name", correlations.__all__)
-def test_correlation_reexports(name):
-    """Tests that analysis exposes the original correlation utilities."""
-    assert getattr(analysis, name) is getattr(correlations, name)
 
 
 @pytest.mark.parametrize(

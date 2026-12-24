@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from numpy.testing import assert_allclose, assert_array_equal
+from numpy.testing import assert_array_equal
 
-from binny.analysis.combinations import make_bin_combo_filter
-from binny.correlations.bin_combo_filter import BinComboFilter
+from binny.analysis.combinations import (
+    bin_combinations,
+    bin_pairs,
+)
 from binny.tomography.core import Tomography, build_tomography
 
 
@@ -60,340 +62,6 @@ def other_tomo() -> Tomography:
     )
 
 
-def test_single_tomography_returns_filter(tomo: Tomography) -> None:
-    """Tests that a single tomography produces a bin-combination filter."""
-    result = make_bin_combo_filter(tomo)
-
-    assert isinstance(result, BinComboFilter)
-
-
-def test_single_tomography_uses_same_grid(tomo: Tomography) -> None:
-    """Tests that a single tomography preserves its redshift grid."""
-    result = make_bin_combo_filter(tomo)
-
-    assert_array_equal(result.z, tomo.z)
-
-
-def test_single_tomography_uses_two_slots(tomo: Tomography) -> None:
-    """Tests that a single tomography populates both filter slots."""
-    result = make_bin_combo_filter(tomo)
-
-    assert len(result.curves) == 2
-    assert result.curves[0] is tomo.bins
-    assert result.curves[1] is tomo.bins
-
-
-def test_single_tomography_preserves_bin_keys(tomo: Tomography) -> None:
-    """Tests that single-sample filtering preserves bin keys."""
-    result = make_bin_combo_filter(tomo)
-
-    assert list(result.curves[0]) == list(tomo.bins)
-    assert list(result.curves[1]) == list(tomo.bins)
-
-
-def test_single_tomography_preserves_curves(tomo: Tomography) -> None:
-    """Tests that single-sample filtering preserves bin curves."""
-    result = make_bin_combo_filter(tomo)
-
-    for key, curve in tomo.bins.items():
-        assert_allclose(result.curves[0][key], curve)
-        assert_allclose(result.curves[1][key], curve)
-
-
-def test_same_grid_two_tomographies(
-    tomo: Tomography,
-    z: np.ndarray,
-    edges: np.ndarray,
-) -> None:
-    """Tests that same-grid samples retain their original bin mappings."""
-    other = build_tomography(
-        z,
-        np.exp(-z),
-        edges,
-        method="deterministic",
-        normalize_bins=False,
-    )
-
-    result = make_bin_combo_filter(tomo, other)
-
-    assert_array_equal(result.z, z)
-    assert result.curves[0] is tomo.bins
-    assert result.curves[1] is other.bins
-
-
-def test_same_grid_preserves_distinct_samples(
-    tomo: Tomography,
-    z: np.ndarray,
-    edges: np.ndarray,
-) -> None:
-    """Tests that same-grid samples retain their distinct curves."""
-    other = build_tomography(
-        z,
-        np.exp(-z),
-        edges,
-        method="deterministic",
-        normalize_bins=False,
-    )
-
-    result = make_bin_combo_filter(tomo, other)
-
-    for key in tomo.bins:
-        assert_allclose(result.curves[0][key], tomo.bins[key])
-        assert_allclose(result.curves[1][key], other.bins[key])
-
-
-def test_different_grids_use_union(
-    tomo: Tomography,
-    other_tomo: Tomography,
-) -> None:
-    """Tests that different grids are combined into their union."""
-    result = make_bin_combo_filter(tomo, other_tomo)
-
-    expected = np.union1d(tomo.z, other_tomo.z)
-
-    assert_array_equal(result.z, expected)
-
-
-def test_different_grids_preserve_bin_keys(
-    tomo: Tomography,
-    other_tomo: Tomography,
-) -> None:
-    """Tests that union-grid interpolation preserves bin keys."""
-    result = make_bin_combo_filter(tomo, other_tomo)
-
-    assert list(result.curves[0]) == list(tomo.bins)
-    assert list(result.curves[1]) == list(other_tomo.bins)
-
-
-def test_different_grids_interpolate_first_sample(
-    tomo: Tomography,
-    other_tomo: Tomography,
-) -> None:
-    """Tests that the first sample is interpolated onto the union grid."""
-    result = make_bin_combo_filter(tomo, other_tomo)
-
-    for key, curve in tomo.bins.items():
-        expected = np.interp(
-            result.z,
-            tomo.z,
-            curve,
-            left=0.0,
-            right=0.0,
-        )
-
-        assert_allclose(result.curves[0][key], expected)
-
-
-def test_different_grids_interpolate_second_sample(
-    tomo: Tomography,
-    other_tomo: Tomography,
-) -> None:
-    """Tests that the second sample is interpolated onto the union grid."""
-    result = make_bin_combo_filter(tomo, other_tomo)
-
-    for key, curve in other_tomo.bins.items():
-        expected = np.interp(
-            result.z,
-            other_tomo.z,
-            curve,
-            left=0.0,
-            right=0.0,
-        )
-
-        assert_allclose(result.curves[1][key], expected)
-
-
-def test_interpolation_outside_support_is_zero() -> None:
-    """Tests that interpolation is zero outside each sample's support."""
-    z_a = np.linspace(0.0, 2.0, 101)
-    z_b = np.linspace(1.0, 3.0, 101)
-
-    tomo_a = build_tomography(
-        z_a,
-        np.exp(-z_a),
-        np.array([0.0, 1.0, 2.0]),
-        method="deterministic",
-        normalize_bins=False,
-    )
-    tomo_b = build_tomography(
-        z_b,
-        np.exp(-z_b),
-        np.array([1.0, 2.0, 3.0]),
-        method="deterministic",
-        normalize_bins=False,
-    )
-
-    result = make_bin_combo_filter(tomo_a, tomo_b)
-
-    outside_a = result.z > z_a[-1]
-    outside_b = result.z < z_b[0]
-
-    for curve in result.curves[0].values():
-        assert_array_equal(curve[outside_a], 0.0)
-
-    for curve in result.curves[1].values():
-        assert_array_equal(curve[outside_b], 0.0)
-
-
-def test_identical_grid_values_do_not_require_same_object(
-    tomo: Tomography,
-    z: np.ndarray,
-    edges: np.ndarray,
-) -> None:
-    """Tests that equal-valued grids need not share object identity."""
-    other = build_tomography(
-        z.copy(),
-        np.exp(-z),
-        edges,
-        method="deterministic",
-        normalize_bins=False,
-    )
-
-    result = make_bin_combo_filter(tomo, other)
-
-    assert result.z is tomo.z
-    assert result.curves[1] is other.bins
-
-
-@pytest.mark.parametrize(
-    ("topology", "expected"),
-    [
-        (
-            "pairs_all",
-            [
-                (0, 0),
-                (0, 1),
-                (0, 2),
-                (1, 0),
-                (1, 1),
-                (1, 2),
-                (2, 0),
-                (2, 1),
-                (2, 2),
-            ],
-        ),
-        (
-            "pairs_upper_triangle",
-            [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)],
-        ),
-        (
-            "pairs_diagonal",
-            [(0, 0), (1, 1), (2, 2)],
-        ),
-        (
-            "pairs_off_diagonal",
-            [(0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)],
-        ),
-    ],
-)
-def test_single_sample_topologies(
-    tomo: Tomography,
-    topology: str,
-    expected: list[tuple[int, int]],
-) -> None:
-    """Tests that single-sample topologies return the expected bin pairs."""
-    result = make_bin_combo_filter(tomo)
-    result.set_topology(topology)
-
-    assert result.values() == expected
-
-
-def test_cross_sample_cartesian_topology(
-    tomo: Tomography,
-    other_tomo: Tomography,
-) -> None:
-    """Tests that cross-sample Cartesian topology includes every bin pair."""
-    result = make_bin_combo_filter(tomo, other_tomo)
-    result.set_topology("pairs_cartesian")
-
-    expected = [(i, j) for i in tomo.bins for j in other_tomo.bins]
-
-    assert result.values() == expected
-
-
-def test_select_topology_from_spec(tomo: Tomography) -> None:
-    """Tests that topology selection works through a specification."""
-    spec = {
-        "topology": {
-            "name": "pairs_upper_triangle",
-        },
-    }
-
-    result = make_bin_combo_filter(tomo).select(spec)
-
-    assert result.values() == [
-        (0, 0),
-        (0, 1),
-        (0, 2),
-        (1, 1),
-        (1, 2),
-        (2, 2),
-    ]
-
-
-def test_select_with_score_relation(tomo: Tomography) -> None:
-    """Tests that score-relation filtering selects the expected bin pairs."""
-    spec = {
-        "topology": {
-            "name": "pairs_all",
-        },
-        "filters": [
-            {
-                "name": "score_relation",
-                "score": "mean",
-                "relation": "lt",
-            },
-        ],
-    }
-
-    result = make_bin_combo_filter(tomo).select(spec)
-
-    assert result.values() == [
-        (1, 0),
-        (2, 0),
-        (2, 1),
-    ]
-
-
-def test_select_with_overlap_filter(tomo: Tomography) -> None:
-    """Tests that overlap filtering selects the expected bin pairs."""
-    spec = {
-        "topology": {
-            "name": "pairs_all",
-        },
-        "filters": [
-            {
-                "name": "overlap_fraction",
-                "threshold": 0.0,
-                "compare": "gt",
-            },
-        ],
-    }
-
-    result = make_bin_combo_filter(tomo).select(spec)
-
-    assert result.values() == [
-        (0, 0),
-        (1, 1),
-        (2, 2),
-    ]
-
-
-def test_select_returns_same_filter(tomo: Tomography) -> None:
-    """Tests that selection returns the original filter object."""
-    result = make_bin_combo_filter(tomo)
-
-    selected = result.select(
-        {
-            "topology": {
-                "name": "pairs_diagonal",
-            },
-        }
-    )
-
-    assert selected is result
-
-
 def test_filter_does_not_modify_input_bins(
     tomo: Tomography,
     other_tomo: Tomography,
@@ -402,12 +70,297 @@ def test_filter_does_not_modify_input_bins(
     original_a = {k: v.copy() for k, v in tomo.bins.items()}
     original_b = {k: v.copy() for k, v in other_tomo.bins.items()}
 
-    result = make_bin_combo_filter(tomo, other_tomo)
-    result.set_topology("pairs_cartesian")
-    result.keep_if_overlap_fraction(threshold=0.0, compare="ge")
+    bin_pairs(tomo, other_tomo, where="overlap() >= 0")
 
     for key in original_a:
         assert_array_equal(tomo.bins[key], original_a[key])
 
     for key in original_b:
         assert_array_equal(other_tomo.bins[key], original_b[key])
+
+
+@pytest.mark.parametrize(
+    ("topology", "predicate"),
+    [
+        ("cartesian", lambda i, j: True),
+        ("diagonal", lambda i, j: i == j),
+        ("off_diagonal", lambda i, j: i != j),
+        ("upper", lambda i, j: i <= j),
+        ("lower", lambda i, j: i >= j),
+        ("strict_upper", lambda i, j: i < j),
+        ("strict_lower", lambda i, j: i > j),
+        ("nondecreasing", lambda i, j: i <= j),
+    ],
+)
+def test_bin_pairs_topologies(tomo, topology, predicate):
+    """Test mathematical pair selections."""
+    expected = [(i, j) for i in tomo.bin_indices for j in tomo.bin_indices if predicate(i, j)]
+    assert bin_pairs(tomo, topology=topology) == expected
+
+
+def test_bin_pairs_default(tomo):
+    """Test that the default imposes no symmetry."""
+    assert len(bin_pairs(tomo)) == tomo.n_bins**2
+
+
+def test_bin_pairs_mixed_samples(tomo, other_tomo):
+    """Test independent index domains."""
+    expected = [(i, j) for i in tomo.bin_indices for j in other_tomo.bin_indices]
+    assert bin_pairs(tomo, other_tomo) == expected
+
+
+@pytest.mark.parametrize("order", [1, 2, 3, 4])
+def test_bin_combinations_cartesian(tomo, order):
+    """Test arbitrary-order Cartesian combinations."""
+    from itertools import product
+
+    expected = list(product(tomo.bin_indices, repeat=order))
+    assert bin_combinations(tomo, order=order) == expected
+
+
+@pytest.mark.parametrize("order", [2, 3, 4])
+def test_bin_combinations_nondecreasing(tomo, order):
+    """Test arbitrary-order symmetric combinations."""
+    from itertools import combinations_with_replacement
+
+    expected = list(combinations_with_replacement(tomo.bin_indices, order))
+    assert bin_combinations(tomo, order=order, topology="nondecreasing") == expected
+
+
+@pytest.mark.parametrize("order", [2, 3, 4])
+def test_bin_combinations_diagonal(tomo, order):
+    """Test arbitrary-order diagonal combinations."""
+    expected = [(i,) * order for i in tomo.bin_indices]
+    assert bin_combinations(tomo, order=order, topology="diagonal") == expected
+
+
+def test_bin_combinations_mixed_samples(tomo, other_tomo):
+    """Test higher-order combinations of distinct samples."""
+    from itertools import product
+
+    expected = list(
+        product(
+            tomo.bin_indices,
+            other_tomo.bin_indices,
+            other_tomo.bin_indices,
+        )
+    )
+    assert bin_combinations(tomo, other_tomo, other_tomo) == expected
+
+
+@pytest.mark.parametrize("order", [0, -1, 2.5, True])
+def test_bin_combinations_invalid_order(tomo, order):
+    """Reject invalid combination orders."""
+    with pytest.raises(ValueError):
+        bin_combinations(tomo, order=order)
+
+
+def test_bin_combinations_inconsistent_order(tomo, other_tomo):
+    """Reject inconsistent sample counts and orders."""
+    with pytest.raises(ValueError):
+        bin_combinations(tomo, other_tomo, order=3)
+
+
+def test_bin_combinations_invalid_topology(tomo):
+    """Reject unknown topologies."""
+    with pytest.raises(ValueError):
+        bin_combinations(tomo, topology="unknown")
+
+
+def test_bin_combinations_incompatible_domains(tomo, other_tomo):
+    """Reject restricted topologies on different index domains."""
+    with pytest.raises(ValueError):
+        bin_pairs(tomo, other_tomo, topology="upper")
+
+
+def test_bin_combinations_pair_only_topology(tomo):
+    """Reject pair-specific topologies for higher-order tuples."""
+    with pytest.raises(ValueError):
+        bin_combinations(tomo, order=3, topology="upper")
+
+
+def test_where_indices(tomo):
+    """Select combinations using mathematical index relations."""
+    assert bin_pairs(tomo, where="indices[0] < indices[1]") == bin_pairs(
+        tomo, topology="strict_upper"
+    )
+
+
+def test_where_mean_redshift(tomo):
+    """Select bins ordered by mean redshift."""
+    assert bin_pairs(tomo, where="mean_z[0] < mean_z[1]") == bin_pairs(
+        tomo, topology="strict_upper"
+    )
+
+
+def test_where_median_redshift(tomo):
+    """Select bins ordered by median redshift."""
+    assert bin_pairs(tomo, where="median_z[0] < median_z[1]") == bin_pairs(
+        tomo, topology="strict_upper"
+    )
+
+
+def test_where_overlap(tomo):
+    """Select identical distributions by their overlap."""
+    assert bin_pairs(tomo, where="overlap() > 0.99") == bin_pairs(tomo, topology="diagonal")
+
+
+@pytest.mark.parametrize("normalization", ["pdf", "min_area"])
+def test_where_overlap_normalization(tomo, normalization):
+    """Support explicit overlap normalization."""
+    assert bin_pairs(
+        tomo,
+        where=f"overlap(normalization='{normalization}') > 0.99",
+    ) == bin_pairs(tomo, topology="diagonal")
+
+
+def test_where_boolean_conditions(tomo):
+    """Combine mathematical selection conditions."""
+    assert bin_pairs(
+        tomo,
+        where="mean_z[0] < mean_z[1] and overlap() < 0.1",
+    ) == bin_pairs(tomo, topology="strict_upper")
+
+
+def test_where_arithmetic(tomo):
+    """Support arithmetic and absolute differences."""
+    assert bin_pairs(
+        tomo,
+        where="abs(indices[1] - indices[0]) == 1",
+    ) == [(i, j) for i in tomo.bin_indices for j in tomo.bin_indices if abs(j - i) == 1]
+
+
+def test_where_higher_order(tomo):
+    """Apply expressions to arbitrary-order combinations."""
+    assert bin_combinations(
+        tomo,
+        order=3,
+        where="indices[0] <= indices[1] <= indices[2]",
+    ) == bin_combinations(tomo, order=3, topology="nondecreasing")
+
+
+def test_where_custom_metric(tomo):
+    """Evaluate a user-defined metric."""
+
+    def distance(z, a, b):
+        return np.trapezoid(np.abs(a - b), z)
+
+    assert bin_pairs(
+        tomo,
+        where="distance() == 0",
+        metrics={"distance": distance},
+    ) == bin_pairs(tomo, topology="diagonal")
+
+
+def test_where_custom_metric_mixed_grids(tomo, other_tomo):
+    """Pass aligned distributions to custom metrics."""
+    expected_z = np.union1d(tomo.z, other_tomo.z)
+
+    def metric(z, a, b):
+        np.testing.assert_array_equal(z, expected_z)
+        assert a.shape == b.shape == z.shape
+        return 1.0
+
+    assert bin_pairs(
+        tomo,
+        other_tomo,
+        where="metric() == 1",
+        metrics={"metric": metric},
+    ) == bin_pairs(tomo, other_tomo)
+
+
+@pytest.mark.parametrize(
+    "where",
+    [
+        "unknown() > 0",
+        "mean_z[2] > 0",
+        "mean_z[-1] > 0",
+        "overlap(normalization='unknown') > 0",
+        "overlap(foo='pdf') > 0",
+        "__import__('os')",
+        "indices.__class__",
+        "1 + 2",
+        "mean_z[0]",
+        "mean_z[0] <",
+    ],
+)
+def test_where_invalid_expression(tomo, where):
+    """Reject unsupported or invalid mathematical expressions."""
+    with pytest.raises(ValueError):
+        bin_pairs(tomo, where=where)
+
+
+def test_where_reserved_metric_name(tomo):
+    """Prevent custom metrics from replacing built-in operations."""
+    with pytest.raises(ValueError):
+        bin_pairs(
+            tomo,
+            where="overlap() > 0",
+            metrics={"overlap": lambda z, *curves: 1.0},
+        )
+
+
+def test_where_nonfinite_metric(tomo):
+    """Reject combinations with undefined metric comparisons."""
+    assert (
+        bin_pairs(
+            tomo,
+            where="metric() != 0",
+            metrics={"metric": lambda z, *curves: np.nan},
+        )
+        == []
+    )
+
+
+@pytest.mark.parametrize(
+    "where",
+    [
+        "not (metric() > 0)",
+        "metric() != 0",
+        "metric() == metric()",
+        "metric() < 0 or metric() >= 0",
+    ],
+)
+@pytest.mark.parametrize("value", [np.nan, np.inf, -np.inf])
+def test_where_undefined_comparisons(tomo, where, value):
+    """Undefined metrics must not satisfy selection conditions."""
+    assert (
+        bin_pairs(
+            tomo,
+            where=where,
+            metrics={"metric": lambda z, *curves: value},
+        )
+        == []
+    )
+
+
+@pytest.mark.parametrize(
+    "where",
+    [
+        "not mean_z[0]",
+        "mean_z[0] and indices[1] > 0",
+        "indices[0] == 0 or 1",
+        "-mean_z[0]",
+        "+indices[0]",
+    ],
+)
+def test_where_invalid_boolean_operands(tomo, where):
+    """Reject numerical values used as Boolean conditions."""
+    with pytest.raises(ValueError):
+        bin_pairs(tomo, where=where)
+
+
+def test_where_division_by_zero(tomo):
+    """Reject combinations with undefined arithmetic."""
+    assert bin_pairs(
+        tomo,
+        where="1 / (indices[0] - indices[1]) > 0",
+    ) == bin_pairs(tomo, topology="strict_lower")
+
+
+def test_where_negation(tomo):
+    """Support negation of valid mathematical conditions."""
+    assert bin_pairs(
+        tomo,
+        where="not (indices[0] == indices[1])",
+    ) == bin_pairs(tomo, topology="off_diagonal")

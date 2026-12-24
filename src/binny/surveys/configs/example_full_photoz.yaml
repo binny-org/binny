@@ -49,8 +49,7 @@ tomography:
           bin_numbering: zero_based
           excluded_bins: [1]
           correlation_selection:
-            topology:
-              name: pairs_upper_triangle
+            topology: upper
 
     nz:  # parent / underlying true-redshift distribution n(z)
       model: smail

@@ -186,15 +186,17 @@ filters through ``binny.analysis``.
 Using analysis metadata for correlation selection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Analysis metadata can be used directly with the existing Binny
-correlation-selection functionality when explicitly requested.
+Survey configurations may optionally store analysis-specific
+choices alongside the tomographic configuration.
 
-The optional ``correlation_selection`` mapping follows the specification
-accepted by ``BinComboFilter.select``. It may contain a topology and
-an ordered sequence of filtering criteria.
+These quantities remain descriptive metadata until explicitly
+used by the user. Binny does not automatically remove bins
+or restrict their combinations.
 
-For example, a user may select particular tomographic bins and restrict
-their correlation combinations:
+The optional ``correlation_selection`` mapping can contain
+arguments accepted by :func:`binny.analysis.bin_pairs`.
+
+For example:
 
 .. code-block:: yaml
 
@@ -204,17 +206,14 @@ their correlation combinations:
          bin_numbering: zero_based
          excluded_bins: [1]
          correlation_selection:
-           topology:
-             name: pairs_upper_triangle
+           topology: upper
 
-The following example loads the full photometric-redshift configuration
-and explicitly constructs the desired correlation pairs.
+The configuration can then be used to construct the desired
+combinations explicitly:
 
 .. code-block:: python
 
-   from copy import deepcopy
-
-   from binny.analysis import make_bin_combo_filter
+   from binny.analysis import bin_pairs
    from binny.surveys import build_survey_tomography
 
    result = build_survey_tomography(
@@ -227,59 +226,71 @@ and explicitly constructs the desired correlation pairs.
 
    included = set(analysis.get("included_bins", result.bins))
    excluded = set(analysis.get("excluded_bins", []))
+   allowed = included - excluded
 
-   keys = [
-       i for i in result.bins
-       if i in included and i not in excluded
+   selection = analysis.get("correlation_selection", {})
+
+   pairs = [
+       pair for pair in bin_pairs(result, **selection)
+       if all(index in allowed for index in pair)
    ]
-
-   selection = deepcopy(analysis["correlation_selection"])
-   selection["topology"]["keys"] = keys
-
-   pairs = (
-       make_bin_combo_filter(result)
-       .select(selection)
-       .values()
-   )
 
    print(pairs)
 
-The example returns the upper-triangular correlation combinations
-of bins 0, 2 and 3. All four original tomographic distributions
-remain available in the tomography object.
+For the four-bin photometric-redshift example, this returns the
+upper-triangular combinations of bins 0, 2 and 3.
 
-The example uses Binny's zero-based bin indices. Published bin
-identifiers following a different numbering convention must be
-converted before passing them to the correlation-selection API.
+All four original redshift distributions remain available in
+the tomography object.
 
-When both inclusion and exclusion lists are supplied, the code
-above retains their difference: included bins that are not excluded.
+Published bin identifiers must be converted to the indexing
+convention used by the tomography when necessary.
 
-The same workflow applies to the full spectroscopic-redshift
+The same workflow applies to the spectroscopic-redshift
 configuration, ``example_full_specz.yaml``.
 
-Explicit topology keys may also be supplied directly within the
-selection specification:
+
+Mathematical selection conditions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Additional selection conditions may be stored directly in
+the configuration:
 
 .. code-block:: yaml
 
    correlation_selection:
-     topology:
-       name: pairs_cartesian
-       keys:
-         - [0, 2]
-         - [1, 3]
+     topology: strict_upper
+     where: "mean_z[1] - mean_z[0] > 0.2 and overlap() <= 0.15"
 
-Here the two key lists refer to the two distinct samples supplied
-to the bin-combination filter.
+For combinations between distinct samples, the configuration
+may instead specify:
 
-Additional filters, including overlap-based and redshift-ordering
-criteria, can be specified using the existing combination-filter
-specification.
+.. code-block:: yaml
 
-All these operations are independent of tomography construction.
-Multipole ranges, angular scale cuts and physical scale cuts remain
-descriptive metadata for downstream analysis software.
+   correlation_selection:
+     topology: cartesian
+     where: "mean_z[0] < mean_z[1] and overlap() <= 0.2"
+
+The selection can then be applied using:
+
+.. code-block:: python
+
+   pairs = bin_pairs(lens, source, **selection)
+
+These conditions are illustrative rather than recommended
+survey-specific analysis cuts.
+
+See :ref:`bin-combination-topologies` for the complete topology
+definitions and :ref:`bin-combination-expressions` for the
+supported mathematical expressions.
+
+Further examples are provided in
+:doc:`/examples/analysis/selections`.
+
+All these operations remain independent of tomography construction.
+Multipole ranges, angular scale cuts, physical scale cuts and other
+analysis metadata are interpreted by the downstream analysis
+software.
 
 
 .. dropdown:: Full photometric-redshift YAML example

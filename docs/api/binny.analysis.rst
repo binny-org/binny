@@ -2,7 +2,6 @@ binny.analysis package
 ======================
 
 .. automodule:: binny.analysis
-   :exclude-members: BinComboFilter
    :members:
    :show-inheritance:
    :undoc-members:

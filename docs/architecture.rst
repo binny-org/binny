@@ -393,11 +393,6 @@ the primary workflow.
      - Coordinate grids and bin boundaries
      - Provides coordinate grid generators and numerical
        implementations of bin-edge construction schemes.
-   * - ``binny.correlations``
-     - Correlation and combination utilities
-     - Provides distribution metrics, scoring functions,
-       bin-combination filtering, and pair and tuple
-       construction utilities.
    * - ``binny.cosmology``
      - Cosmological calculations
      - Provides cosmology-dependent distances, volume weights,
@@ -414,8 +409,9 @@ also exposed through the primary API namespaces where
 appropriate.
 
 For example, bin-edge generators are accessible through
-``binny.binning``, while correlation and bin-combination
-utilities are accessible through ``binny.analysis``.
+``binny.binning``. Bin combinations, mathematical selections,
+distribution comparisons, and overlap diagnostics are provided
+by ``binny.analysis``.
 
 These interfaces reuse the underlying implementations
 rather than introducing separate numerical prescriptions.

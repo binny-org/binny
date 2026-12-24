@@ -140,7 +140,7 @@ def test_analysis_metadata_override():
 )
 def test_analysis_metadata_correlation_selection(config_file, year, role, expected):
     """Tests explicit correlation selection using YAML analysis metadata."""
-    from binny.analysis import make_bin_combo_filter
+    from binny.analysis import bin_pairs
 
     result = build_survey_tomography(
         config_file=config_file,
@@ -157,12 +157,12 @@ def test_analysis_metadata_correlation_selection(config_file, year, role, expect
     included = set(analysis.get("included_bins", result.bins))
     excluded = set(analysis.get("excluded_bins", []))
 
-    keys = [index for index in result.bins if index in included and index not in excluded]
+    allowed = included - excluded
+    selection = analysis["correlation_selection"]
 
-    selection = deepcopy(analysis["correlation_selection"])
-    selection["topology"]["keys"] = keys
-
-    pairs = make_bin_combo_filter(result).select(selection).values()
+    pairs = [
+        pair for pair in bin_pairs(result, **selection) if all(index in allowed for index in pair)
+    ]
 
     assert pairs == expected
     assert result.bins.keys() == original_bins.keys()
