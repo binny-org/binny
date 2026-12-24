@@ -27,7 +27,6 @@ Specialized namespaces
    :maxdepth: 2
 
    binny.axes
-   binny.correlations
    binny.cosmology
 
 Supporting utilities

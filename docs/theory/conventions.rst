@@ -88,9 +88,13 @@ Detailed definitions and explanations follow below.
    * - Matrix indexing
      - :math:`M_{ij}`
      - :math:`i` is the row and :math:`j` is the column.
+   * - Default combination topology
+     - ``cartesian``
+     - All ordered combinations; no symmetry is assumed.
    * - Symmetric correlations
-     - :math:`i\leq j`
-     - Upper-triangular ordering is a common convention.
+     - :math:`i\leq j` or :math:`i\geq j`
+     - Either inclusive triangle may be used when permutations
+       are physically equivalent.
    * - Cross-sample correlations
      - :math:`(i,j)`
      - Ordered bin pairs with distinct sample roles; symmetry is not assumed.
@@ -479,9 +483,14 @@ evaluated or stored.
 When matrices are visualised, however, the full symmetric matrix may
 be shown for clarity.
 
-Binny provides several bin-pair ordering and selection conventions,
-including upper-triangular, lower-triangular, diagonal, off-diagonal,
-and Cartesian combinations.
+Binny uses the Cartesian topology by default, without assuming
+symmetry or removing permutation redundancy.
+
+Users can explicitly select diagonal, off-diagonal, upper,
+lower, strict triangular, or nondecreasing combinations.
+
+See :ref:`bin-combination-topologies` for the mathematical definitions
+and visual representations of these topologies.
 
 For correlations between different galaxy samples, such as lens and
 source samples, the corresponding bin indices have distinct roles.
@@ -935,4 +944,7 @@ should include their scientific references.
 Analysis metadata is descriptive and optional. Binny does not
 automatically apply scale cuts, exclude bins, or restrict correlation
 combinations. Correlation selections may be applied explicitly using
-the existing bin-combination filtering API.
+:func:`binny.analysis.bin_pairs` or
+:func:`binny.analysis.bin_combinations`.
+
+See :doc:`/examples/analysis/selections` for practical examples.
