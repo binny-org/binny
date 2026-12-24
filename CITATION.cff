@@ -4,7 +4,7 @@ message: >
   metadata below.
 
 title: "binny: Flexible binning algorithms for cosmology"
-version: 2.5.0
+version: 2.6.0
 date-released: 2026-12-24
 
 authors:
