@@ -6,11 +6,11 @@ import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.colors import to_rgba
 
-from binny.nz import nz_model
 from binny.analysis import (
     bin_centers,
     population_stats,
 )
+from binny.nz import nz_model
 from binny.tomography import build_tomography_from_spec
 
 DEFAULT_FONTSIZE = 19

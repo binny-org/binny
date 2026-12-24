@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Documentation and animations
+
+- Update tomographic pair animations to use the functional bin selection API.
+- Reuse shared PSF geometry utilities in animation scripts.
+- Preserve full numerical precision in overlap-based selection visualizations.
+- Regenerate the lens-source pair selection animation.
+- Resolve linting issues across documentation scripts.
+
 ### Bin combinations and selection (breaking changes)
 
 - Replace the class-based correlation filtering API with the functional

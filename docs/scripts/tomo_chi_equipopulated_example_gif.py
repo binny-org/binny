@@ -302,7 +302,7 @@ annotation_positions = [
     (0.54, 0.93),
 ]
 
-for panel, (ax, (xpos, ypos)) in enumerate(zip(axes, annotation_positions, strict=True)):
+for ax, (xpos, ypos) in zip(axes, annotation_positions, strict=True):
     annotation = ax.text(
         xpos,
         ypos,

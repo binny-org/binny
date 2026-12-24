@@ -6,6 +6,7 @@ import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.patches import Polygon
 
+from binny.analysis import bin_pairs
 from binny.nz import nz_model
 from binny.tomography import build_tomography_from_spec
 
@@ -13,10 +14,6 @@ from binny.tomography import build_tomography_from_spec
 def ordered_curves(bin_dict):
     keys = sorted(bin_dict.keys())
     return [np.asarray(bin_dict[k], dtype=float) for k in keys]
-
-
-def pair_list(n_bins):
-    return [(i, j) for i in range(n_bins) for j in range(i, n_bins)]
 
 
 def square_triangles(x, y, size=0.42):
@@ -63,7 +60,8 @@ spec = {
 result = build_tomography_from_spec(z=z, nz=nz, tomo_spec=spec)
 curves = ordered_curves(result.bins)
 n_bins = len(curves)
-pairs = pair_list(n_bins)
+bin_positions = {key: position for position, key in enumerate(sorted(result.bins))}
+pairs = [(bin_positions[i], bin_positions[j]) for i, j in bin_pairs(result, topology="upper")]
 
 colors = cmr.take_cmap_colors(
     "viridis",
@@ -281,9 +279,8 @@ axm.tick_params(
 axm.grid(False)
 
 matrix = np.full((n_bins, n_bins), np.nan)
-for i in range(n_bins):
-    for j in range(i, n_bins):
-        matrix[i, j] = 0.3
+for i, j in pairs:
+    matrix[i, j] = 0.3
 
 axm.imshow(
     matrix,
