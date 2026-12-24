@@ -1,5 +1,5 @@
-HSC survey
-==========
+HSC
+===
 
 Binny provides the released tomographic redshift distributions
 from the Hyper Suprime-Cam Subaru Strategic Program (HSC-SSP),

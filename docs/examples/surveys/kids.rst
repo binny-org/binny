@@ -1,5 +1,5 @@
-KiDS survey
-===========
+KiDS
+====
 
 
 Binny provides the calibrated source galaxy redshift distributions

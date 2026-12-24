@@ -1,5 +1,5 @@
-SPHEREx survey
-==============
+SPHEREx
+=======
 
 Binny provides forecast configurations for the Spectro-Photometer
 for the History of the Universe, Epoch of Reionization and Ices

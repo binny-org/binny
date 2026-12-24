@@ -1,5 +1,5 @@
-4MOST survey
-============
+4MOST
+=====
 
 Binny provides analytical redshift distributions and tomographic
 configurations for the 4-metre Multi-Object Spectroscopic Telescope

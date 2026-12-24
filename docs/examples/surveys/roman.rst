@@ -1,5 +1,5 @@
-Roman survey
-============
+Roman
+=====
 
 Binny provides analytical Roman forecast configurations based on
 the High Latitude Survey (HLS) and wide survey scenarios

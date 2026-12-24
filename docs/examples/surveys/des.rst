@@ -1,5 +1,5 @@
-DES survey
-==========
+DES
+===
 
 Binny provides calibrated tomographic redshift distributions from
 the Dark Energy Survey (DES) Year 1 (Y1), Year 3 (Y3) and

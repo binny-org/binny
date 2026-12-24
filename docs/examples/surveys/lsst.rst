@@ -1,5 +1,5 @@
-LSST survey
-===========
+LSST
+====
 
 Binny provides analytical LSST forecast configurations for lens
 and source galaxy samples in Year 1 and Year 10.
