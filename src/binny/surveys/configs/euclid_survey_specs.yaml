@@ -214,6 +214,7 @@ tomography:
     number_density:
       unit: arcmin^-2
       definition: published_galaxy_surface_density
+      fraction_mode: parent
       per_bin:
       - 1.86742
       - 1.86744
@@ -412,6 +413,7 @@ tomography:
     number_density:
       unit: arcmin^-2
       definition: published_galaxy_surface_density
+      fraction_mode: parent
       per_bin:
       - 1.86742
       - 1.86744

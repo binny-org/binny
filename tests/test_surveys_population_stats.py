@@ -95,6 +95,7 @@ def test_euclid_source_angular_density() -> None:
     """Tests that Euclid source density is allocated across source bins."""
     tomo = build_survey_tomography(
         "euclid",
+        year="nominal",
         role="source",
         include_tomo_metadata=True,
     )
@@ -109,6 +110,7 @@ def test_survey_population_stats_counts() -> None:
     """Tests that survey area determines angular population counts."""
     tomo = build_survey_tomography(
         "euclid",
+        year="nominal",
         role="source",
         include_tomo_metadata=True,
     )
@@ -130,6 +132,7 @@ def test_euclid_per_bin_density() -> None:
     """Tests that Euclid published per-bin densities are preserved."""
     tomo = build_survey_tomography(
         "euclid",
+        year="nominal",
         role="lens",
         include_tomo_metadata=True,
     )
@@ -148,6 +151,7 @@ def test_euclid_density_rejects_changed_bin_edges() -> None:
     """Tests that published densities cannot be assigned to different intervals."""
     tomo = build_survey_tomography(
         "euclid",
+        year="nominal",
         role="lens",
         overrides={
             "bins": {"edges": [0.9, 1.05, 1.25, 1.55, 1.8]},
@@ -163,6 +167,7 @@ def test_euclid_density_preserves_absolute_fractions() -> None:
     """Tests that comoving densities are independent of fraction normalization."""
     tomo = build_survey_tomography(
         "euclid",
+        year="nominal",
         role="lens",
         include_tomo_metadata=True,
     )
@@ -361,3 +366,25 @@ def test_tabulated_population_rejects_modified_selection(
 
     with pytest.raises(ValueError, match="unmodified spectroscopic selection"):
         survey_population_stats(tomo)
+
+
+@pytest.mark.parametrize("role", ["source", "lens"])
+@pytest.mark.parametrize("fraction_mode", [None, "parent", "selected"])
+def test_euclid_dr3_like_angular_density(role, fraction_mode):
+    """Tests that CLOE published angular densities are recovered."""
+    tomo = build_survey_tomography(
+        "euclid",
+        year="dr3_like",
+        role=role,
+        include_tomo_metadata=True,
+    )
+
+    density = tomo.spec["sample_properties"]["number_density"]
+    stats = survey_population_stats(tomo, fraction_mode=fraction_mode)
+
+    assert stats["fraction_mode"] == (fraction_mode or "parent")
+    assert stats["angular_density_total"] == pytest.approx(density["total"])
+    assert stats["angular_density_per_bin"] == pytest.approx(
+        dict(enumerate(density["per_bin"])),
+        rel=1e-12,
+    )

@@ -85,6 +85,7 @@ def _build_entry(
         properties["number_density"] = {
             "unit": "arcmin^-2",
             "definition": "published_galaxy_surface_density",
+            "fraction_mode": "parent",
             "per_bin": densities,
             "total": sum(densities),
             "n_gal_arcmin2": sum(densities),
