@@ -2,6 +2,7 @@
 
 from binny.surveys.des import download_des_data
 from binny.surveys.desi import download_desi_nz
+from binny.surveys.euclid import download_euclid_data
 from binny.surveys.hsc import download_hsc_data
 from binny.surveys.kids import download_kids_data
 from binny.surveys.sky import (
@@ -33,6 +34,7 @@ from binny.surveys.survey_presets import (
 __all__ = [
     "download_des_data",
     "download_desi_nz",
+    "download_euclid_data",
     "download_hsc_data",
     "download_kids_data",
     "arcmin2_to_deg2",
