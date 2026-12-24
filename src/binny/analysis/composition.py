@@ -73,28 +73,33 @@ def interpolate_tomography(
 
 
 def align_bin_grids(
-    z_a: np.ndarray,
-    bins_a: Mapping[int, np.ndarray],
-    z_b: np.ndarray,
-    bins_b: Mapping[int, np.ndarray],
-) -> tuple[np.ndarray, dict[int, np.ndarray], dict[int, np.ndarray]]:
-    """Align two bin collections onto their union redshift grid."""
-    z_a = np.asarray(z_a, dtype=float)
-    z_b = np.asarray(z_b, dtype=float)
+    *collections,
+) -> tuple:
+    """Align bin collections onto their union redshift grid.
 
-    if np.array_equal(z_a, z_b):
-        return z_a, dict(bins_a), dict(bins_b)
+    Supply alternating redshift grids and bin mappings.
+    Returns the common grid followed by the aligned mappings.
+    """
+    if not collections or len(collections) % 2:
+        raise ValueError("Supply alternating redshift grids and bin mappings.")
 
-    z_common = np.union1d(z_a, z_b)
+    grids = [np.asarray(z, dtype=float) for z in collections[::2]]
+    bins = collections[1::2]
 
-    aligned_a = {
-        i: np.interp(z_common, z_a, curve, left=0.0, right=0.0) for i, curve in bins_a.items()
-    }
-    aligned_b = {
-        i: np.interp(z_common, z_b, curve, left=0.0, right=0.0) for i, curve in bins_b.items()
-    }
+    z_common = grids[0]
 
-    return z_common, aligned_a, aligned_b
+    for z in grids[1:]:
+        if not np.array_equal(z_common, z):
+            z_common = np.union1d(z_common, z)
+
+    aligned = [
+        dict(mapping)
+        if np.array_equal(z, z_common)
+        else {i: np.interp(z_common, z, curve, left=0.0, right=0.0) for i, curve in mapping.items()}
+        for z, mapping in zip(grids, bins, strict=True)
+    ]
+
+    return z_common, *aligned
 
 
 def combine_tomographies(

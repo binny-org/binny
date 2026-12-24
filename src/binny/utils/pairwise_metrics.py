@@ -18,6 +18,7 @@ from binny.utils.validators import (
 MetricUnit: TypeAlias = Literal["fraction", "percent"]
 
 __all__ = [
+    "overlap",
     "pair_min",
     "pair_cosine",
     "pair_js",
@@ -26,6 +27,69 @@ __all__ = [
     "fill_symmetric",
     "apply_unit",
 ]
+
+
+def overlap(
+    z: FloatArray1D,
+    *curves: FloatArray1D,
+    normalization: str = "pdf",
+) -> float:
+    """Compute the common overlap of redshift distributions.
+
+    Args:
+        z: Common redshift grid.
+        *curves: Distributions evaluated on the grid.
+        normalization: Overlap normalization:
+            "pdf" normalizes each distribution independently.
+            "min_area" divides by the smallest integrated area.
+            "none" returns the unnormalized overlap integral.
+
+    Returns:
+        Common overlap of the distributions.
+
+    Raises:
+        ValueError: If the grid, distributions or normalization
+            are invalid.
+    """
+    if normalization not in ("pdf", "min_area", "none"):
+        raise ValueError(f"Unknown overlap normalization: {normalization!r}.")
+
+    if not curves:
+        raise ValueError("At least one distribution is required.")
+
+    z = np.asarray(z, dtype=float)
+
+    if z.ndim != 1 or z.size < 2 or not np.all(np.isfinite(z)) or np.any(np.diff(z) <= 0):
+        raise ValueError("z must be finite and strictly increasing.")
+
+    arrays = np.asarray(curves, dtype=float)
+
+    if arrays.shape != (len(curves), z.size):
+        raise ValueError("Distributions must have the same shape as z.")
+
+    if not np.all(np.isfinite(arrays)) or np.any(arrays < 0):
+        raise ValueError("Distributions must be finite and nonnegative.")
+
+    if normalization == "none":
+        return float(np.trapezoid(np.min(arrays, axis=0), z))
+
+    areas = np.trapezoid(arrays, z, axis=1)
+
+    if not np.all(np.isfinite(areas)):
+        raise ValueError("Distribution integrals must be finite.")
+
+    if np.any(areas == 0):
+        return 0.0
+
+    if normalization == "pdf":
+        arrays = arrays / areas[:, None]
+
+    value = np.trapezoid(np.min(arrays, axis=0), z)
+
+    if normalization == "min_area":
+        value /= np.min(areas)
+
+    return float(np.clip(value, 0.0, 1.0))
 
 
 def _pair_min_kernel(
@@ -50,7 +114,7 @@ def _pair_min_kernel(
     Returns:
         The overlap integral for bins ``i`` and ``j``.
     """
-    return float(np.trapezoid(np.minimum(curves[i], curves[j]), x=z))
+    return overlap(z, curves[i], curves[j], normalization="none")
 
 
 def _pair_cosine_kernel(

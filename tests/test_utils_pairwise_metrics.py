@@ -6,6 +6,7 @@ import pytest
 from binny.utils.pairwise_metrics import (
     apply_unit,
     fill_symmetric,
+    overlap,
     pair_cosine,
     pair_hellinger,
     pair_js,
@@ -125,3 +126,139 @@ def test_apply_unit_rejects_unknown_unit():
     """Tests that apply_unit rejects unknown unit strings."""
     with pytest.raises(ValueError, match=r'unit must be "fraction" or "percent"'):
         apply_unit({0: {0: 1.0}}, unit="nope")  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("normalization", "expected"),
+    [
+        ("pdf", 0.875),
+        ("min_area", 1.0),
+        ("none", 2.0),
+    ],
+)
+def test_overlap_normalizations(normalization, expected):
+    """Test distinct overlap normalization conventions."""
+    z = np.linspace(0.0, 1.0, 101)
+    a = np.full_like(z, 2.0)
+    b = 2.0 + 4.0 * z
+
+    assert overlap(z, a, b, normalization=normalization) == pytest.approx(expected)
+
+
+def test_overlap_default_normalization():
+    """The default compares probability density functions."""
+    z = np.linspace(0.0, 1.0, 101)
+    a = np.ones_like(z)
+
+    assert overlap(z, a, 3.0 * a) == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize("order", [1, 2, 3, 4])
+def test_overlap_arbitrary_order(order):
+    """Support arbitrary numbers of distributions."""
+    z = np.linspace(0.0, 1.0, 101)
+    curves = [(i + 1) * np.ones_like(z) for i in range(order)]
+
+    assert overlap(z, *curves) == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize("normalization", ["pdf", "min_area", "none"])
+def test_overlap_zero_distribution(normalization):
+    """Empty distributions have zero common overlap."""
+    z = np.linspace(0.0, 1.0, 101)
+
+    assert (
+        overlap(
+            z,
+            np.ones_like(z),
+            np.zeros_like(z),
+            normalization=normalization,
+        )
+        == 0.0
+    )
+
+
+def test_overlap_invalid_normalization():
+    """Reject unknown normalization prescriptions."""
+    z = np.linspace(0.0, 1.0, 101)
+
+    with pytest.raises(ValueError):
+        overlap(z, np.ones_like(z), normalization="unknown")
+
+
+@pytest.mark.parametrize("value", [-1.0, np.nan, np.inf])
+def test_overlap_invalid_distribution(value):
+    """Reject negative and nonfinite distributions."""
+    z = np.linspace(0.0, 1.0, 101)
+
+    with pytest.raises(ValueError):
+        overlap(z, np.full_like(z, value))
+
+
+def test_overlap_invalid_grid():
+    """Reject nonmonotonic grids."""
+    z = np.array([0.0, 1.0, 0.5])
+
+    with pytest.raises(ValueError):
+        overlap(z, np.ones_like(z))
+
+
+def test_overlap_missing_distributions():
+    """Require at least one distribution."""
+    z = np.linspace(0.0, 1.0, 101)
+
+    with pytest.raises(ValueError):
+        overlap(z)
+
+
+def test_overlap_incompatible_shapes():
+    """Require distributions evaluated on the supplied grid."""
+    z = np.linspace(0.0, 1.0, 101)
+
+    with pytest.raises(ValueError):
+        overlap(z, np.ones(10))
+
+
+def _tri(z, center, width):
+    """Return a nonnegative triangular distribution."""
+    return np.maximum(0.0, 1.0 - np.abs(z - center) / width)
+
+
+def test_overlap_partial_distributions():
+    """Test partially overlapping distributions with known overlap."""
+    z = np.linspace(0.0, 1.0, 501)
+    a = _tri(z, 0.4, 0.2)
+    b = _tri(z, 0.5, 0.2)
+
+    assert overlap(z, a, b) == pytest.approx(0.5625)
+
+
+def test_overlap_independent_rescaling():
+    """PDF overlap is invariant under independent rescaling."""
+    z = np.linspace(0.0, 1.0, 501)
+    a = _tri(z, 0.4, 0.2)
+    b = _tri(z, 0.5, 0.2)
+
+    assert overlap(z, 7.0 * a, 0.3 * b) == pytest.approx(overlap(z, a, b))
+
+
+def test_overlap_disjoint_distributions():
+    """Disjoint distributions have zero overlap."""
+    z = np.linspace(0.0, 1.0, 501)
+    a = _tri(z, 0.2, 0.1)
+    b = _tri(z, 0.8, 0.1)
+
+    assert overlap(z, a, b) == pytest.approx(0.0)
+
+
+@pytest.mark.parametrize("normalization", ["pdf", "min_area", "none"])
+def test_overlap_permutation_invariance(normalization):
+    """Overlap is independent of distribution ordering."""
+    z = np.linspace(0.0, 1.0, 501)
+    a = _tri(z, 0.4, 0.2)
+    b = _tri(z, 0.5, 0.3)
+    c = _tri(z, 0.6, 0.2)
+
+    assert overlap(z, a, b, c, normalization=normalization) == pytest.approx(
+        overlap(z, c, a, b, normalization=normalization)
+    )
