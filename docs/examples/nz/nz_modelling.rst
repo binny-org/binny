@@ -382,6 +382,156 @@ showing simpler toy or mixture-based examples.
    plt.tight_layout()
 
 
+Population-weighted mixtures
+----------------------------
+
+Combine different distribution families using relative population
+abundances.
+
+.. plot::
+   :include-source: True
+   :width: 620
+
+   import matplotlib.pyplot as plt
+   import numpy as np
+
+   from binny.nz import nz_model
+   from binny.style import get_colors
+
+   z = np.linspace(0, 2.5, 1000)
+
+   components = [
+       {
+           "model": "smail",
+           "params": {"z0": 0.3, "alpha": 2, "beta": 1.5},
+           "weight": 0.7,
+       },
+       {
+           "model": "gaussian",
+           "params": {"mu": 1.4, "sigma": 0.18},
+           "weight": 0.3,
+       },
+   ]
+
+   fig, ax = plt.subplots(figsize=(8, 5))
+
+   for component, color in zip(components, get_colors(2), strict=True):
+       curve = component["weight"] * nz_model(
+           component["model"], z,
+           **component["params"], normalize=True,
+       )
+       ax.fill_between(
+           z, curve, color=color, alpha=0.65,
+           label=component["model"].title(),
+       )
+       ax.plot(z, curve, color="k", linewidth=1.8)
+
+   ax.plot(
+       z, nz_model("mixture", z, components=components),
+       color="k", linestyle="--", label="Mixture",
+   )
+
+   ax.set(xlabel=r"$z$", ylabel=r"$n(z)$", ylim=(0, None))
+   ax.legend()
+   fig.tight_layout()
+
+
+Tabulated distributions
+-----------------------
+
+Compare interpolation methods for the same numerical distribution.
+
+.. plot::
+   :include-source: True
+   :width: 620
+
+   import matplotlib.pyplot as plt
+   import numpy as np
+
+   from binny.nz import nz_model
+   from binny.style import get_colors
+
+   z_input = np.array([0.3, 0.6, 0.9, 1.2, 1.5])
+   nz_input = np.array([0.4, 1.0, 1.2, 0.8, 0.4])
+   z = np.linspace(0, 1.8, 1000)
+
+   methods = ["linear", "cubic", "log_cubic"]
+
+   fig, ax = plt.subplots(figsize=(8, 5))
+
+   for method, color in zip(methods, get_colors(3), strict=True):
+       curve = nz_model(
+           "tabulated", z,
+           z_input=z_input,
+           nz_input=nz_input,
+           interpolation=method,
+           extrapolation="linear",
+           z_range=(0.2, 1.6),
+       )
+       ax.plot(z, curve, color=color, label=method)
+
+   ax.scatter(z_input, nz_input, color="k", label="Input nodes")
+   ax.set(xlabel=r"$z$", ylabel=r"$n(z)$", ylim=(0, None))
+   ax.legend()
+   fig.tight_layout()
+
+
+Cosmology-dependent distributions
+---------------------------------
+
+Compare constant and evolving comoving number densities.
+
+.. plot::
+   :include-source: True
+   :width: 620
+
+   import matplotlib.pyplot as plt
+   import numpy as np
+   import pyccl as ccl
+
+   from binny.nz import nz_model
+   from binny.style import get_colors
+
+   cosmo = ccl.Cosmology(
+       Omega_c=0.25, Omega_b=0.05,
+       h=0.7, sigma8=0.8, n_s=0.96,
+       transfer_function="eisenstein_hu",
+   )
+
+   z = np.linspace(0, 2, 1000)
+
+   volume = nz_model(
+       "volume_limited", z,
+       zmin=0.2, zmax=1.5,
+       cosmo=cosmo, normalize=True,
+   )
+
+   density = nz_model(
+       "comoving_density", z,
+       z_input=[0.2, 0.5, 0.8, 1.1, 1.5],
+       density_input=[0.008, 0.005, 0.002, 0.0005],
+       interpolation="step",
+       cosmo=cosmo, normalize=True,
+   )
+
+   fig, ax = plt.subplots(figsize=(8, 5))
+
+   curves = {
+       "Volume limited": volume,
+       "Evolving density": density,
+   }
+
+   for (label, curve), color in zip(
+       curves.items(), get_colors(2), strict=True
+   ):
+       ax.fill_between(z, curve, color=color, alpha=0.65, label=label)
+       ax.plot(z, curve, color="k", linewidth=1.8)
+
+   ax.set(xlabel=r"$z$", ylabel=r"$n(z)$", ylim=(0, None))
+   ax.legend()
+   fig.tight_layout()
+
+
 Inspecting model values directly
 --------------------------------
 

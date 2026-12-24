@@ -9,8 +9,9 @@
 - Support five galaxy redshift-precision populations and
   Gaussian observed-redshift assignment.
 - Add cosmology-dependent comoving number-density distributions.
-- Extend tabulated redshift distributions with step, cubic and
-  log-cubic interpolation and bounded extrapolation.
+- Extend tabulated redshift distributions with cubic and log-cubic
+  interpolation and bounded extrapolation.
+- Support piecewise-constant comoving number densities.
 - Include forecast survey footprints, angular number densities,
   redshift precision ranges and reference cosmology metadata.
 - Support native forecast intervals, PowerFull logarithmic
@@ -55,7 +56,10 @@
 - Add Euclid tomography examples and population statistics
   regression tests.
 
-### Survey documentation
+### Documentation
+
+- Extend parent redshift distribution theory and examples to cover
+  population mixtures, interpolation and cosmology-dependent models.
 
 - Harmonize the structure and terminology of all seven survey
   example pages.
