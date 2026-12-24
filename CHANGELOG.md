@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+### HSC survey support
+
+- Add HSC Y1 and Y3 source galaxy presets and the HSC Y3 SDSS/BOSS
+  spectroscopic lens preset.
+- Include all 11 released tomographic redshift distributions,
+  preserving original redshift grids and numerical values.
+- Add reproducible data download, checksum verification, extraction
+  and preset generation tools.
+- Include published survey footprints, effective number densities,
+  galaxy counts, selection boundaries and calibration metadata.
+- Include published analysis scale cuts and correlation selections.
+- Support population-weighted lens parent reconstruction and custom
+  source tomography with user-supplied population weights.
+- Cross-validate HSC Y3 source distributions against the CosmoSIS
+  Standard Library.
+- Document data provenance, redistribution status, SHA-256 checksums
+  and scientific references.
+- Add redshift and comoving-distance tomography examples and
+  regression tests.
+
 ### Optional analysis metadata
 
 - Document optional survey and sample analysis metadata, including scale cuts,
@@ -71,6 +91,10 @@
 - Ensure consistent inclusion of the final bin boundary in deterministic, spectroscopic and zero-scatter photometric binning.
 
 ### Documentation and testing
+
+- Standardize compact table styling throughout the documentation.
+- Add a comprehensive quick overview of mathematical, numerical
+  and scientific conventions.
 
 - Document numerical redshift extents and optional survey grid extension.
 - Add analytical, numerical, and backward-compatibility regression tests.

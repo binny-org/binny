@@ -1,0 +1,21 @@
+extension: nz_lens
+redshift_coordinate: histogram_edges_and_centres
+n_bins: 3
+n_redshift_samples: 299
+native_normalization: galaxy_counts
+NGAL:
+- 119978.0
+- 89980.0
+- 91279.0
+release: y3
+role: lens
+source_file: hscy3_3x2_b0.fits
+source_file_sha256: 7c542a9ed8871f456e9216689bde8888bab76c703639138a434a080371842c07
+columns:
+- z_low
+- z_mid
+- z_high
+- bin1
+- bin2
+- bin3
+normalization: original_released_values

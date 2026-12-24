@@ -15,7 +15,7 @@ Normalization and custom tomographic binning are performed by Binny.
 .. list-table:: Available KiDS source galaxy samples.
    :header-rows: 1
    :widths: 24 17 12 8 14 25
-   :class: binny-table
+   :class: binny-table compact-table
 
    * - Release
      - Identifier
@@ -71,7 +71,7 @@ two principal calibration approaches.
 .. list-table:: Redshift calibration methods.
    :header-rows: 1
    :widths: 15 30 55
-   :class: binny-table
+   :class: binny-table compact-table
 
    * - Method
      - Definition
@@ -1102,7 +1102,7 @@ presets.
 .. list-table:: Tomographic ellipticity dispersions.
    :header-rows: 1
    :widths: 24 36 40
-   :class: binny-table
+   :class: binny-table compact-table
 
    * - Release
      - Published dispersion

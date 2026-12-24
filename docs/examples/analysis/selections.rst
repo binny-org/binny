@@ -350,7 +350,7 @@ the location or width of a bin in redshift space.
 .. list-table::
    :header-rows: 1
    :widths: 15 55 30
-   :class: binny-table
+   :class: binny-table compact-table
 
    * - Filter name
      - Description
@@ -492,7 +492,7 @@ that measure how similar or strongly coupled two curves are.
 .. list-table::
    :header-rows: 1
    :widths: 15 55 30
-   :class: binny-table
+   :class: binny-table compact-table
 
    * - Filter name
      - Description

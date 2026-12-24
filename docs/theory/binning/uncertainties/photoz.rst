@@ -463,6 +463,7 @@ implemented in Binny.
 .. list-table::
    :header-rows: 1
    :widths: 18 31 12 39
+   :class: binny-table compact-table
 
    * - Parameter
      - API argument
