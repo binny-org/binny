@@ -1,0 +1,284 @@
+name: hsc
+survey_meta:
+  description: Released HSC Y1 and Y3 source redshift distributions and HSC Y3 SDSS-BOSS
+    spectroscopic lens distributions.
+  collaboration: HSC Collaboration
+  redistribution_status: unverified
+  analysis:
+    y3_cosmic_shear_fourier:
+      year: y3
+      observables:
+      - cosmic_shear
+      multipole_ranges:
+        cosmic_shear:
+          min: 300
+          max: 1800
+      reference:
+        authors: Dalal et al.
+        arxiv: '2304.00701'
+    y3_3x2pt:
+      year: y3
+      observables:
+      - galaxy_clustering
+      - galaxy_galaxy_lensing
+      - cosmic_shear
+      angular_scale_cuts:
+        xi_plus:
+          unit: arcmin
+          min: 7.1
+          max: 56.6
+        xi_minus:
+          unit: arcmin
+          min: 31.2
+          max: 248.0
+      physical_scale_cuts:
+        galaxy_galaxy_lensing:
+          unit: h^-1 Mpc
+          min: 2.0
+          max: 70.0
+      bin_numbering: one_based
+      excluded_correlation_pairs:
+        galaxy_galaxy_lensing:
+          ordering:
+          - lens
+          - source
+          pairs:
+          - - 1
+            - 1
+          - - 2
+            - 1
+      reference:
+        authors: Zhang et al.
+        arxiv: '2507.01386'
+tomography:
+
+- name: HSC Y1
+  role: source
+  year: y1
+  kind: predefined
+  sample_properties:
+    release: y1
+    sample: HSC Y1
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released tomographic redshift distribution
+      calibration: COSMOS reweighting
+      native_coordinate: released_redshift_centres
+      native_normalization: unit_integral
+      normalization: original_released_values
+      reference: &id001
+        authors: Hamana et al.
+        arxiv: '1906.06041'
+    provenance:
+      collaboration: HSC Collaboration
+      release_url: https://sci.nao.ac.jp/MEMBER/hamana/HSC16aCSTPCFbugfix/
+      archive_url: https://sci.nao.ac.jp/MEMBER/hamana/HSC16aCSTPCFbugfix/hsc16a_cstpcf_h2020_bugfix.pz
+      redistribution_status: unverified
+      source_file: hsc16a_cstpcf_h2020_bugfix.pz
+      source_file_sha256: cf237f3c1635f60e987ac90bf056f37618e66ad89eb42f1a56dac4c7b0e37c0f
+    survey_area_deg2: 136.9
+    f_sky: 0.0033185496471947735
+    analysis_footprint:
+      survey_area_deg2: 136.9
+      f_sky: 0.0033185496471947735
+      reference: *id001
+    selection:
+      edges: &id003
+      - 0.3
+      - 0.6
+      - 0.9
+      - 1.2
+      - 1.5
+      coordinate: photometric redshift
+      photoz_estimator: Ephor AB
+      reference: *id001
+    published_shape_statistics:
+      sample: tomographic_sources
+      number_density:
+        unit: arcmin^-2
+        definition: effective
+        per_bin:
+        - 6.1
+        - 6.1
+        - 4.6
+        - 2.7
+        total: 19.5
+      reference: *id001
+    parent_distribution:
+      definition: sum_of_released_bins
+      population_weights_available: false
+      interpretation: Sum of the original released tomographic distributions, not
+        a calibrated population parent.
+  bins:
+    scheme: predefined
+    source:
+      path: hsc/y1/nz_source.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+    n_bins: 4
+    normalize_bins: true
+    norm_method: trapezoid
+
+- name: HSC Y3
+  role: source
+  year: y3
+  kind: predefined
+  sample_properties:
+    release: y3
+    sample: HSC Y3
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released tomographic redshift distribution
+      calibration: Photometric and clustering redshift calibration
+      native_coordinate: histogram_edges_and_centres
+      native_normalization: unit_sum
+      normalization: original_released_values
+      reference: &id002
+        authors: Li et al.
+        arxiv: '2304.00702'
+    provenance:
+      collaboration: HSC Collaboration
+      release_url: https://hsc-release.mtk.nao.ac.jp/doc/index.php/s19a-shape-catalog-pdr3/
+      archive_url: https://raw.githubusercontent.com/ztq1996/hscy3-data-sharing/885d5ccaf7444704c4463ce9f2f9c74e9be64048/3x2pt/hscy3_3x2_b0.fits
+      redistribution_status: unverified
+      source_file: hscy3_3x2_b0.fits
+      source_file_sha256: 7c542a9ed8871f456e9216689bde8888bab76c703639138a434a080371842c07
+      extension: nz_source
+      cross_validation:
+        project: CosmoSIS Standard Library
+        repository: https://github.com/joezuntz/cosmosis-standard-library
+        repository_commit: a51c641cbd028f6d71629bd4072d2d0f6c6901c7
+        source_file: likelihood/hsc_cosmic_shear/hsc_y3_fourier_shear.sacc
+        source_file_sha256: a28f9e2e088e92d96d2d87083a6eeeac4c0c84c6b48e033bd3d1dc1bf0d8958f
+        comparison: identical_redshift_grids_and_distributions
+    survey_area_deg2: 416.97
+    f_sky: 0.01010763803061216
+    analysis_footprint:
+      survey_area_deg2: 416.97
+      f_sky: 0.01010763803061216
+      reference: *id002
+    selection:
+      edges: *id003
+      coordinate: photometric redshift
+      photoz_estimator: DNNz
+      reference: *id002
+    published_shape_statistics:
+      sample: tomographic_sources
+      number_density:
+        unit: arcmin^-2
+        definition: effective
+        per_bin:
+        - 3.77
+        - 5.07
+        - 4.0
+        - 2.12
+        total: 14.96
+      reference: *id002
+      effective_shear_dispersion:
+        convention: per_component
+        total: 0.236
+    parent_distribution:
+      definition: sum_of_released_bins
+      population_weights_available: false
+      interpretation: Sum of the original released tomographic distributions, not
+        a calibrated population parent.
+  bins:
+    scheme: predefined
+    source:
+      path: hsc/y3/nz_source.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+        3: bin4
+    n_bins: 4
+    normalize_bins: true
+    norm_method: trapezoid
+
+- name: HSC Y3 SDSS-BOSS
+  role: lens
+  year: y3
+  kind: predefined
+  sample_properties:
+    release: y3
+    sample: HSC Y3 SDSS-BOSS
+    redshift_distribution:
+      coordinate: true_redshift
+      definition: released tomographic redshift distribution
+      calibration: Spectroscopic redshift histograms
+      native_coordinate: histogram_edges_and_centres
+      native_normalization: galaxy_counts
+      normalization: original_released_values
+      reference: &id004
+        authors: Zhang et al.
+        arxiv: '2507.01386'
+    provenance:
+      collaboration: HSC Collaboration
+      release_url: https://hsc-release.mtk.nao.ac.jp/doc/index.php/s19a-shape-catalog-pdr3/
+      archive_url: https://raw.githubusercontent.com/ztq1996/hscy3-data-sharing/885d5ccaf7444704c4463ce9f2f9c74e9be64048/3x2pt/hscy3_3x2_b0.fits
+      redistribution_status: unverified
+      source_file: hscy3_3x2_b0.fits
+      source_file_sha256: 7c542a9ed8871f456e9216689bde8888bab76c703639138a434a080371842c07
+      extension: nz_lens
+    selection:
+      labels:
+      - LOWZ
+      - CMASS1
+      - CMASS2
+      intervals:
+      - - 0.15
+        - 0.35
+      - - 0.43
+        - 0.55
+      - - 0.55
+        - 0.7
+      coordinate: spectroscopic redshift
+      absolute_magnitude:
+        coordinate: M_i - 5 log10(h)
+        upper_limits:
+        - -21.5
+        - -21.9
+        - -22.2
+      reference: *id004
+    comoving_number_density:
+      unit: h^3 Mpc^-3
+      per_bin:
+      - 0.00018
+      - 7.4e-05
+      - 4.5e-05
+      approximate: true
+      reference: *id004
+    galaxy_counts:
+      per_bin:
+      - 119978
+      - 89980
+      - 91279
+      source: FITS NGAL headers
+      sample: tomographic_lenses
+    total_galaxy_count: 301237
+    parent_distribution:
+      definition: galaxy_count_weighted_mixture
+      population_weights_available: true
+      interpretation: Count-weighted reconstruction of the released spectroscopic
+        lens distributions.
+  bins:
+    scheme: predefined
+    source:
+      path: hsc/y3/nz_lens.txt
+      z_col: z_mid
+      bin_cols:
+        0: bin1
+        1: bin2
+        2: bin3
+    n_bins: 3
+    normalize_bins: true
+    norm_method: trapezoid
+    bin_weights:
+      0: 119978
+      1: 89980
+      2: 91279

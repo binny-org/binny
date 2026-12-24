@@ -1,0 +1,15 @@
+redshift_coordinate: released_redshift_centres
+n_bins: 4
+n_redshift_samples: 299
+native_normalization: unit_integral
+release: y1
+role: source
+source_file: hsc16a_cstpcf_h2020_bugfix.pz
+source_file_sha256: cf237f3c1635f60e987ac90bf056f37618e66ad89eb42f1a56dac4c7b0e37c0f
+columns:
+- z_mid
+- bin1
+- bin2
+- bin3
+- bin4
+normalization: original_released_values

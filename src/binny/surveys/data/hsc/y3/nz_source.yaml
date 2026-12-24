@@ -1,0 +1,18 @@
+extension: nz_source
+redshift_coordinate: histogram_edges_and_centres
+n_bins: 4
+n_redshift_samples: 161
+native_normalization: unit_sum
+release: y3
+role: source
+source_file: hscy3_3x2_b0.fits
+source_file_sha256: 7c542a9ed8871f456e9216689bde8888bab76c703639138a434a080371842c07
+columns:
+- z_low
+- z_mid
+- z_high
+- bin1
+- bin2
+- bin3
+- bin4
+normalization: original_released_values
