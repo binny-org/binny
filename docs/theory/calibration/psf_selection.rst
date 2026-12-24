@@ -11,7 +11,8 @@ the source populations used in weak lensing analyses.
 In realistic surveys, galaxy detection is not the only selection effect.
 Even after a galaxy is detected, it may not be sufficiently resolved
 relative to the point-spread function (PSF) to provide a reliable shape
-measurement.
+measurement. Resolution-based cuts are commonly used in
+weak-lensing source catalogs :cite:p:`mandelbaum2018`.
 
 This means that changes in the PSF can modify both the selected source
 density and the redshift distribution of galaxies available for
@@ -99,7 +100,8 @@ Under convolution, the second-moment matrices add, giving
 
    T_{\rm obs} = T_{\rm gal} + T_{\rm PSF}.
 
-The resolution factor is therefore
+Following the second-moment resolution convention
+:cite:p:`hirata2003`, the resolution factor is
 
 .. math::
 

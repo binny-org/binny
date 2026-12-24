@@ -620,7 +620,7 @@ Chebyshev binning
 ~~~~~~~~~~~~~~~~~
 
 Chebyshev binning constructs boundaries using mapped
-Chebyshev--Lobatto nodes.
+Chebyshev--Lobatto nodes :cite:p:`wiki_chebyshev_nodes`.
 
 The boundaries are given by
 
@@ -751,7 +751,7 @@ binning prescriptions, although further optimization of the
 bin boundaries can improve the constraints.
 
 For a specified cosmological model, the comoving radial distance
-is
+:cite:p:`hogg1999` is
 
 .. math::
 
