@@ -217,8 +217,12 @@ Photometric binning
 
 The scatter parameter is illustrative, not an official DES calibration.
 
-The figure compares three binning configurations using
-``normalize_bins=False`` to retain relative population normalizations.
+The figure compares three binning configurations, each containing
+five tomographic bins. Setting ``normalize_bins=False`` preserves
+their relative population weights. Consequently, equidistant bins
+in sparsely populated redshift tails may be barely visible, whereas
+equipopulated binning distributes the population approximately
+equally across all five bins.
 
 See :doc:`/theory/binning/binning_schemes` and
 :doc:`/theory/binning/uncertainties/photoz` for the underlying models.

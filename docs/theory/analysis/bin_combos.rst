@@ -6,16 +6,18 @@
 =============================
 
 Tomographic analyses often operate on combinations of redshift
-distributions rather than individual bins.
+distributions rather than individual bins. Binny separates their
+construction into two independent operations:
 
-Binny separates the construction of these combinations into two
-operations:
-
-* Defining the candidate index combinations through a topology.
-* Selecting combinations that satisfy a mathematical condition.
+* **Combination topology:** defines the candidate index combinations
+  through ordering, equality or permutation restrictions.
+* **Selection predicate:** filters these candidates using mathematical
+  conditions on bin indices, distribution properties or user-defined
+  metrics.
 
 The functions :func:`binny.analysis.bin_pairs` and
-:func:`binny.analysis.bin_combinations` implement these operations
+:func:`binny.analysis.bin_combinations` expose these operations
+through the ``topology`` and ``where`` arguments, respectively,
 without modifying the underlying tomographic distributions.
 
 
@@ -24,17 +26,17 @@ without modifying the underlying tomographic distributions.
 Tuple topologies
 ----------------
 
-Consider :math:`r` slots with corresponding bin-index sets
-:math:`K_1,\ldots,K_r`.
-
-The complete set of ordered combinations is the Cartesian product
+Consider a combination of order :math:`r`, with bin-index
+domain :math:`K_s` associated with each slot
+:math:`s=1,\ldots,r`. The unrestricted candidate set is the
+Cartesian product
 
 .. math::
 
-   \mathcal{C} = K_1 \times \cdots \times K_r.
+   \mathcal{C}=K_1\times\cdots\times K_r.
 
-A topology restricts this set using mathematical relations between
-the bin indices.
+A topology restricts this set through relations between the
+indices assigned to its slots.
 
 
 Pair topologies
@@ -174,103 +176,78 @@ Colored cells represent included combinations.
 Symmetric and independent samples
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The default topology is ``cartesian``. Binny does not assume
-symmetry, even when both slots refer to the same tomography.
+The choice of topology depends on whether the slots represent
+interchangeable or physically distinct quantities. The default
+Cartesian topology imposes no symmetry, even when both slots
+refer to the same tomography.
 
-For an observable satisfying
-
-.. math::
-
-   C^{ij} = C^{ji},
-
-both the upper and lower triangular topologies provide one
-representative of each unordered pair.
-
-The inclusive triangles retain diagonal combinations, whereas
-the strict triangles exclude them.
-
-In contrast, ``off_diagonal`` retains both orientations of every
-pair with unequal indices.
-
-For distinct samples, the natural unrestricted topology is
+For a symmetric observable, such as the angular auto- and
+cross-power spectra of a single galaxy sample,
 
 .. math::
 
-   \mathcal{C} = K_1 \times K_2,
+   C_\ell^{ij}=C_\ell^{ji},
 
-with
+where :math:`i` and :math:`j` denote tomographic bins and
+:math:`\ell` is the angular multipole, the upper or lower
+triangle retains one representative of each unordered pair.
+The inclusive triangles retain auto-correlations
+(:math:`i=j`), whereas the strict triangles exclude them.
+The off-diagonal topology retains both orientations of every
+cross-correlation.
 
-.. math::
-
-   |\mathcal{C}| = N_1N_2.
-
-This need not form a square matrix.
-
-For example, a lens sample containing five bins and a source
-sample containing eight bins produces forty Cartesian pairs.
+For distinct samples with index domains :math:`K_1` and
+:math:`K_2`, the natural unrestricted topology is the Cartesian
+product :math:`\mathcal{C}=K_1\times K_2`. If the samples
+contain :math:`N_1` and :math:`N_2` bins, respectively, this
+produces :math:`N_1N_2` ordered pairs and need not form a square
+matrix.
 
 Equal numerical indices in distinct samples do not imply
 equivalent redshift distributions or physical symmetry.
-
-Restricted topologies require matching index domains. Their
-physical appropriateness must be determined by the user.
+Restricted topologies require matching index domains, but
+their physical appropriateness depends on the observable.
 
 
 Higher-order topologies
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-For combinations of arbitrary order, Binny supports
+The same construction extends to tuples of arbitrary order.
+Let :math:`r` denote the number of slots, :math:`i_s` the bin
+index assigned to slot :math:`s`, and :math:`K` a common index
+domain containing :math:`N` bins.
 
-* ``cartesian``;
-* ``diagonal``;
-* ``nondecreasing``.
+For a common index domain, the supported higher-order
+topologies are summarized below.
 
-For a common index domain containing :math:`N` bins, these are
-defined as follows.
+.. list-table::
+   :header-rows: 1
+   :widths: 25 45 30
+   :class: binny-table compact-table
 
-Cartesian:
+   * - Topology
+     - Condition
+     - Number of combinations
+   * - ``cartesian``
+     - :math:`(i_1,\ldots,i_r)\in K^r`
+     - :math:`N^r`
+   * - ``diagonal``
+     - :math:`i_1=i_2=\cdots=i_r`
+     - :math:`N`
+   * - ``nondecreasing``
+     - :math:`i_1\leq i_2\leq\cdots\leq i_r`
+     - :math:`\binom{N+r-1}{r}`
 
-.. math::
+The Cartesian topology preserves all slot orderings, while
+the diagonal topology restricts every slot to the same bin.
+The nondecreasing topology allows repeated indices but removes
+permutation redundancy when the slots are interchangeable.
+For pairs (:math:`r=2`), it is equivalent to the upper-triangular
+topology.
 
-   (i_1,\ldots,i_r)\in K^r,
-
-with
-
-.. math::
-
-   |\mathcal{C}|=N^r.
-
-Diagonal:
-
-.. math::
-
-   i_1=i_2=\cdots=i_r,
-
-with
-
-.. math::
-
-   |\mathcal{C}|=N.
-
-Nondecreasing:
-
-.. math::
-
-   i_1\le i_2\le\cdots\le i_r,
-
-with
-
-.. math::
-
-   |\mathcal{C}|=\binom{N+r-1}{r}.
-
-Nondecreasing combinations allow repeated indices and remove
-permutation redundancy when all slots are interchangeable.
-
-For pairs, ``nondecreasing`` is equivalent to ``upper``.
-
-When the slots represent physically distinct quantities,
-the Cartesian topology preserves their ordering.
+For distinct index domains :math:`K_s` containing :math:`N_s`
+bins, the Cartesian topology instead produces
+:math:`\prod_{s=1}^{r}N_s` ordered combinations.
 
 
 .. _bin-combination-expressions:
@@ -294,17 +271,98 @@ where :math:`P` is a Boolean predicate.
 In Binny, this predicate is supplied through the ``where``
 argument.
 
-For example,
+The expression ``indices[s]`` refers to the bin identifier
+assigned to slot :math:`s` of the candidate tuple.
 
-.. code-block:: python
 
-   where="mean_z[1] - mean_z[0] > 0.2"
+.. _bin-index-separation:
 
-requires the mean redshift of the second selected distribution
-to exceed that of the first by more than 0.2.
+Index separation and banded selections
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The indices in square brackets refer to tuple slots, not to
-fixed tomographic bin identifiers.
+For a pair of bin indices :math:`(i,j)`, let
+:math:`d_{ij}=|i-j|` denote their absolute index separation.
+A symmetric banded selection with half-bandwidth :math:`k`
+retains candidates satisfying
+
+.. math::
+
+   \mathcal{S}_k =
+   \left\{(i,j)\in\mathcal{C}: |i-j|\leq k\right\},
+
+where :math:`k` is a nonnegative integer and :math:`\mathcal{C}`
+is the candidate set defined by the chosen topology.
+
+For consecutive bin indices, the following terminology applies.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 35 30
+   :class: binny-table compact-table
+
+   * - Selection
+     - Condition
+     - Half-bandwidth
+   * - Diagonal
+     - :math:`d_{ij}=0`
+     - :math:`0`
+   * - Adjacent (first off-diagonals)
+     - :math:`d_{ij}=1`
+     - --
+   * - Second off-diagonals
+     - :math:`d_{ij}=2`
+     - --
+   * - Tridiagonal
+     - :math:`d_{ij}\leq 1`
+     - :math:`1`
+   * - Pentadiagonal
+     - :math:`d_{ij}\leq 2`
+     - :math:`2`
+   * - Heptadiagonal
+     - :math:`d_{ij}\leq 3`
+     - :math:`3`
+   * - Nonadiagonal
+     - :math:`d_{ij}\leq 4`
+     - :math:`4`
+   * - Banded
+     - :math:`d_{ij}\leq k`
+     - :math:`k`
+   * - Banded off-diagonal
+     - :math:`0<d_{ij}\leq k`
+     - :math:`k`
+
+Adjacent selections exclude the main diagonal, whereas
+tridiagonal selections include it.
+
+For :math:`N` consecutively indexed bins and
+:math:`0\leq k\leq N-1`, a Cartesian banded selection contains
+
+.. math::
+
+   |\mathcal{S}_k|=N(2k+1)-k(k+1).
+
+Restricting the candidate topology to the upper triangle gives
+
+.. math::
+
+   |\mathcal{S}_k^{+}| =
+   N(k+1)-\frac{k(k+1)}{2}.
+
+The corresponding lower-triangular selection has the same
+number of pairs.
+
+For symmetric observables, triangular banded selections retain
+one representative of each selected unordered pair.
+
+Index separation refers to numerical bin identifiers, not
+physical redshift separation or positions within an ordered
+collection of nonconsecutive identifiers.
+
+The following figure compares index-separation selections
+for Cartesian and upper-triangular candidate topologies.
+
+.. plot:: scripts/selection_examples/banded_selections.py
+   :include-source: False
 
 
 Distribution properties
@@ -374,22 +432,6 @@ Selection expressions support:
 * Comparisons and chained comparisons.
 * Boolean operators: ``and``, ``or`` and ``not``.
 
-For example,
-
-.. code-block:: python
-
-   where="mean_z[0] < mean_z[1]"
-
-   where="abs(width[1] - width[0]) < 0.1"
-
-   where="indices[0] < indices[1] < indices[2]"
-
-Multiple conditions may be combined directly:
-
-.. code-block:: python
-
-   where="mean_z[1] - mean_z[0] > 0.2 and overlap() < 0.1"
-
 Undefined numerical conditions do not retain the corresponding
 combination.
 
@@ -428,16 +470,6 @@ distribution before calculating its overlap:
 This measures the common support of the normalized probability
 densities independently of their original amplitudes.
 
-.. code-block:: python
-
-   where="overlap(normalization='pdf') < 0.2"
-
-Since ``pdf`` is the default, this is equivalent to
-
-.. code-block:: python
-
-   where="overlap() < 0.2"
-
 
 Minimum-area normalization
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -462,10 +494,6 @@ Unlike PDF normalization, the relative amplitudes of the
 original curves are retained when computing the pointwise
 minimum.
 
-.. code-block:: python
-
-   where="overlap(normalization='min_area') < 0.2"
-
 
 Without normalization
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -480,9 +508,6 @@ The unnormalized overlap is
    \min_{1\le s\le r}
    n_{i_s}(z)\,\mathrm{d}z.
 
-.. code-block:: python
-
-   where="overlap(normalization='none') < 0.2"
 
 This quantity retains the units of the integrated distributions.
 
@@ -546,23 +571,6 @@ defined as
    D(n_i,n_j)
    =
    \int |n_i(z)-n_j(z)|\,\mathrm{d}z.
-
-The corresponding callable can be supplied directly:
-
-.. code-block:: python
-
-   import numpy as np
-   from binny.analysis import bin_pairs
-
-   def distance(z, a, b):
-       return np.trapezoid(np.abs(a - b), z)
-
-   pairs = bin_pairs(
-       tomo,
-       topology="upper",
-       where="distance() > 0.1",
-       metrics={"distance": distance},
-   )
 
 Custom metrics receive the supplied curve amplitudes without
 automatic normalization.
