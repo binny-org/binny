@@ -1,0 +1,1765 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="DES" href="des.html"><link rel="prev" title="Surveys" href="index.html">
+        <link rel="prefetch" href="../../_static/assets/logo.png" as="image">
+        <link rel="prefetch" href="../../_static/assets/logo.png" as="image">
+
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>4MOST - Binny documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/binny-palette.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/binny.css?v=f6dead48" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #73407f;
+  --color-brand-content: #6c7da8;
+  --color-link: #6c7da8;
+  --color-link--hover: #765b98;
+  --color-link--visited: #73407f;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #8ad5b6;
+  --color-brand-content: #919ebe;
+  --color-link: #919ebe;
+  --color-link--hover: #8ad5b6;
+  --color-link--visited: #919ebe;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #8ad5b6;
+  --color-brand-content: #919ebe;
+  --color-link: #919ebe;
+  --color-link--hover: #8ad5b6;
+  --color-link--visited: #919ebe;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Binny  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/assets/logo.png" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/assets/logo.png" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">Binny  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html"> Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html"> Architecture</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../theory/index.html"> Theory</a><input aria-label="Toggle navigation of  Theory" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/conventions.html"> Conventions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../theory/nz/index.html">Redshift distributions</a><input aria-label="Toggle navigation of Redshift distributions" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/nz/parent_nz.html"> Analytic parent n(z) models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/nz/nz_from_lf.html"> LF-weighted parent n(z)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/nz/nz_sampling.html"> Mock redshift catalog sampling</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../theory/binning/index.html">Binning</a><input aria-label="Toggle navigation of Binning" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/binning/binning_schemes.html"> Binning schemes</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../theory/binning/uncertainties/index.html"> Redshift uncertainties</a><input aria-label="Toggle navigation of  Redshift uncertainties" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../theory/binning/uncertainties/photoz.html"> Photometric-redshift uncertainties</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../theory/binning/uncertainties/specz.html"> Spectroscopic-redshift uncertainties</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../theory/tomography/index.html">Tomography</a><input aria-label="Toggle navigation of Tomography" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/tomography/tomography.html"> Tomography</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/tomography/applications.html"> Applications of tomography</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../theory/calibration/index.html">Calibration</a><input aria-label="Toggle navigation of Calibration" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/calibration/nz_from_mocks.html"> Calibration from mocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/calibration/photoz_fitting.html"> Photometric-redshift error fitting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/calibration/psf_selection.html"> PSF-dependent source selection</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../theory/analysis/index.html">Analysis</a><input aria-label="Toggle navigation of Analysis" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/analysis/statistics.html"> Bin summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/analysis/diagnostics.html"> Bin diagnostics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/analysis/bin_combos.html"> Bin-index combinations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html"> Examples</a><input aria-label="Toggle navigation of  Examples" checked="" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../nz/index.html">Redshift distributions</a><input aria-label="Toggle navigation of Redshift distributions" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../nz/nz_modelling.html"> Parent n(z) models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nz/luminosity_function_distribution.html"> LF-weighted n(z) models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nz/nz_sampling.html"> Mock redshift catalog sampling</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../binning/index.html">Binning</a><input aria-label="Toggle navigation of Binning" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../binning/binning_schemes.html"> Binning schemes</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tomography/index.html">Tomography</a><input aria-label="Toggle navigation of Tomography" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tomography/photoz_bins.html"> Photometric bins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tomography/specz_bins.html"> Spectroscopic bins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tomography/predefined_bins.html">Predefined bins</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../calibration/index.html">Calibration</a><input aria-label="Toggle navigation of Calibration" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../calibration/nz_calibration.html"> Parent n(z) from mocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calibration/photoz_fitting.html"> Photometric-redshift error fitting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calibration/psf_selection.html"> PSF-dependent source selection</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../analysis/index.html">Analysis</a><input aria-label="Toggle navigation of Analysis" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../analysis/parent_statistics.html"> Parent distribution statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../analysis/bin_summaries.html"> Bin summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../analysis/bin_diagnostics.html"> Bin diagnostics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../analysis/selections.html"> Bin-pair selections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../analysis/sample_composition.html"> Sample composition</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="index.html">Surveys</a><input aria-label="Toggle navigation of Surveys" checked="" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">4MOST</a></li>
+<li class="toctree-l3"><a class="reference internal" href="des.html">DES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="desi.html">DESI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="euclid.html">Euclid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hsc.html">HSC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kids.html">KiDS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lsst.html">LSST</a></li>
+<li class="toctree-l3"><a class="reference internal" href="roman.html">Roman</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spherex.html">SPHEREx</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html"> Citation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html"> Contributing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">Binny API</a><input aria-label="Toggle navigation of Binny API" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/modules.html">binny</a><input aria-label="Toggle navigation of binny" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/binny.html">binny package</a><input aria-label="Toggle navigation of binny package" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.nz.html">binny.nz package</a><input aria-label="Toggle navigation of binny.nz package" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.nz.luminosity_function_distribution.html">Luminosity-function distribution</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.nz.models.html">binny.nz.models module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.nz.registry.html">binny.nz.registry module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.nz.sampling.html">binny.nz.sampling module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.binning.html">binny.binning package</a><input aria-label="Toggle navigation of binny.binning package" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.assignments.html">binny.binning.assignments module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.core.html">binny.binning.core module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.edges.html">binny.binning.edges module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.photoz.html">binny.binning.photoz module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.scheme_registry.html">binny.binning.scheme_registry module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.specs.html">binny.binning.specs module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.binning.specz.html">binny.binning.specz module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.tomography.html">binny.tomography package</a><input aria-label="Toggle navigation of binny.tomography package" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.tomography.builders.html">binny.tomography.builders module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.tomography.core.html">binny.tomography.core module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.tomography.predefined.html">binny.tomography.predefined module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.tomography.specs.html">binny.tomography.specs module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.calibration.html">binny.calibration package</a><input aria-label="Toggle navigation of binny.calibration package" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.calibration.depth.html">binny.calibration.depth module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.calibration.photoz_fitting.html">binny.binning.photoz_fitting module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.calibration.psf_selection.html">binny.nz.psf_selection module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.analysis.html">binny.analysis package</a><input aria-label="Toggle navigation of binny.analysis package" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.analysis.combinations.html">binny.analysis.combinations module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.analysis.comparison.html">binny.analysis.comparison module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.analysis.composition.html">binny.analysis.composition module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.analysis.stats.html">binny.analysis.stats module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.surveys.html">binny.surveys package</a><input aria-label="Toggle navigation of binny.surveys package" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.surveys.configs.html">binny.surveys.configs package</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.surveys.data.html">binny.surveys.data package</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.surveys.config_utils.html">binny.surveys.config_utils module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.surveys.sky.html">binny.surveys.sky module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.surveys.survey_presets.html">binny.surveys.survey_presets module</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/binny.style.html">binny.style package</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.axes.html">binny.axes package</a><input aria-label="Toggle navigation of binny.axes package" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.axes.bin_edges.html">binny.axes.bin_edges module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.axes.grids.html">binny.axes.grids module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.axes.mixed_edges.html">binny.axes.mixed_edges module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.cosmology.html">binny.cosmology package</a><input aria-label="Toggle navigation of binny.cosmology package" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.cosmology.ccl_wrappers.html">binny.cosmology.ccl_wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../api/binny.utils.html">binny.utils package</a><input aria-label="Toggle navigation of binny.utils package" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.broadcasting.html">binny.utils.broadcasting module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.geometry.html">binny.utils.geometry module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.io.html">binny.utils.io module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.metadata.html">binny.utils.metadata module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.normalization.html">binny.utils.normalization module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.pairwise_metrics.html">binny.utils.pairwise_metrics module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.relations.html">binny.utils.relations module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.types.html">binny.utils.types module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../api/binny.utils.validators.html">binny.utils.validators module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/binny-org/binny/blob/main/docs/examples/surveys/4most.rst?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/binny-org/binny/edit/main/docs/examples/surveys/4most.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="most">
+<h1>4MOST<a class="headerlink" href="#most" title="Link to this heading"><span>#</span></a></h1>
+<p>Binny provides analytical redshift distributions and tomographic
+configurations for the 4-metre Multi-Object Spectroscopic Telescope
+(4MOST) Cosmology Redshift Survey (CRS).</p>
+<p>The configurations include bright galaxies (BGs) and luminous red
+galaxies (LRGs), with magnitude-dependent redshift distributions,
+spectroscopic forecasts and effective photometric redshift modelling.</p>
+<div class="table-wrapper binny-table compact-table docutils container" id="id3">
+<table class="binny-table compact-table docutils align-default" id="id3">
+<caption><span class="caption-text">Available 4MOST CRS galaxy samples.</span><a class="headerlink" href="#id3" title="Link to this table"><span>#</span></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Population</p></th>
+<th class="head"><p>Scenario</p></th>
+<th class="head"><p>Sample</p></th>
+<th class="head"><p>Bins</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BG magnitude selections</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crs_bg_r*</span></code></p></td>
+<td><p>1 per selection</p></td>
+</tr>
+<tr class="row-odd"><td><p>Combined BG</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crs_bg</span></code></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>BG spectroscopy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">forecast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crs_bg</span></code></p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>LRG parent</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crs_lrg</span></code></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>LRG spectroscopy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">forecast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crs_lrg</span></code></p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>LRG photometric selection</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">photometric</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crs_lrg</span></code></p></td>
+<td><p>6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All configurations describe analytical target populations or
+forecast models rather than released observational redshift
+distributions.</p>
+<section id="available-presets">
+<h2>Available presets<a class="headerlink" href="#available-presets" title="Link to this heading"><span>#</span></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pprint</span><span class="w"> </span><span class="kn">import</span> <span class="n">pprint</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.surveys</span><span class="w"> </span><span class="kn">import</span> <span class="n">list_survey_presets</span>
+
+<span class="n">pprint</span><span class="p">(</span><span class="n">list_survey_presets</span><span class="p">(</span><span class="s2">"4most"</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="loading-a-preset">
+<h2>Loading a preset<a class="headerlink" href="#loading-a-preset" title="Link to this heading"><span>#</span></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">binny.surveys</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_survey_tomography</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">build_survey_tomography</span><span class="p">(</span>
+    <span class="s2">"4most"</span><span class="p">,</span>
+    <span class="n">role</span><span class="o">=</span><span class="s2">"lens"</span><span class="p">,</span>
+    <span class="n">scenario</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
+    <span class="n">sample</span><span class="o">=</span><span class="s2">"crs_lrg"</span><span class="p">,</span>
+    <span class="n">include_tomo_metadata</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">include_survey_metadata</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">z</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">z</span>
+<span class="n">nz</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">nz</span>
+<span class="n">bins</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">bins</span>
+</pre></div>
+</div>
+<p>The individual tomographic distributions are normalized
+independently by default.</p>
+<p>The cosmology-dependent LRG distributions require the Python
+Core Cosmology Library (PyCCL).</p>
+</section>
+<section id="redshift-models-and-forecast-assumptions">
+<h2>Redshift models and forecast assumptions<a class="headerlink" href="#redshift-models-and-forecast-assumptions" title="Link to this heading"><span>#</span></a></h2>
+<p>The BG magnitude-dependent Smail distributions use the published
+fits from Table 2 of <span class="bibtex-citation" id="id1">Bandi and others [<a class="reference internal" href="../../references.html#id3" title="Behnood Bandi et al. 4most cosmology redshift survey (crs): clustering properties of crs bright galaxy and luminous red galaxy target catalogues. 2026. URL: https://arxiv.org/abs/2510.02449, arXiv:2510.02449, doi:10.1093/mnras/stag407.">2026</a>]</span>.
+Binny constructs the combined BG parent using relative DESI DR1
+proxy counts from Table 3, covering the five fitted magnitude intervals.</p>
+<p>For LRGs, Binny adopts a volume-limited parent over
+<code class="docutils literal notranslate"><span class="pre">0.4</span> <span class="pre">&lt;=</span> <span class="pre">z</span> <span class="pre">&lt;=</span> <span class="pre">1.0</span></code>. This is an approximation rather than a
+published redshift-distribution fit.</p>
+<p>The photometric LRG configuration uses an effective Gaussian scatter
+derived by averaging the published redshift-equivalent velocity-smearing
+values. The original bin-dependent values are retained in the metadata.
+This is not an independently calibrated conditional photo-z model.</p>
+<p>Spectroscopic forecast boundaries follow <span class="bibtex-citation" id="id2">Verdier and others [<a class="reference internal" href="../../references.html#id42" title="Aurelien Verdier et al. The 4most-cosmology redshift survey: target selection of bright galaxies and luminous red galaxies. 2025. URL: https://arxiv.org/abs/2508.07311, arXiv:2508.07311, doi:10.1093/mnras/staf2116.">2025</a>]</span>:</p>
+<ul class="simple">
+<li><p>BG: <code class="docutils literal notranslate"><span class="pre">[0.1,</span> <span class="pre">0.2,</span> <span class="pre">0.3,</span> <span class="pre">0.4]</span></code>.</p></li>
+<li><p>LRG: <code class="docutils literal notranslate"><span class="pre">[0.4,</span> <span class="pre">0.6,</span> <span class="pre">0.8,</span> <span class="pre">1.0]</span></code>.</p></li>
+</ul>
+<p>The photometric LRG configuration uses six estimated-redshift bins
+between 0.4 and 1.0, following Bandi et al. (2026).</p>
+<p>See <a class="reference internal" href="../../theory/nz/parent_nz.html"><span class="doc"> Analytic parent n(z) models</span></a> and
+<a class="reference internal" href="../../theory/binning/uncertainties/photoz.html"><span class="doc"> Photometric-redshift uncertainties</span></a> for the underlying models.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Show 4MOST YAML preset</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4most</span>
+<span class="nt">survey_meta</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">references</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">bandi26</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">arxiv</span><span class="p">:</span><span class="w"> </span><span class="s">'2510.02449'</span>
+<span class="w">      </span><span class="nt">doi</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.1093/mnras/stag407</span>
+<span class="w">    </span><span class="nt">verdier25</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">arxiv</span><span class="p">:</span><span class="w"> </span><span class="s">'2508.07311'</span>
+<span class="w">  </span><span class="nt">notes</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4MOST CRS target selections and forecast specifications.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BG analytical distributions follow Bandi26 Table 2.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BG magnitude population counts follow Bandi26 Table 3.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Population counts are derived from DESI DR1 proxy samples.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Survey completeness follows the five-year OpSim forecasts in Verdier25.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LRG parent distributions approximate constant comoving number density.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The LRG parent shape is an analytical assumption, not a published fit.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LRG photo-z scatter uses effective velocity smearing from Bandi26 Table 7.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Zero photo-z bias and outlier fraction are assumed.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The effective photo-z scatter is averaged across the six published velocity-smearing</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">values to provide a consistent Gaussian assignment model.</span>
+<span class="w">  </span><span class="nt">footprint</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">scenarios</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">target</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">survey_area</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5700.0</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4MOST CRS target population.</span>
+<span class="w">      </span><span class="nt">forecast</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">survey_area</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5700.0</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4MOST CRS five-year spectroscopic forecast.</span>
+<span class="w">      </span><span class="nt">photometric</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">survey_area</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5700.0</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4MOST CRS photometric LRG target forecast.</span>
+<span class="w">  </span><span class="nt">analysis</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">bandi26</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">cosmology</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;bandi26_cosmology</span>
+<span class="w">        </span><span class="nt">Omega_c</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.26447041034523616</span>
+<span class="w">        </span><span class="nt">Omega_b</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.049301692328524445</span>
+<span class="w">        </span><span class="nt">h</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.6736</span>
+<span class="w">        </span><span class="nt">sigma8</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.807952</span>
+<span class="w">        </span><span class="nt">n_s</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.9649</span>
+<span class="w">        </span><span class="nt">Omega_k</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">        </span><span class="nt">w0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1.0</span>
+<span class="w">        </span><span class="nt">wa</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">        </span><span class="nt">transfer_function</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eisenstein_hu</span>
+<span class="nt">z_grid</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">  </span><span class="nt">stop</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">  </span><span class="nt">n</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1001</span>
+<span class="nt">tomography</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lens</span>
+<span class="w">  </span><span class="nt">scenario</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target</span>
+<span class="w">  </span><span class="nt">sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crs_bg_r16.25_17.25</span>
+<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deterministic</span>
+<span class="w">  </span><span class="nt">sample_properties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">selection</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">magnitude_band</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">r</span>
+<span class="w">      </span><span class="nt">magnitude_range</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16.25</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">17.25</span>
+<span class="w">    </span><span class="nt">calibration</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">proxy_catalogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DESI DR1</span>
+<span class="w">      </span><span class="nt">proxy_galaxy_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">38568</span>
+<span class="w">  </span><span class="nt">nz</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.045</span>
+<span class="w">      </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">13.511</span>
+<span class="w">      </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.633</span>
+<span class="w">  </span><span class="nt">bins</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">scheme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equidistant</span>
+<span class="w">    </span><span class="nt">n_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">normalize_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lens</span>
+<span class="w">  </span><span class="nt">scenario</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target</span>
+<span class="w">  </span><span class="nt">sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crs_bg_r17.25_17.75</span>
+<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deterministic</span>
+<span class="w">  </span><span class="nt">sample_properties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">selection</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">magnitude_band</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">r</span>
+<span class="w">      </span><span class="nt">magnitude_range</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">17.25</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">17.75</span>
+<span class="w">    </span><span class="nt">calibration</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">proxy_catalogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DESI DR1</span>
+<span class="w">      </span><span class="nt">proxy_galaxy_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">75350</span>
+<span class="w">  </span><span class="nt">nz</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.03</span>
+<span class="w">      </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12.893</span>
+<span class="w">      </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.269</span>
+<span class="w">  </span><span class="nt">bins</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">scheme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equidistant</span>
+<span class="w">    </span><span class="nt">n_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">normalize_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lens</span>
+<span class="w">  </span><span class="nt">scenario</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target</span>
+<span class="w">  </span><span class="nt">sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crs_bg_r17.75_18.25</span>
+<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deterministic</span>
+<span class="w">  </span><span class="nt">sample_properties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">selection</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">magnitude_band</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">r</span>
+<span class="w">      </span><span class="nt">magnitude_range</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">17.75</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18.25</span>
+<span class="w">    </span><span class="nt">calibration</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">proxy_catalogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DESI DR1</span>
+<span class="w">      </span><span class="nt">proxy_galaxy_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">170995</span>
+<span class="w">  </span><span class="nt">nz</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.025</span>
+<span class="w">      </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11.976</span>
+<span class="w">      </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.126</span>
+<span class="w">  </span><span class="nt">bins</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">scheme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equidistant</span>
+<span class="w">    </span><span class="nt">n_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">normalize_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lens</span>
+<span class="w">  </span><span class="nt">scenario</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target</span>
+<span class="w">  </span><span class="nt">sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crs_bg_r18.25_18.75</span>
+<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deterministic</span>
+<span class="w">  </span><span class="nt">sample_properties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">selection</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">magnitude_band</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">r</span>
+<span class="w">      </span><span class="nt">magnitude_range</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18.25</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18.75</span>
+<span class="w">    </span><span class="nt">calibration</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">proxy_catalogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DESI DR1</span>
+<span class="w">      </span><span class="nt">proxy_galaxy_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">343187</span>
+<span class="w">  </span><span class="nt">nz</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.024</span>
+<span class="w">      </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11.269</span>
+<span class="w">      </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.041</span>
+<span class="w">  </span><span class="nt">bins</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">scheme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equidistant</span>
+<span class="w">    </span><span class="nt">n_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">normalize_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lens</span>
+<span class="w">  </span><span class="nt">scenario</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target</span>
+<span class="w">  </span><span class="nt">sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crs_bg_r18.75_19.25</span>
+<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deterministic</span>
+<span class="w">  </span><span class="nt">sample_properties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">selection</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">magnitude_band</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">r</span>
+<span class="w">      </span><span class="nt">magnitude_range</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18.75</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">19.25</span>
+<span class="w">    </span><span class="nt">calibration</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">proxy_catalogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DESI DR1</span>
+<span class="w">      </span><span class="nt">proxy_galaxy_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">631393</span>
+<span class="w">  </span><span class="nt">nz</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.061</span>
+<span class="w">      </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.367</span>
+<span class="w">      </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.259</span>
+<span class="w">  </span><span class="nt">bins</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">scheme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equidistant</span>
+<span class="w">    </span><span class="nt">n_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">normalize_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lens</span>
+<span class="w">  </span><span class="nt">scenario</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target</span>
+<span class="w">  </span><span class="nt">sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crs_bg</span>
+<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deterministic</span>
+<span class="w">  </span><span class="nt">sample_properties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">selection</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">magnitude_band</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">r</span>
+<span class="w">      </span><span class="nt">magnitude_range</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16.25</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">19.25</span>
+<span class="w">    </span><span class="nt">calibration</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">proxy_catalogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DESI DR1</span>
+<span class="w">      </span><span class="nt">proxy_galaxy_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1259493</span>
+<span class="w">      </span><span class="nt">population_weighting</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">proxy_galaxy_counts</span>
+<span class="w">    </span><span class="nt">shot_noise</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">poisson</span>
+<span class="w">  </span><span class="nt">nz</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mixture</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">components</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">        </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">38568</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.045</span>
+<span class="w">          </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">13.511</span>
+<span class="w">          </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.633</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">        </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">75350</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.03</span>
+<span class="w">          </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12.893</span>
+<span class="w">          </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.269</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">        </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">170995</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.025</span>
+<span class="w">          </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11.976</span>
+<span class="w">          </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.126</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">        </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">343187</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.024</span>
+<span class="w">          </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11.269</span>
+<span class="w">          </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.041</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">        </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">631393</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.061</span>
+<span class="w">          </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.367</span>
+<span class="w">          </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.259</span>
+<span class="w">  </span><span class="nt">bins</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">scheme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equidistant</span>
+<span class="w">    </span><span class="nt">n_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">normalize_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lens</span>
+<span class="w">  </span><span class="nt">scenario</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forecast</span>
+<span class="w">  </span><span class="nt">sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crs_bg</span>
+<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">specz</span>
+<span class="w">  </span><span class="nt">sample_properties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">selection</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">magnitude_band</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">r</span>
+<span class="w">      </span><span class="nt">magnitude_range</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16.25</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">19.25</span>
+<span class="w">    </span><span class="nt">calibration</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">proxy_catalogue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DESI DR1</span>
+<span class="w">      </span><span class="nt">proxy_galaxy_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1259493</span>
+<span class="w">      </span><span class="nt">population_weighting</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">proxy_galaxy_counts</span>
+<span class="w">    </span><span class="nt">shot_noise</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">poisson</span>
+<span class="w">    </span><span class="nt">galaxy_bias</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">values</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.34</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.34</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.34</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verdier25</span>
+<span class="w">    </span><span class="nt">spectroscopic_completeness</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">fraction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.87</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verdier25</span>
+<span class="w">      </span><span class="nt">survey_duration_years</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">  </span><span class="nt">nz</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mixture</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">components</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">        </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">38568</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.045</span>
+<span class="w">          </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">13.511</span>
+<span class="w">          </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.633</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">        </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">75350</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.03</span>
+<span class="w">          </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12.893</span>
+<span class="w">          </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.269</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">        </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">170995</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.025</span>
+<span class="w">          </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11.976</span>
+<span class="w">          </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.126</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">        </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">343187</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.024</span>
+<span class="w">          </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11.269</span>
+<span class="w">          </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.041</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smail</span>
+<span class="w">        </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">631393</span>
+<span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">z0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.061</span>
+<span class="w">          </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.367</span>
+<span class="w">          </span><span class="nt">beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.259</span>
+<span class="w">  </span><span class="nt">bins</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">edges</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">  </span><span class="nt">normalize_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">uncertainties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">completeness</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.87</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.87</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.87</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lens</span>
+<span class="w">  </span><span class="nt">scenario</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target</span>
+<span class="w">  </span><span class="nt">sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crs_lrg</span>
+<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deterministic</span>
+<span class="w">  </span><span class="nt">sample_properties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">selection</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">redshift_range</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verdier25</span>
+<span class="w">    </span><span class="nt">number_density</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">n_gal_arcmin2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1111111111111111</span>
+<span class="w">      </span><span class="nt">fraction_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parent</span>
+<span class="w">    </span><span class="nt">shot_noise</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">poisson</span>
+<span class="w">    </span><span class="nt">redshift_distribution</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">model_assumption</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">constant_comoving_number_density</span>
+<span class="w">      </span><span class="nt">reference_cosmology</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">calibrated</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">nz</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">volume_limited</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">zmin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">      </span><span class="nt">zmax</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">cosmology</span><span class="p">:</span><span class="w"> </span><span class="nv">*bandi26_cosmology</span>
+<span class="w">      </span><span class="nt">normalize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">bins</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">scheme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equidistant</span>
+<span class="w">    </span><span class="nt">n_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">normalize_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lens</span>
+<span class="w">  </span><span class="nt">scenario</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forecast</span>
+<span class="w">  </span><span class="nt">sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crs_lrg</span>
+<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">specz</span>
+<span class="w">  </span><span class="nt">sample_properties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">selection</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">redshift_range</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verdier25</span>
+<span class="w">    </span><span class="nt">number_density</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">n_gal_arcmin2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1111111111111111</span>
+<span class="w">      </span><span class="nt">fraction_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parent</span>
+<span class="w">    </span><span class="nt">shot_noise</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">poisson</span>
+<span class="w">    </span><span class="nt">redshift_distribution</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">model_assumption</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">constant_comoving_number_density</span>
+<span class="w">      </span><span class="nt">reference_cosmology</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">calibrated</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">galaxy_bias</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">values</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.93</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.08</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.31</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verdier25</span>
+<span class="w">    </span><span class="nt">spectroscopic_completeness</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">fraction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.67</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verdier25</span>
+<span class="w">      </span><span class="nt">survey_duration_years</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">  </span><span class="nt">nz</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">volume_limited</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">zmin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">      </span><span class="nt">zmax</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">cosmology</span><span class="p">:</span><span class="w"> </span><span class="nv">*bandi26_cosmology</span>
+<span class="w">      </span><span class="nt">normalize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">bins</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">edges</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.6</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">  </span><span class="nt">normalize_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">uncertainties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">completeness</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.67</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.67</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.67</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lens</span>
+<span class="w">  </span><span class="nt">scenario</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">photometric</span>
+<span class="w">  </span><span class="nt">sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crs_lrg</span>
+<span class="w">  </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">photoz</span>
+<span class="w">  </span><span class="nt">sample_properties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">selection</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">redshift_range</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verdier25</span>
+<span class="w">    </span><span class="nt">number_density</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">n_gal_arcmin2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1111111111111111</span>
+<span class="w">      </span><span class="nt">fraction_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">selected</span>
+<span class="w">    </span><span class="nt">shot_noise</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">poisson</span>
+<span class="w">    </span><span class="nt">redshift_distribution</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">model_assumption</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">constant_comoving_number_density</span>
+<span class="w">      </span><span class="nt">reference_cosmology</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">calibrated</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">galaxy_bias</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">values</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.77</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.08</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.94</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.28</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.3</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.48</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">    </span><span class="nt">photoz_calibration</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bandi26</span>
+<span class="w">      </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7</span>
+<span class="w">      </span><span class="nt">velocity_smearing_km_s</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10364</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10306</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10206</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11103</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">13046</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">17102</span>
+<span class="w">      </span><span class="nt">velocity_scaling</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.7</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.7</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.6</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.6</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.6</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.6</span>
+<span class="w">      </span><span class="nt">interpretation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mean_effective_gaussian_scatter</span>
+<span class="w">      </span><span class="nt">independent_photoz_calibration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">nz</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">volume_limited</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">zmin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">      </span><span class="nt">zmax</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">cosmology</span><span class="p">:</span><span class="w"> </span><span class="nv">*bandi26_cosmology</span>
+<span class="w">      </span><span class="nt">normalize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">bins</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">edges</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.6</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.7</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.9</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">  </span><span class="nt">normalize_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">uncertainties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">scatter_scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.04009829582392852</span>
+<span class="w">    </span><span class="nt">mean_offset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">mean_scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">    </span><span class="nt">outlier_frac</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="data-access-and-reproducibility">
+<h2>Data access and reproducibility<a class="headerlink" href="#data-access-and-reproducibility" title="Link to this heading"><span>#</span></a></h2>
+<p>All analytical parameters are included in the packaged
+survey configuration.</p>
+<p>No external catalogue downloads are required to construct
+the distributions. The original galaxy catalogues and
+clustering measurements are not distributed with these presets.</p>
+</section>
+<section id="tomographic-redshift-distributions">
+<h2>Tomographic redshift distributions<a class="headerlink" href="#tomographic-redshift-distributions" title="Link to this heading"><span>#</span></a></h2>
+<p>The following figure compares the BG spectroscopic forecast,
+the LRG spectroscopic forecast and the LRG photometric
+configuration.</p>
+<figure class="align-default">
+<a class="plot-directive reference internal image-reference" href="../../_images/tomographic_distributions.png"><img alt="../../_images/tomographic_distributions.png" class="plot-directive" src="../../_images/tomographic_distributions.png" style="width: 900px;" />
+</a>
+</figure>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Show tomography code</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_colors</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.surveys</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_survey_tomography</span>
+
+<span class="n">samples</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"forecast"</span><span class="p">,</span> <span class="s2">"crs_bg"</span><span class="p">,</span> <span class="s2">"BG spectroscopy"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s2">"forecast"</span><span class="p">,</span> <span class="s2">"crs_lrg"</span><span class="p">,</span> <span class="s2">"LRG spectroscopy"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.35</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s2">"photometric"</span><span class="p">,</span> <span class="s2">"crs_lrg"</span><span class="p">,</span> <span class="s2">"LRG photometry"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.35</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">)),</span>
+<span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">),</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">scenario</span><span class="p">,</span> <span class="n">sample</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">limits</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">samples</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">build_survey_tomography</span><span class="p">(</span>
+        <span class="s2">"4most"</span><span class="p">,</span>
+        <span class="n">role</span><span class="o">=</span><span class="s2">"lens"</span><span class="p">,</span>
+        <span class="n">scenario</span><span class="o">=</span><span class="n">scenario</span><span class="p">,</span>
+        <span class="n">sample</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">colors</span> <span class="o">=</span> <span class="n">get_colors</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">n_bins</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">curve</span><span class="p">),</span> <span class="n">color</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">bins</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">colors</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+            <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">curve</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.65</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Bin </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">zorder</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+            <span class="n">curve</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span>
+            <span class="n">zorder</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">*</span><span class="n">limits</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$z$"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$n_i(z)$"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+
+    <span class="n">legend</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+        <span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span>
+        <span class="n">frameon</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">framealpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">legend</span><span class="o">.</span><span class="n">set_zorder</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="parent-redshift-distributions">
+<h2>Parent redshift distributions<a class="headerlink" href="#parent-redshift-distributions" title="Link to this heading"><span>#</span></a></h2>
+<section id="magnitude-dependent-bright-galaxy-distributions">
+<h3>Magnitude-dependent bright galaxy distributions<a class="headerlink" href="#magnitude-dependent-bright-galaxy-distributions" title="Link to this heading"><span>#</span></a></h3>
+<p>The following figure compares all five published
+magnitude-dependent BG distributions. The combined
+population-weighted distribution is shown separately
+as a dashed black curve.</p>
+<p>All curves are normalized to unit integral.</p>
+<figure class="align-default">
+<a class="plot-directive reference internal image-reference" href="../../_images/magnitude_distributions.png"><img alt="../../_images/magnitude_distributions.png" class="plot-directive" src="../../_images/magnitude_distributions.png" style="width: 900px;" />
+</a>
+</figure>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Show magnitude-dependent distribution code</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_colors</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.surveys</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">build_survey_tomography</span><span class="p">,</span>
+    <span class="n">load_survey_config</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">entries</span> <span class="o">=</span> <span class="n">load_survey_config</span><span class="p">(</span><span class="s2">"4most"</span><span class="p">)[</span><span class="s2">"tomography"</span><span class="p">]</span>
+
+<span class="n">samples</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">entry</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span>
+    <span class="k">if</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"scenario"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"target"</span> <span class="ow">and</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"sample"</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"crs_bg_r"</span><span class="p">)</span>
+<span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+
+<span class="n">colors</span> <span class="o">=</span> <span class="n">get_colors</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">entry</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">colors</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">build_survey_tomography</span><span class="p">(</span>
+        <span class="s2">"4most"</span><span class="p">,</span>
+        <span class="n">role</span><span class="o">=</span><span class="s2">"lens"</span><span class="p">,</span>
+        <span class="n">scenario</span><span class="o">=</span><span class="s2">"target"</span><span class="p">,</span>
+        <span class="n">sample</span><span class="o">=</span><span class="n">entry</span><span class="p">[</span><span class="s2">"sample"</span><span class="p">],</span>
+    <span class="p">)</span>
+
+    <span class="n">selection</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"sample_properties"</span><span class="p">][</span><span class="s2">"selection"</span><span class="p">]</span>
+    <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">selection</span><span class="p">[</span><span class="s2">"magnitude_range"</span><span class="p">]</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">nz</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+        <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">"$</span><span class="si">{</span><span class="n">lower</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> &lt; r &lt; </span><span class="si">{</span><span class="n">upper</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">$"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+<span class="n">parent</span> <span class="o">=</span> <span class="n">build_survey_tomography</span><span class="p">(</span>
+    <span class="s2">"4most"</span><span class="p">,</span>
+    <span class="n">role</span><span class="o">=</span><span class="s2">"lens"</span><span class="p">,</span>
+    <span class="n">scenario</span><span class="o">=</span><span class="s2">"target"</span><span class="p">,</span>
+    <span class="n">sample</span><span class="o">=</span><span class="s2">"crs_bg"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">parent</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+    <span class="n">parent</span><span class="o">.</span><span class="n">nz</span><span class="p">,</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span>
+    <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+    <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"Combined BG"</span><span class="p">,</span>
+    <span class="n">zorder</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.65</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$z$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$n(z)$"</span><span class="p">)</span>
+
+<span class="n">legend</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+    <span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span>
+    <span class="n">frameon</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">framealpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">facecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">legend</span><span class="o">.</span><span class="n">set_zorder</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="combined-bg-and-lrg-populations">
+<h3>Combined BG and LRG populations<a class="headerlink" href="#combined-bg-and-lrg-populations" title="Link to this heading"><span>#</span></a></h3>
+<p>The two analytical parent distributions are compared below.</p>
+<figure class="align-default">
+<a class="plot-directive reference internal image-reference" href="../../_images/parent_distributions.png"><img alt="../../_images/parent_distributions.png" class="plot-directive" src="../../_images/parent_distributions.png" style="width: 900px;" />
+</a>
+</figure>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Show parent distribution code</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_colors</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.surveys</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_survey_tomography</span>
+
+<span class="n">samples</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"crs_bg"</span><span class="p">:</span> <span class="s2">"Bright galaxies"</span><span class="p">,</span>
+    <span class="s2">"crs_lrg"</span><span class="p">:</span> <span class="s2">"Luminous red galaxies"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+
+<span class="n">colors</span> <span class="o">=</span> <span class="n">get_colors</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">label</span><span class="p">),</span> <span class="n">color</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">samples</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">colors</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">build_survey_tomography</span><span class="p">(</span>
+        <span class="s2">"4most"</span><span class="p">,</span>
+        <span class="n">role</span><span class="o">=</span><span class="s2">"lens"</span><span class="p">,</span>
+        <span class="n">scenario</span><span class="o">=</span><span class="s2">"target"</span><span class="p">,</span>
+        <span class="n">sample</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">nz</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+        <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span>
+    <span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$z$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$n(z)$"</span><span class="p">)</span>
+
+<span class="n">legend</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+    <span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span>
+    <span class="n">frameon</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">framealpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">facecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">legend</span><span class="o">.</span><span class="n">set_zorder</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+</section>
+<section id="custom-tomographic-binning">
+<h2>Custom tomographic binning<a class="headerlink" href="#custom-tomographic-binning" title="Link to this heading"><span>#</span></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">overrides</span></code> to construct alternative tomographic selections.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">custom</span> <span class="o">=</span> <span class="n">build_survey_tomography</span><span class="p">(</span>
+    <span class="s2">"4most"</span><span class="p">,</span>
+    <span class="n">role</span><span class="o">=</span><span class="s2">"lens"</span><span class="p">,</span>
+    <span class="n">scenario</span><span class="o">=</span><span class="s2">"target"</span><span class="p">,</span>
+    <span class="n">sample</span><span class="o">=</span><span class="s2">"crs_lrg"</span><span class="p">,</span>
+    <span class="n">overrides</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"deterministic"</span><span class="p">,</span>
+        <span class="s2">"bins"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"scheme"</span><span class="p">:</span> <span class="s2">"equipopulated"</span><span class="p">,</span>
+            <span class="s2">"n_bins"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+            <span class="s2">"range"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+        <span class="p">},</span>
+        <span class="s2">"normalize_bins"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<section id="equidistant-and-equipopulated-bins">
+<h3>Equidistant and equipopulated bins<a class="headerlink" href="#equidistant-and-equipopulated-bins" title="Link to this heading"><span>#</span></a></h3>
+<p>With <code class="docutils literal notranslate"><span class="pre">normalize_bins=False</span></code>, the individual distributions
+retain their relative population contributions.</p>
+<figure class="align-default">
+<a class="plot-directive reference internal image-reference" href="../../_images/custom_tomography.png"><img alt="../../_images/custom_tomography.png" class="plot-directive" src="../../_images/custom_tomography.png" style="width: 900px;" />
+</a>
+</figure>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Show custom tomography code</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_colors</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.surveys</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_survey_tomography</span>
+
+<span class="n">samples</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"crs_bg"</span><span class="p">,</span> <span class="s2">"BG"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s2">"crs_lrg"</span><span class="p">,</span> <span class="s2">"LRG"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)),</span>
+<span class="p">]</span>
+
+<span class="n">schemes</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"equidistant"</span><span class="p">:</span> <span class="s2">"Equidistant"</span><span class="p">,</span>
+    <span class="s2">"equal_number"</span><span class="p">:</span> <span class="s2">"Equipopulated"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span>
+    <span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">),</span>
+    <span class="nb">len</span><span class="p">(</span><span class="n">schemes</span><span class="p">),</span>
+    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">11.5</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">),</span>
+    <span class="n">squeeze</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">limits</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">samples</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="p">(</span><span class="n">scheme</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">schemes</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">]</span>
+
+        <span class="n">result</span> <span class="o">=</span> <span class="n">build_survey_tomography</span><span class="p">(</span>
+            <span class="s2">"4most"</span><span class="p">,</span>
+            <span class="n">role</span><span class="o">=</span><span class="s2">"lens"</span><span class="p">,</span>
+            <span class="n">scenario</span><span class="o">=</span><span class="s2">"target"</span><span class="p">,</span>
+            <span class="n">sample</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span>
+            <span class="n">overrides</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"deterministic"</span><span class="p">,</span>
+                <span class="s2">"bins"</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">"scheme"</span><span class="p">:</span> <span class="n">scheme</span><span class="p">,</span>
+                    <span class="s2">"range"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">limits</span><span class="p">),</span>
+                    <span class="s2">"n_bins"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+                <span class="p">},</span>
+                <span class="s2">"normalize_bins"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+
+        <span class="n">colors</span> <span class="o">=</span> <span class="n">get_colors</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">n_bins</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">curve</span><span class="p">),</span> <span class="n">color</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">bins</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">colors</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+                <span class="mf">0.0</span><span class="p">,</span>
+                <span class="n">curve</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                <span class="n">alpha</span><span class="o">=</span><span class="mf">0.65</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Bin </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+                <span class="n">curve</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">nz</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span>
+            <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$n(z)$"</span><span class="p">,</span>
+            <span class="n">zorder</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+
+        <span class="n">z_min</span><span class="p">,</span> <span class="n">z_max</span> <span class="o">=</span> <span class="n">limits</span>
+        <span class="n">padding</span> <span class="o">=</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="p">(</span><span class="n">z_max</span> <span class="o">-</span> <span class="n">z_min</span><span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">z_min</span> <span class="o">-</span> <span class="n">padding</span><span class="p">,</span> <span class="n">z_max</span> <span class="o">+</span> <span class="n">padding</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$z$"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$n_i(z)$"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="n">legend</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+            <span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span>
+            <span class="n">frameon</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">framealpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">legend</span><span class="o">.</span><span class="n">set_zorder</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+</section>
+<section id="binning-in-redshift-and-comoving-distance">
+<h2>Binning in redshift and comoving distance<a class="headerlink" href="#binning-in-redshift-and-comoving-distance" title="Link to this heading"><span>#</span></a></h2>
+<p>The following example compares redshift and comoving-distance
+binning using the cosmology stored in the LRG configuration.</p>
+<p>See <a class="reference internal" href="../../theory/binning/binning_schemes.html"><span class="doc"> Binning schemes</span></a> for the binning methods.</p>
+<figure class="align-default">
+<a class="plot-directive reference internal image-reference" href="../../_images/distance_binning_00.png"><img alt="../../_images/distance_binning_00.png" class="plot-directive" src="../../_images/distance_binning_00.png" style="width: 900px;" />
+</a>
+</figure>
+<figure class="align-default">
+<a class="plot-directive reference internal image-reference" href="../../_images/distance_binning_01.png"><img alt="../../_images/distance_binning_01.png" class="plot-directive" src="../../_images/distance_binning_01.png" style="width: 900px;" />
+</a>
+</figure>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Show redshift and comoving-distance binning code</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyccl</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ccl</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.axes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">equal_number_edges</span><span class="p">,</span>
+    <span class="n">equidistant_chi_edges</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_colors</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">binny.surveys</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">build_survey_tomography</span><span class="p">,</span>
+    <span class="n">load_survey_config</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">entries</span> <span class="o">=</span> <span class="n">load_survey_config</span><span class="p">(</span><span class="s2">"4most"</span><span class="p">)[</span><span class="s2">"tomography"</span><span class="p">]</span>
+
+<span class="n">lrg</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+    <span class="n">entry</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span> <span class="k">if</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"scenario"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"target"</span> <span class="ow">and</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"sample"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"crs_lrg"</span>
+<span class="p">)</span>
+
+<span class="n">cosmo</span> <span class="o">=</span> <span class="n">ccl</span><span class="o">.</span><span class="n">Cosmology</span><span class="p">(</span><span class="o">**</span><span class="n">lrg</span><span class="p">[</span><span class="s2">"nz"</span><span class="p">][</span><span class="s2">"params"</span><span class="p">][</span><span class="s2">"cosmology"</span><span class="p">])</span>
+
+<span class="n">samples</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"crs_bg"</span><span class="p">,</span> <span class="s2">"4MOST BG"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s2">"crs_lrg"</span><span class="p">,</span> <span class="s2">"4MOST LRG"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)),</span>
+<span class="p">]</span>
+
+<span class="n">n_bins</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="k">for</span> <span class="n">sample</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">limits</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">:</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">build_survey_tomography</span><span class="p">(</span>
+        <span class="s2">"4most"</span><span class="p">,</span>
+        <span class="n">role</span><span class="o">=</span><span class="s2">"lens"</span><span class="p">,</span>
+        <span class="n">scenario</span><span class="o">=</span><span class="s2">"target"</span><span class="p">,</span>
+        <span class="n">sample</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">z_min</span><span class="p">,</span> <span class="n">z_max</span> <span class="o">=</span> <span class="n">limits</span>
+
+    <span class="n">z_fine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">z_min</span><span class="p">,</span> <span class="n">z_max</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)</span>
+    <span class="n">nz_fine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">z_fine</span><span class="p">,</span> <span class="n">parent</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">parent</span><span class="o">.</span><span class="n">nz</span><span class="p">)</span>
+
+    <span class="n">a</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">z_fine</span><span class="p">)</span>
+    <span class="n">chi</span> <span class="o">=</span> <span class="n">ccl</span><span class="o">.</span><span class="n">comoving_radial_distance</span><span class="p">(</span><span class="n">cosmo</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+
+    <span class="n">nz_chi</span> <span class="o">=</span> <span class="n">nz_fine</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">z_fine</span><span class="p">,</span> <span class="n">chi</span><span class="p">)</span>
+
+    <span class="n">equal_chi_edges</span> <span class="o">=</span> <span class="n">equidistant_chi_edges</span><span class="p">(</span>
+        <span class="n">z_fine</span><span class="p">,</span>
+        <span class="n">chi</span><span class="p">,</span>
+        <span class="n">n_bins</span><span class="o">=</span><span class="n">n_bins</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">population_chi_edges</span> <span class="o">=</span> <span class="n">equal_number_edges</span><span class="p">(</span>
+        <span class="n">chi</span><span class="p">,</span>
+        <span class="n">nz_chi</span><span class="p">,</span>
+        <span class="n">n_bins</span><span class="o">=</span><span class="n">n_bins</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">population_z_edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span>
+        <span class="n">population_chi_edges</span><span class="p">,</span>
+        <span class="n">chi</span><span class="p">,</span>
+        <span class="n">z_fine</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">examples</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span>
+            <span class="sa">r</span><span class="s2">"Equidistant in $z$"</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">"scheme"</span><span class="p">:</span> <span class="s2">"equidistant"</span><span class="p">,</span>
+                <span class="s2">"n_bins"</span><span class="p">:</span> <span class="n">n_bins</span><span class="p">,</span>
+                <span class="s2">"range"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">limits</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">),</span>
+        <span class="p">(</span>
+            <span class="sa">r</span><span class="s2">"Equipopulated in $z$"</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">"scheme"</span><span class="p">:</span> <span class="s2">"equal_number"</span><span class="p">,</span>
+                <span class="s2">"n_bins"</span><span class="p">:</span> <span class="n">n_bins</span><span class="p">,</span>
+                <span class="s2">"range"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">limits</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">),</span>
+        <span class="p">(</span>
+            <span class="sa">r</span><span class="s2">"Equidistant in $\chi$"</span><span class="p">,</span>
+            <span class="p">{</span><span class="s2">"edges"</span><span class="p">:</span> <span class="n">equal_chi_edges</span><span class="o">.</span><span class="n">tolist</span><span class="p">()},</span>
+        <span class="p">),</span>
+        <span class="p">(</span>
+            <span class="sa">r</span><span class="s2">"Equipopulated in $\chi$"</span><span class="p">,</span>
+            <span class="p">{</span><span class="s2">"edges"</span><span class="p">:</span> <span class="n">population_z_edges</span><span class="o">.</span><span class="n">tolist</span><span class="p">()},</span>
+        <span class="p">),</span>
+    <span class="p">]</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span>
+        <span class="mi">2</span><span class="p">,</span>
+        <span class="mi">2</span><span class="p">,</span>
+        <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">11.5</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">),</span>
+        <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">bins</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">,</span> <span class="n">examples</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">build_survey_tomography</span><span class="p">(</span>
+            <span class="s2">"4most"</span><span class="p">,</span>
+            <span class="n">role</span><span class="o">=</span><span class="s2">"lens"</span><span class="p">,</span>
+            <span class="n">scenario</span><span class="o">=</span><span class="s2">"target"</span><span class="p">,</span>
+            <span class="n">sample</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span>
+            <span class="n">overrides</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"deterministic"</span><span class="p">,</span>
+                <span class="s2">"bins"</span><span class="p">:</span> <span class="n">bins</span><span class="p">,</span>
+                <span class="s2">"normalize_bins"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+
+        <span class="n">colors</span> <span class="o">=</span> <span class="n">get_colors</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">n_bins</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">curve</span><span class="p">),</span> <span class="n">color</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">bins</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">colors</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+                <span class="mf">0.0</span><span class="p">,</span>
+                <span class="n">curve</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                <span class="n">alpha</span><span class="o">=</span><span class="mf">0.65</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Bin </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+                <span class="n">curve</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">nz</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span>
+            <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$n(z)$"</span><span class="p">,</span>
+            <span class="n">zorder</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+
+        <span class="n">padding</span> <span class="o">=</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="p">(</span><span class="n">z_max</span> <span class="o">-</span> <span class="n">z_min</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">z_min</span> <span class="o">-</span> <span class="n">padding</span><span class="p">,</span> <span class="n">z_max</span> <span class="o">+</span> <span class="n">padding</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">n_bins</span><span class="si">}</span><span class="s2"> bins"</span><span class="p">)</span>
+
+        <span class="n">legend</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+            <span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span>
+            <span class="n">frameon</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">framealpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">legend</span><span class="o">.</span><span class="n">set_zorder</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$z$"</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$n_i(z)$"</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details><p>The custom bin counts are illustrative and do not represent
+official 4MOST analysis configurations.</p>
+</section>
+<section id="survey-properties">
+<h2>Survey properties<a class="headerlink" href="#survey-properties" title="Link to this heading"><span>#</span></a></h2>
+<p>Inspect the metadata of the forecast tomography constructed above:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pprint</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">spec</span><span class="p">[</span><span class="s2">"sample_properties"</span><span class="p">])</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">survey_metadata</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="spectroscopic-completeness">
+<h3>Spectroscopic completeness<a class="headerlink" href="#spectroscopic-completeness" title="Link to this heading"><span>#</span></a></h3>
+<p>The five-year spectroscopic completeness assumptions
+follow the survey simulations reported by Verdier et al. (2025).</p>
+<div class="table-wrapper binny-table compact-table docutils container" id="id4">
+<table class="binny-table compact-table docutils align-default" id="id4">
+<caption><span class="caption-text">CRS forecast properties.</span><a class="headerlink" href="#id4" title="Link to this table"><span>#</span></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Population</p></th>
+<th class="head"><p>Area (deg²)</p></th>
+<th class="head"><p>Completeness</p></th>
+<th class="head"><p>Linear galaxy bias</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BG</p></td>
+<td><p>5700</p></td>
+<td><p>0.87</p></td>
+<td><p>1.34, 1.34, 1.34</p></td>
+</tr>
+<tr class="row-odd"><td><p>LRG</p></td>
+<td><p>5700</p></td>
+<td><p>0.67</p></td>
+<td><p>1.93, 2.08, 2.31</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These completeness values describe expected spectroscopic
+success fractions, not photometric redshift outlier fractions.</p>
+</section>
+</section>
+<section id="population-statistics">
+<h2>Population statistics<a class="headerlink" href="#population-statistics" title="Link to this heading"><span>#</span></a></h2>
+<p>The LRG configurations include the approximate target
+angular number density of 400 galaxies per square degree.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">binny.surveys</span><span class="w"> </span><span class="kn">import</span> <span class="n">survey_population_stats</span>
+
+<span class="n">population</span> <span class="o">=</span> <span class="n">survey_population_stats</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">population</span><span class="p">[</span><span class="s2">"fractions"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">population</span><span class="p">[</span><span class="s2">"angular_density_per_bin"</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="table-wrapper binny-table compact-table docutils container" id="id5">
+<table class="binny-table compact-table docutils align-default" id="id5">
+<caption><span class="caption-text">LRG angular population densities.</span><a class="headerlink" href="#id5" title="Link to this table"><span>#</span></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Scenario</p></th>
+<th class="head"><p>Density (deg⁻²)</p></th>
+<th class="head"><p>Density (arcmin⁻²)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Target</p></td>
+<td><p>400</p></td>
+<td><p>0.11111</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spectroscopic forecast</p></td>
+<td><p>268</p></td>
+<td><p>0.07444</p></td>
+</tr>
+<tr class="row-even"><td><p>Photometric selection</p></td>
+<td><p>400</p></td>
+<td><p>0.11111</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The spectroscopic forecast applies the completeness to
+the parent population. The photometric configuration
+distributes the adopted selected-sample density among
+the six photometric bins.</p>
+<p>The photometric density is a normalization assumption,
+not an independent prediction of the selection efficiency.</p>
+<p>Absolute BG angular densities are not assigned to the
+magnitude-restricted proxy distributions because the
+published total target density refers to a broader selection.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"><span>#</span></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.4most.eu/">4MOST official website</a>.</p></li>
+<li><p><a class="reference external" href="https://github.com/BehnoodBandi/crs_clustering">CRS clustering analysis repository</a>.</p></li>
+</ul>
+</section>
+<section id="data-provenance-and-licensing">
+<h2>Data provenance and licensing<a class="headerlink" href="#data-provenance-and-licensing" title="Link to this heading"><span>#</span></a></h2>
+<p>The presets use published analytical parameters, proxy population
+counts and forecast assumptions. Binny-specific approximations are
+described above.</p>
+<p>No original survey catalogues, digitized distributions or
+external clustering data products are redistributed.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="des.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">DES</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Surveys</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Nikolina Šarčević, Matthijs van der Wild, Rebekah Polen
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/binny-org/binny" aria-label="GitHub">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0"
+                     viewBox="0 0 16 16">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+                    0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                    -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
+                    2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+                    0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21
+                    2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26
+                    1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+                    .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65
+                    3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01
+                    2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16
+                    8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">4MOST</a><ul>
+<li><a class="reference internal" href="#available-presets">Available presets</a></li>
+<li><a class="reference internal" href="#loading-a-preset">Loading a preset</a></li>
+<li><a class="reference internal" href="#redshift-models-and-forecast-assumptions">Redshift models and forecast assumptions</a></li>
+<li><a class="reference internal" href="#data-access-and-reproducibility">Data access and reproducibility</a></li>
+<li><a class="reference internal" href="#tomographic-redshift-distributions">Tomographic redshift distributions</a></li>
+<li><a class="reference internal" href="#parent-redshift-distributions">Parent redshift distributions</a><ul>
+<li><a class="reference internal" href="#magnitude-dependent-bright-galaxy-distributions">Magnitude-dependent bright galaxy distributions</a></li>
+<li><a class="reference internal" href="#combined-bg-and-lrg-populations">Combined BG and LRG populations</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#custom-tomographic-binning">Custom tomographic binning</a><ul>
+<li><a class="reference internal" href="#equidistant-and-equipopulated-bins">Equidistant and equipopulated bins</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#binning-in-redshift-and-comoving-distance">Binning in redshift and comoving distance</a></li>
+<li><a class="reference internal" href="#survey-properties">Survey properties</a><ul>
+<li><a class="reference internal" href="#spectroscopic-completeness">Spectroscopic completeness</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#population-statistics">Population statistics</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#data-provenance-and-licensing">Data provenance and licensing</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f16c4c56"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>
