@@ -36,12 +36,6 @@ The plotting code is hidden by default and can be inspected using
 the ``Source code`` button.
 
 
-.. image:: ../../_static/animations/parent_statistics.gif
-   :width: 500px
-   :align: center
-   :alt: Animated parent redshift distribution statistics
-
-
 Building a parent redshift distribution
 ---------------------------------------
 
